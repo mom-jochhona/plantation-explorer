@@ -48,14 +48,17 @@ The repository separates the reusable component library from the demo applicatio
 │   │   └── utils/
 │   └── index.html               # Vite application entry point
 ├── lib/
-│   ├── data/
-│   │   └── schema.js            # Public pit record structure
+│   ├── assets/
+│   │   └── north-indicator.webp # Map north indicator artwork
 │   ├── components/
 │   │   ├── filter-data/
 │   │   ├── map/
 │   │   ├── pit-modal/
 │   │   └── zoom-control/
 │   ├── utils/
+│   ├── data/
+│   │   └── schema.js            # Public pit record structure
+│   ├── index.js                 # Public library entry point
 │   ├── tokens.css
 │   ├── utilities.css
 │   └── style.css                # Public stylesheet entry point
