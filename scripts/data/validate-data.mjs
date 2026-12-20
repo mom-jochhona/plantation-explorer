@@ -1,7 +1,12 @@
 import { pathToFileURL } from "node:url";
 import { readPitsCsv } from "./read-pits-csv.mjs";
-import { schema } from "../../demo/data/data-schema.js";
-import { PIT_STATUSES } from "../../demo/data/enums.js";
+import { schema } from "../../lib/data/schema.js";
+import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
+import {
+  PIT_STATUSES,
+  PLANT_TYPES,
+  PLANT_PURPOSES,
+} from "../../demo/data/enums.js";
 
 function validateValue(value, definition, path, errors) {
   if (definition.type === "enum") {
@@ -74,11 +79,39 @@ function validateValue(value, definition, path, errors) {
   }
 }
 
+function validateDemoVocabulary(pit, label, errors) {
+  if (!Object.values(PIT_STATUSES).includes(pit.status)) {
+    errors.push(`${label}.status: invalid value "${pit.status}"`);
+  }
+  if (!Object.values(PLANT_TYPES).includes(pit.type)) {
+    errors.push(`${label}.type: invalid value "${pit.type}"`);
+  }
+  if (Array.isArray(pit.purposes)) {
+    pit.purposes.forEach((purpose, index) => {
+      if (!Object.values(PLANT_PURPOSES).includes(purpose)) {
+        errors.push(`${label}.purposes[${index}]: invalid value "${purpose}"`);
+      }
+    });
+  }
+
+  if (pit.status === PIT_STATUSES.EMPTY && Object.hasOwn(pit, "name")) {
+    errors.push(`${label}.name: must not be present`);
+  } else if (
+    Object.values(PIT_STATUSES).includes(pit.status) &&
+    pit.status !== PIT_STATUSES.EMPTY &&
+    !Object.hasOwn(pit, "name")
+  ) {
+    errors.push(`${label}.name: missing required field`);
+  }
+}
+
 export function validateData(sourcePits) {
   const errors = [];
 
-  if (sourcePits.length !== schema.pitCount) {
-    errors.push(`Expected ${schema.pitCount} pits, found ${sourcePits.length}`);
+  if (sourcePits.length !== DATASET_ASSERTIONS.pitCount) {
+    errors.push(
+      `Expected ${DATASET_ASSERTIONS.pitCount} pits, found ${sourcePits.length}`,
+    );
   }
 
   const ids = new Set();
@@ -93,21 +126,8 @@ export function validateData(sourcePits) {
     ids.add(pit.id);
 
     for (const [field, definition] of Object.entries(schema.fields)) {
-      const requiredByCondition =
-        definition.requiredWhen &&
-        pit[definition.requiredWhen.field] !==
-          definition.requiredWhen.notEquals;
-      const forbiddenByCondition =
-        definition.forbiddenWhen &&
-        pit[definition.forbiddenWhen.field] === definition.forbiddenWhen.equals;
-
-      if (forbiddenByCondition && Object.hasOwn(pit, field)) {
-        errors.push(`${label}.${field}: must not be present`);
-        continue;
-      }
-
       if (!Object.hasOwn(pit, field)) {
-        if (definition.required || requiredByCondition) {
+        if (definition.required) {
           errors.push(`${label}.${field}: missing required field`);
         }
         continue;
@@ -116,6 +136,8 @@ export function validateData(sourcePits) {
       validateValue(pit[field], definition, `${label}.${field}`, errors);
     }
 
+    validateDemoVocabulary(pit, label, errors);
+
     for (const field of Object.keys(pit)) {
       if (!Object.hasOwn(schema.fields, field)) {
         errors.push(`${label}.${field}: unexpected field`);
@@ -123,7 +145,9 @@ export function validateData(sourcePits) {
     }
   }
 
-  for (const [status, expectedCount] of Object.entries(schema.statusCounts)) {
+  for (const [status, expectedCount] of Object.entries(
+    DATASET_ASSERTIONS.statusCounts,
+  )) {
     const actualCount = sourcePits.filter(
       (pit) => pit.status === status,
     ).length;
