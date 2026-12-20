@@ -1,13 +1,9 @@
-/* Main stylesheet entry point. Keep imports in this order. */
+/* Demo stylesheet entry point. Library styles are consumed through its public entry point. */
 @import url("../../lib/style.css");
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./filters.css");
 @import url("./filter-results.css");
-@import url("../../lib/components/filter-data/filter-data.css");
-@import url("../../lib/components/zoom-control/zoom-control.css");
-@import url("../../lib/components/map/map.css");
 @import url("../components/map/map.css");
-@import url("../../lib/components/pit-modal/pit-modal.css");
 @import url("../components/header/header.css");
 @import url("../components/footer/footer.css");
