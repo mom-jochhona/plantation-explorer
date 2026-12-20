@@ -6,7 +6,7 @@ A reusable library for building interactive plantation maps, with a demo applica
 
 ## What it does
 
-The application brings plantation pit locations and their photographs together on an interactive SVG map. It is intended to make it easier to inspect individual planting locations and document the plantation over time.
+The application brings plantation pit locations and their photographs together on an interactive SVG map. It makes it easier to inspect individual planting locations, explore their details, and document the plantation over time.
 
 ### Features
 
@@ -41,7 +41,7 @@ The repository separates the reusable component library from the demo applicatio
 │   │   ├── data.js              # Generated runtime data; do not edit
 │   │   ├── filter-panel.js
 │   │   └── utils/
-│   └── index.template.html
+│   └── index.html               # Vite application entry point
 ├── lib/
 │   ├── components/
 │   │   ├── filter-data/
@@ -79,7 +79,7 @@ The library is consumed directly by the demo; it does not have a separate build 
 
 The `demo/` directory contains the plantation explorer application.
 
-- `demo/index.template.html` is assembled with the HTML fragments in `demo/components/`.
+- `demo/index.html` is the Vite entry point. The Vite configuration expands the reusable HTML fragments in `demo/components/` during development and production builds.
 - `demo/components/map/` supplies the plantation SVG artwork used by the map component.
 - `demo/js/app.js` coordinates the map, filters, URL state, and pit modal.
 - `demo/data/pits.csv` is the source of truth for plantation pit records.
@@ -135,7 +135,7 @@ Use traditional CSS for context-dependent behavior, particularly responsive chan
 
 ## Development
 
-The project requires **Node.js 26 or newer**.
+The project supports **Node.js 20.19+ or 22.12+**. The CI workflow currently uses Node.js 26.
 
 Install dependencies:
 
@@ -246,7 +246,7 @@ For pull requests targeting `main`, the workflow:
 1. Checks out the repository and sets up Node.js 26.
 2. Installs dependencies with `npm ci`.
 3. Runs `npm test`.
-4. Builds the demo with `npm run build:demo`.
+4. Builds the demo with `npm run build`.
 
 Pull requests are validated and built, but are not deployed.
 
