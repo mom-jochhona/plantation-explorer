@@ -3,27 +3,34 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "eslint .",
-    "format": "prettier --write \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
-    "format:check": "prettier --check \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
-    "test": "npm run data && npm run lint && npm run format:check && node --test",
-    "test:coverage": "c8 --all --include=\"lib/**/*.js\" --include=\"scripts/**/*.{js,mjs}\" --include=\"demo/**/*.js\" --exclude=\"**/*.test.js\" --reporter=text --reporter=html node --test",
     "data:generate": "node scripts/data/generate-data.mjs",
     "data:validate": "node scripts/data/validate-data.mjs",
     "data": "npm run data:generate && npm run data:validate && prettier --write demo/js/data.js",
-    "build": "vite build",
+    "build": "npm run data && vite build",
     "dev": "vite",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
+    "test:unit": "node --test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test": "npm run lint && npm run format:check && npm run test:unit && npm run test:e2e",
+    "test:e2e:coverage": "E2E_COVERAGE=true playwright test --project=chromium",
+    "test:coverage": "npm run test:unit:coverage && npm run test:e2e:coverage",
+    "test:unit:coverage": "c8 --all --include=\"lib/**/*.js\" --include=\"scripts/**/*.{js,mjs}\" --include=\"demo/**/*.js\" --exclude=\"**/*.test.js\" --reporter=text --reporter=html node --test"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
     "c8": "^12.0.0",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "monocart-reporter": "^2.15.2"
   }
 }

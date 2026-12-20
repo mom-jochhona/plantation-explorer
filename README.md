@@ -153,7 +153,33 @@ npm ci
 npm test
 ```
 
-This runs the data generation and validation workflow, ESLint, Prettier formatting checks, and the Node.js test suite.
+This runs data generation and validation, ESLint, Prettier formatting checks, Node.js unit tests, and Playwright browser tests.
+
+### Test strategy
+
+The suite uses two levels of testing:
+
+- **Node.js unit tests** cover pure utilities, calculations, filtering and option generation, URL-state transformations, pit navigation, CSV parsing, data generation and validation, and HTML fragment assembly.
+- **Playwright** covers real browser behaviour: application workflows, filter controls and accessibility, SVG rendering and coordinate transforms, map gestures and zoom, modal focus management and keyboard navigation, photographs, and internal links.
+
+Install the Chromium browser once after installing npm dependencies:
+
+```bash
+npx playwright install chromium
+```
+
+Run either test level independently:
+
+```bash
+npm run test:unit
+npm run test:e2e
+```
+
+Open the Playwright UI when developing browser tests:
+
+```bash
+npm run test:e2e:ui
+```
 
 Run individual checks when needed:
 
@@ -248,9 +274,11 @@ GitHub Actions is configured in `.github/workflows/build-deploy.yml`.
 For pull requests targeting `main`, the workflow:
 
 1. Checks out the repository and sets up Node.js 26.
-2. Installs dependencies with `npm ci`.
-3. Runs `npm test`.
+2. Installs dependencies with `npm ci` and the Playwright Chromium browser.
+3. Runs `npm test`, including Node.js unit tests and Playwright browser tests.
 4. Builds the demo with `npm run build`.
+
+The `refactor/test-suite-review` branch also runs this workflow while the test-suite refactor is in progress.
 
 Pull requests are validated and built, but are not deployed.
 

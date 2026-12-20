@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - refactor/test-suite-review
 
 permissions:
   contents: read
@@ -22,6 +23,7 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm test
       - run: npm run build
       - if: github.ref == 'refs/heads/main'

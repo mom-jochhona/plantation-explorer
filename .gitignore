@@ -10,3 +10,7 @@ coverage/
 
 # Generated demo build
 /dist/
+
+# Playwright reports
+/playwright-report/
+/test-results/
