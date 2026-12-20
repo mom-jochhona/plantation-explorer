@@ -10,7 +10,7 @@ describe("readPitsCsv", () => {
     assert.equal(pits.length, 152);
     assert.deepEqual(pits[0], {
       id: "AVENUE-1",
-      coordinates: { x: 258, y: 514 },
+      coordinates: { x: 262.53, y: 521.9 },
       photos: ["AVENUE-1_20261123.webp"],
       status: "healthy",
       location: { section: "AVENUE", position: 1 },

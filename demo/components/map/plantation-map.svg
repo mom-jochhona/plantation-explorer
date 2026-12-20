@@ -1,56 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1886 1064">
-  <!--
-    Important!
-    These style could be externalize
-    But. lets keep this inline with the SVG, so that when the SVG is externalize, there will no need to worry about its style
-  -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
   <style>
-    .plot-boundary {
-      fill: none;
-      stroke: #242424;
-      stroke-width: 1.25;
-    }
-
-    .block-boundary {
-      fill: none;
-      stroke: #00a88f;
-      stroke-width: 4;
-      stroke-dasharray: 10 9;
-    }
-
-    .row-separator {
-      fill: none;
-      stroke: #555555;
-      stroke-width: 1.15;
-      opacity: 0.82;
-    }
-
-    .stream {
-      fill: none;
-      stroke: #0798ed;
-      stroke-width: 8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0.95;
-    }
-
-    .map-label {
-      font-family: Arial, sans-serif;
-      font-weight: 600;
-      fill: #263238;
-      text-anchor: middle;
-      dominant-baseline: middle;
-      paint-order: stroke;
-      stroke: #ffffff;
-      stroke-width: 5px;
-      stroke-linejoin: round;
-    }
-
-    .area-label {
-      letter-spacing: 2px;
-    }
+    .plot-boundary { fill: none; stroke: #242424; stroke-width: 1.25; }
+    .block-boundary { fill: none; stroke: #00a88f; stroke-width: 4; stroke-dasharray: 10 9; }
+    .row-separator { fill: none; stroke: #555555; stroke-width: 1.15; opacity: 0.82; }
+    .stream { fill: none; stroke: #0798ed; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0.95; }
+    .map-label { font-family: Arial, sans-serif; font-weight: 600; fill: #263238; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+    .area-label { letter-spacing: 2px; }
   </style>
-  <rect id="background" x="0" y="0" width="1886" height="1064" fill="#ffffff" />
+  <rect id="background" x="0" y="0" width="1920" height="1080" fill="#ffffff" />
+  <g id="original-map-geometry" transform="translate(2.819549 0) scale(1.015037594)">
   <g id="plot-boundary">
     <path id="main-plot-quadrilateral" class="plot-boundary" d="M 354,32 L 1668,510 L 1484,966 L 228,536 Z" />
   </g>
@@ -58,50 +16,30 @@
     <path id="driveway" class="plot-boundary" d="M 322,170 L 373,185 L 363.5,217 L 314,203 Z" style="fill: #aaa;" />
   </g>
   <g id="block-boundaries">
-    <path id="avenue-block" class="block-boundary"
-      d="M 340.85166,17.234441 413.19139,43.468882 278.38278,571.40196 209.04305,549.12447 Z" />
+    <path id="avenue-block" class="block-boundary" d="M 340.85166,17.234441 413.19139,43.468882 278.38278,571.40196 209.04305,549.12447 Z" />
     <path id="wild1-block" class="block-boundary" d="m 1478,414 89,28 -181.0352,528.82723 -80.8562,-28.71537 z" />
-    <path id="wild2-block" class="block-boundary"
-      d="m 1586.5341,451.02271 110.6136,38.31819 -203,513.9773 L 1407,975 Z" />
+    <path id="wild2-block" class="block-boundary" d="m 1586.5341,451.02271 110.6136,38.31819 -203,513.9773 L 1407,975 Z" />
   </g>
   <g id="row-separators">
-    <path id="row-separator-01" class="row-separator"
-      d="m 319.24772,492.34112 c 61.70811,4.9089 202.20983,20.14607 301.09441,162.36548" />
-    <path id="row-separator-02" class="row-separator"
-      d="m 334.99188,413.51168 c 176.62931,8.52352 349.27976,132.30348 401.51269,264.8071" />
-    <path id="row-separator-03" class="row-separator"
-      d="m 349.99188,344.25584 c 284.73539,29.37495 421.21529,168.53109 496.1868,374.90761" />
-    <path id="row-separator-04" class="row-separator"
-      d="M 362.33299,271.91472 C 710.9541,326.25181 833.82543,439.91652 936.70558,748.5198" />
-    <path id="row-separator-05" class="row-separator"
-      d="M 389.99188,203.40305 C 846.21258,270.81701 940.91778,499.79654 1010,772.13198" />
-    <path id="row-separator-06" class="row-separator"
-      d="m 414.99188,134.97665 c 175,20 328.93807,80.65888 443.93807,180.65888 120,105 165.10865,246.70559 230.10865,466.70559" />
-    <path id="row-separator-07" class="row-separator"
-      d="M 801.17094,198.5981 C 1049.2015,387.78893 1123.7919,584.84897 1176.6749,861.1654" />
-    <path id="row-separator-08" class="row-separator"
-      d="M 925.10892,245.53243 C 1173.2831,464.62453 1228.184,673.47799 1256.2992,878.2174" />
-    <path id="row-separator-09" class="row-separator"
-      d="m 1066.2441,296.45082 c 133.3136,95.00901 221.8099,358.60432 255.8003,511.59059" />
-    <path id="row-separator-10" class="row-separator"
-      d="m 1282.8077,373.62752 c 42.3097,61.01137 89.739,167.54256 117.7076,266.32192" />
-    <path id="row-separator-11" class="row-separator"
-      d="m 1369.199,408.59594 c 2.9086,4.87899 58.7419,98.88319 66.4104,138.47009" />
-    <path id="row-separator-12" class="row-separator"
-      d="m 1196.9033,346.26572 c 72.1461,72.57145 150.0863,259.92639 168.2973,362.71634" />
+    <path id="row-separator-01" class="row-separator" d="m 319.24772,492.34112 c 61.70811,4.9089 202.20983,20.14607 301.09441,162.36548" />
+    <path id="row-separator-02" class="row-separator" d="m 334.99188,413.51168 c 176.62931,8.52352 349.27976,132.30348 401.51269,264.8071" />
+    <path id="row-separator-03" class="row-separator" d="m 349.99188,344.25584 c 284.73539,29.37495 421.21529,168.53109 496.1868,374.90761" />
+    <path id="row-separator-04" class="row-separator" d="M 362.33299,271.91472 C 710.9541,326.25181 833.82543,439.91652 936.70558,748.5198" />
+    <path id="row-separator-05" class="row-separator" d="M 389.99188,203.40305 C 846.21258,270.81701 940.91778,499.79654 1010,772.13198" />
+    <path id="row-separator-06" class="row-separator" d="m 414.99188,134.97665 c 175,20 328.93807,80.65888 443.93807,180.65888 120,105 165.10865,246.70559 230.10865,466.70559" />
+    <path id="row-separator-07" class="row-separator" d="M 801.17094,198.5981 C 1049.2015,387.78893 1123.7919,584.84897 1176.6749,861.1654" />
+    <path id="row-separator-08" class="row-separator" d="M 925.10892,245.53243 C 1173.2831,464.62453 1228.184,673.47799 1256.2992,878.2174" />
+    <path id="row-separator-09" class="row-separator" d="m 1066.2441,296.45082 c 133.3136,95.00901 221.8099,358.60432 255.8003,511.59059" />
+    <path id="row-separator-10" class="row-separator" d="m 1282.8077,373.62752 c 42.3097,61.01137 89.739,167.54256 117.7076,266.32192" />
+    <path id="row-separator-11" class="row-separator" d="m 1369.199,408.59594 c 2.9086,4.87899 58.7419,98.88319 66.4104,138.47009" />
+    <path id="row-separator-12" class="row-separator" d="m 1196.9033,346.26572 c 72.1461,72.57145 150.0863,259.92639 168.2973,362.71634" />
   </g>
   <g id="stream-feature">
     <path id="stream1" class="stream" d="M 1570,440 C 1570,680 1390,700 1410,980" />
     <path id="stream2" class="stream" d="M 1580,440 C 1570,680 1390,700 1400,980" />
   </g>
-  <!-- Map orientation and area labels -->
   <g id="map-labels">
-    <!-- Avenue -->
-    <text id="label-avenue" class="map-label area-label text-xl" x="230" y="600" transform="rotate(18 230 600)">
-      AVENUE
-    </text>
-
-    <!-- Plantation rows -->
+    <text id="label-avenue" class="map-label area-label text-lg" x="230" y="600" transform="rotate(18 230 600)">AVENUE</text>
     <g id="row-labels">
       <text id="label-r1" class="map-label text-lg" x="190" y="500">R1</text>
       <text id="label-r2" class="map-label text-lg" x="205" y="430">R2</text>
@@ -110,23 +48,17 @@
       <text id="label-r5" class="map-label text-lg" x="255" y="220">R5</text>
       <text id="label-r6" class="map-label text-lg" x="270" y="150">R6</text>
       <text id="label-r7" class="map-label text-lg" x="290" y="80">R7</text>
-      <text id="label-r8" class="map-label text-lg" x="820" y="170">R8</text>
-      <text id="label-r9" class="map-label text-lg" x="960" y="220">R9</text>
-      <text id="label-r10" class="map-label text-lg" x="1100" y="270">R10</text>
-      <text id="label-r11" class="map-label text-lg" x="1220" y="310">R11</text>
-      <text id="label-r12" class="map-label text-lg" x="1320" y="355">R12</text>
+      <text id="label-r8" class="map-label text-lg" x="780" y="150">R8</text>
+      <text id="label-r9" class="map-label text-lg" x="910" y="200">R9</text>
+      <text id="label-r10" class="map-label text-lg" x="1020" y="240">R10</text>
+      <text id="label-r11" class="map-label text-lg" x="1130" y="280">R11</text>
+      <text id="label-r12" class="map-label text-lg" x="1290" y="340">R12</text>
       <text id="label-r13" class="map-label text-lg" x="1410" y="380">R13</text>
     </g>
-
-    <!-- Wild areas -->
     <g id="wild-area-labels">
-      <text id="label-wild1" class="map-label area-label text-xl" x="1540" y="390" transform="rotate(18 1540 390)">
-        WILD1
-      </text>
-
-      <text id="label-wild2" class="map-label area-label text-xl" x="1660" y="428" transform="rotate(18 1660 428)">
-        WILD2
-      </text>
+      <text id="label-wild1" class="map-label area-label text-lg" x="1540" y="390" transform="rotate(18 1540 390)">WILD1</text>
+      <text id="label-wild2" class="map-label area-label text-lg" x="1660" y="428" transform="rotate(18 1660 428)">WILD2</text>
     </g>
+  </g>
   </g>
 </svg>
