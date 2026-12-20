@@ -3,7 +3,12 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["node_modules/**", "dist/**"],
+    ignores: [
+      "node_modules/**",
+      "dist/**",
+      "playwright-report/**",
+      "test-results/**",
+    ],
   },
   {
     files: ["**/*.js", "**/*.mjs"],
@@ -24,7 +29,22 @@ export default [
     },
   },
   {
-    files: ["**/*.test.js", "scripts/**/*.js", "scripts/**/*.mjs"],
+    files: ["tests/e2e/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
+    },
+  },
+  {
+    files: [
+      "**/*.test.js",
+      "**/*.spec.js",
+      "playwright.config.js",
+      "scripts/**/*.js",
+      "scripts/**/*.mjs",
+    ],
     languageOptions: {
       globals: {
         ...globals.node,
