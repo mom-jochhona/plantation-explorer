@@ -54,10 +54,9 @@ The repository separates the reusable component library from the demo applicatio
 │   └── style.css                # Public stylesheet entry point
 ├── scripts/
 │   ├── data/                    # CSV generation and validation
-│   ├── assemble-html.mjs
-│   ├── build-demo.mjs
-│   ├── dev-build.mjs
+│   ├── assemble-html.mjs        # Expands reusable HTML fragments
 │   └── optimize_images.py
+├── vite.config.js
 ├── .github/workflows/
 │   └── build-deploy.yml
 ├── eslint.config.js
@@ -91,18 +90,7 @@ The `demo/` directory contains the plantation explorer application.
 
 ### Build output
 
-The build creates a deployable application in `dist/`:
-
-```text
-dist/
-├── index.html
-├── style.css
-├── app.js
-├── data.js
-└── images/
-```
-
-The build assembles the HTML, bundles the demo JavaScript and CSS, and copies the generated data module and demo images. The `dist/` directory is generated and is not committed to the repository.
+Vite creates a deployable application in `dist/`. It bundles the demo entry point, styles, imported library modules, and referenced assets. Generated filenames and chunking are managed by Vite. The `dist/` directory is generated and is not committed to the repository.
 
 ## Styling approach
 
@@ -205,33 +193,26 @@ npm run data:validate
 ### Build the demo
 
 ```bash
-npm run build:demo
+npm run build
 ```
 
-This generates the deployable application in `dist/`.
+This generates the deployable application in `dist/` using Vite.
 
-To serve the built application locally:
+Preview the production build locally:
 
 ```bash
-cd dist
-python3 -m http.server 8000
+npm run preview
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Vite serves the built application locally (by default at [http://localhost:4173](http://localhost:4173)).
 
 ### Live development
 
-Run the build watcher and local server in separate terminals:
-
 ```bash
-npm run dev:build
+npm run dev
 ```
 
-```bash
-npm run dev:serve
-```
-
-The watcher rebuilds the demo when files in `demo/`, `lib/`, or the relevant build scripts change. BrowserSync serves `dist/` and reloads the browser after a successful build.
+Vite serves the demo with hot module replacement (HMR), so source changes appear in the browser without a separate build watcher or static server.
 
 ## Photograph workflow
 
@@ -275,7 +256,7 @@ When changes are pushed to `main`, the workflow runs the same checks and build, 
 
 - HTML, CSS, JavaScript (ES modules), and SVG
 - Native Custom Elements
-- Node.js and npm
+- Node.js, npm, and Vite
 - Python and Pillow for local photograph optimization
 - GitHub Actions and GitHub Pages
 - ImageKit for photograph delivery
