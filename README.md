@@ -208,13 +208,21 @@ Install dependencies:
 npm ci
 ```
 
-### Run the full test workflow
+### Run the automated checks
 
 ```bash
 npm test
 ```
 
-This runs data generation and validation, ESLint, Prettier formatting checks, Node.js unit tests, and Playwright browser tests.
+This runs ESLint, Prettier formatting checks, Node.js unit tests, and Playwright browser tests. It does **not** generate or validate plantation data.
+
+The data generation and validation steps are part of the build workflow instead:
+
+```bash
+npm run build
+```
+
+The build script runs `npm run data` first (generation, validation, and formatting of `demo/js/data.js`), then runs the Vite production build. Run `npm run data` separately when you want to regenerate and validate the data without building the demo.
 
 ### Test strategy
 
