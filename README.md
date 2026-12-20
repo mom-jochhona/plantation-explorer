@@ -1,14 +1,18 @@
 # Plantation Explorer
 
-A reusable library for building interactive plantation maps, with a demo application for exploring and documenting planting locations.
+A reusable library for building interactive plantation maps, with a demo application that demonstrates the library in use.
 
-**Live application:** [https://mom-jochhona.github.io/plantation-explorer/](https://mom-jochhona.github.io/plantation-explorer/)
+**Live demo:** [https://mom-jochhona.github.io/plantation-explorer/](https://mom-jochhona.github.io/plantation-explorer/)
 
-## What it does
+## What it provides
 
-The application brings plantation pit locations and their photographs together on an interactive SVG map. It makes it easier to inspect individual planting locations, explore their details, and document the plantation over time.
+Plantation Explorer provides reusable UI components and utilities for building interactive plantation maps. The library brings together map visualization, plantation pit details, filtering, navigation, and shared styling so that applications can present and explore planting locations.
 
-### Features
+### Demo application
+
+The demo application uses the library to bring plantation pit locations and their photographs together on an interactive SVG map. It demonstrates how the components can be combined to inspect individual planting locations, explore their details, and document a plantation over time.
+
+### Demo features
 
 - Interactive SVG plantation map with mouse, touchpad, and touchscreen zoom and pan.
 - Individually identifiable plantation pits, with visual markers for plant status.
@@ -75,7 +79,7 @@ The `lib/` directory contains reusable UI components and application-independent
 
 The library is consumed directly by the demo; it does not have a separate build process. The dependency direction is **demo → library**. Library code should not depend on demo markup, application logic, or page layout.
 
-### Demo application
+### Demo application details
 
 The `demo/` directory contains the plantation explorer application.
 
@@ -90,7 +94,7 @@ The `demo/` directory contains the plantation explorer application.
 
 ### Build output
 
-Vite creates a deployable application in `dist/`. It bundles the demo entry point, styles, imported library modules, and referenced assets. Generated filenames and chunking are managed by Vite. The `dist/` directory is generated and is not committed to the repository.
+Vite creates a deployable demo application in `dist/`. It bundles the demo entry point, styles, imported library modules, and referenced assets. Generated filenames and chunking are managed by Vite. The `dist/` directory is generated and is not committed to the repository.
 
 ## Styling approach
 
