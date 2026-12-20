@@ -36,8 +36,9 @@ The repository separates the reusable component library from the demo applicatio
 │   ├── css/                     # Demo page styles and design tokens
 │   ├── data/
 │   │   ├── pits.csv             # Authoring source of truth
-│   │   ├── data-schema.js       # Data fields and validation rules
-│   │   └── enums.js             # Allowed statuses, types, and purposes
+│   │   ├── enums.js             # Demo statuses, types, and purposes
+│   │   ├── dataset-assertions.js # Demo dataset integrity checks
+│   │   └── status-styles.js     # Demo marker colours
 │   ├── images/                  # Logos, icons, and other demo assets
 │   ├── js/
 │   │   ├── app.js               # Application entry point
@@ -47,6 +48,8 @@ The repository separates the reusable component library from the demo applicatio
 │   │   └── utils/
 │   └── index.html               # Vite application entry point
 ├── lib/
+│   ├── data/
+│   │   └── schema.js            # Public pit record structure
 │   ├── components/
 │   │   ├── filter-data/
 │   │   ├── map/
@@ -70,14 +73,19 @@ The repository separates the reusable component library from the demo applicatio
 
 ### Library
 
-The `lib/` directory contains reusable UI components and application-independent utilities.
+The `lib/` directory contains reusable UI components, the structural plantation data contract, and application-independent utilities.
 
 - Components are implemented with native JavaScript and Custom Elements.
 - Components use the light DOM rather than Shadow DOM, allowing consumers to style their markup through the shared CSS system.
 - Component implementation, styles, and tests are kept together.
 - Shared filtering and navigation utilities live outside the component directories.
+- `lib/data/schema.js` defines the public plantation pit record structure and is exported from `lib/index.js`. It does not prescribe application-specific status, type, or purpose values.
 
 The library is consumed directly by the demo; it does not have a separate build process. The dependency direction is **demo → library**. Library code should not depend on demo markup, application logic, or page layout.
+
+### Plantation data contract
+
+The reusable map and pit-modal components consume a documented plantation pit model. The contract defines pit fields, statuses, plant types, purposes, photograph naming, runtime-only visibility, and the CSV-to-runtime mapping. See [Plantation data contract](docs/plantation-data-contract.md) before supplying or changing pit data.
 
 ### Component configuration
 
@@ -136,7 +144,8 @@ The `demo/` directory contains the plantation explorer application.
 - `demo/components/map/` supplies the plantation SVG artwork used by the map component.
 - `demo/js/app.js` coordinates the map, filters, URL state, and pit modal.
 - `demo/data/pits.csv` is the source of truth for plantation pit records.
-- `demo/data/data-schema.js` and `demo/data/enums.js` define the data structure and allowed values.
+- `lib/data/schema.js` defines the reusable plantation record structure; `demo/data/enums.js` defines the demo application vocabulary.
+- `demo/data/status-styles.js` and `demo/data/dataset-assertions.js` contain demo-specific presentation and dataset integrity settings.
 - `demo/js/data.js` is generated from the CSV. Do not edit it directly.
 - `demo/js/config.js` contains the base URL used to retrieve photographs.
 - `demo/css/` owns demo page layout, responsive styles, and demo-only tokens.
@@ -253,7 +262,7 @@ Coverage reports are written to `coverage/`.
 
 ### Update plantation data
 
-Edit `demo/data/pits.csv` to add or update pit records. Update `demo/data/enums.js` and `demo/data/data-schema.js` when the allowed values or data model change.
+Edit `demo/data/pits.csv` to add or update pit records. Update `demo/data/enums.js` when the demo vocabulary changes, and `lib/data/schema.js` when the shared record structure changes. Update `demo/data/dataset-assertions.js` only when the demo dataset integrity expectations change.
 
 Generate the runtime data module and validate the CSV:
 
@@ -261,7 +270,7 @@ Generate the runtime data module and validate the CSV:
 npm run data
 ```
 
-This runs the generator, validates the CSV against the schema and enums, and formats `demo/js/data.js`. The generated module is committed because the browser build consumes it directly. Do not edit it by hand.
+This runs the generator, validates the CSV against the library schema and demo enums, and formats `demo/js/data.js`. The generated module is committed because the browser build consumes it directly. Do not edit it by hand.
 
 To validate the CSV without regenerating the runtime module:
 
