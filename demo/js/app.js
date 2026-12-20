@@ -20,6 +20,8 @@ export function initializeApp({
   pitData = pits,
   statusStyles = STATUS_STYLES,
   imageBaseUrl = IMAGE_BASE_URL,
+  mapConfig = {},
+  pitModalConfig = {},
   initializePitFilteringFn = initializePitFiltering,
   getFiltersFn = getFilters,
   createUrlStateFn = createUrlState,
@@ -180,7 +182,11 @@ export function initializeApp({
     backgroundElements,
     pits: pitData,
     imageBaseUrl,
-    purposeSearchParam: FILTER_SEARCH_PARAMS.PURPOSE,
+    config: {
+      ...pitModalConfig,
+      purposeSearchParam:
+        pitModalConfig.purposeSearchParam ?? FILTER_SEARCH_PARAMS.PURPOSE,
+    },
 
     onPitNavigate: (pit) => {
       urlState.setParam("pitId", pit.id);
@@ -220,6 +226,7 @@ export function initializeApp({
 
   const mapComponent = root.querySelector("map-component");
   const { render } = mapComponent.initialize({
+    config: mapConfig,
     pits: pitData,
     statusStyles,
     onPitSelect: (index) => {

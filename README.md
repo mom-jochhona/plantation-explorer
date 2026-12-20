@@ -79,6 +79,55 @@ The `lib/` directory contains reusable UI components and application-independent
 
 The library is consumed directly by the demo; it does not have a separate build process. The dependency direction is **demo → library**. Library code should not depend on demo markup, application logic, or page layout.
 
+### Component configuration
+
+Configuration is supplied when each component is initialized. All options are optional unless stated otherwise; omitted values use the defaults shown below. The demo exposes `mapConfig` and `pitModalConfig` through `initializeApp()` and forwards them to the library.
+
+#### Map
+
+```js
+mapComponent.initialize({
+  pits, statusStyles, onPitSelect,
+  config: {
+    pitRadius: 16, initialZoom: 1, minZoom: 0.5, maxZoom: 10,
+    title: "Interactive map",
+    description: "An interactive map with selectable markers.",
+    northIndicator: { label: "North", imageSrc: "./images/north-indicator.webp" },
+    zoomControl: {
+      groupLabel: "Map zoom controls", zoomInLabel: "Zoom in",
+      zoomOutLabel: "Zoom out", resetLabel: "Reset zoom",
+    },
+  },
+});
+```
+
+`pits`, `statusStyles`, and `onPitSelect` are required. `pitRadius` must be positive, zoom values must satisfy `0 < minZoom < maxZoom`, and `initialZoom` must be within those limits. Text and image-path settings must be non-empty strings. The pit data shape remains the plantation data contract used by the demo.
+
+#### Pit modal
+
+```js
+initPitModal({
+  root: document, pits, resetUrl, navigateTo,
+  config: {
+    imageBaseUrl: "https://example.com/photos", purposeSearchParam: "purpose",
+    emptyPitLabel: "Empty", closeLabel: "Close",
+    previousPitLabel: "Previous pit", nextPitLabel: "Next pit",
+    previousPhotoLabel: "Previous photograph", nextPhotoLabel: "Next photograph",
+    loadingPhotoMessage: "Loading photograph…",
+    noPhotosMessage: "No photographs are linked to this pit yet.",
+    photoLoadErrorMessage: "This photograph could not be loaded.",
+  },
+});
+```
+
+`root`, `pits`, `resetUrl`, and `navigateTo` are required. `backgroundElements` defaults to the root's direct children other than the modal. `onPitNavigate` and `onClose` are optional. The legacy top-level `imageBaseUrl` and `purposeSearchParam` arguments remain supported; values in `config` take precedence.
+
+#### Filter and zoom controls
+
+`filter-data` reads its default label from the `label` attribute. `initialize({ options, onChange, config })` also accepts `config.label` and `config.ariaLabel`; each option must contain string `value` and `label` properties. `onChange` is optional. If no accessible label is supplied, it is derived from the visible label.
+
+`zoom-control.initialize({ onZoomIn, onZoomOut, onReset, config })` accepts the accessible group label and three button labels. The map supplies these through `config.zoomControl`. Standalone defaults are “Map zoom controls”, “Zoom in”, “Zoom out”, and “Reset zoom”.
+
 ### Demo application details
 
 The `demo/` directory contains the plantation explorer application.
