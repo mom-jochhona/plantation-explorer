@@ -1,13 +1,10 @@
 import { pits, STATUS_STYLES } from "./data.js";
 import { IMAGE_BASE_URL } from "./config.js";
-import "../../lib/components/map/map.js";
-import "../../lib/components/filter-data/filter-data.js";
-import { initPitModal } from "../../lib/components/pit-modal/pit-modal.js";
+import { initPitModal, isPitVisible } from "../../lib/index.js";
 import { createUrlState } from "./utils/url-state.js";
 import { createRouter } from "./utils/router.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { initializeFilterPanel } from "./filter-panel.js";
-import { isPitVisible } from "../../lib/utils/pit-visibility.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
 const FILTER_SEARCH_PARAMS = Object.freeze({
