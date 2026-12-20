@@ -133,3 +133,67 @@ test("modal teardown restores background state, cancels interaction and is safe 
   expect(result.closeCalls).toBe(0);
   expect(result.navigationCalls).toBe(0);
 });
+
+test("map reinitialization restores the original viewBox after zooming or panning", async ({
+  page,
+}) => {
+  const result = await page.evaluate(async (path) => {
+    const { pits, STATUS_STYLES } = await import(`/@fs${path}`);
+    const root = document.querySelector("map-component");
+    const map = root.querySelector("#map");
+    const originalViewBox = map.getAttribute("viewBox");
+    const options = {
+      root,
+      pits,
+      statusStyles: STATUS_STYLES,
+      onPitSelect: () => {},
+    };
+
+    const zoomed = root.initialize(options);
+    root.querySelector("#zoom-in").click();
+    const viewBoxAfterZoom = map.getAttribute("viewBox");
+    zoomed.destroy();
+
+    const afterZoomReinitialize = root.initialize(options);
+    const viewBoxAfterZoomReinitialize = map.getAttribute("viewBox");
+    afterZoomReinitialize.destroy();
+
+    const panned = root.initialize(options);
+    const rect = map.getBoundingClientRect();
+    map.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        pointerId: 1,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+      }),
+    );
+    map.dispatchEvent(
+      new PointerEvent("pointermove", {
+        bubbles: true,
+        pointerId: 1,
+        clientX: rect.left + rect.width / 2 + 40,
+        clientY: rect.top + rect.height / 2 + 30,
+      }),
+    );
+    const viewBoxAfterPan = map.getAttribute("viewBox");
+    panned.destroy();
+
+    const afterPanReinitialize = root.initialize(options);
+    const viewBoxAfterPanReinitialize = map.getAttribute("viewBox");
+    afterPanReinitialize.destroy();
+
+    return {
+      originalViewBox,
+      viewBoxAfterZoom,
+      viewBoxAfterZoomReinitialize,
+      viewBoxAfterPan,
+      viewBoxAfterPanReinitialize,
+    };
+  }, helperPath);
+
+  expect(result.viewBoxAfterZoom).not.toBe(result.originalViewBox);
+  expect(result.viewBoxAfterZoomReinitialize).toBe(result.originalViewBox);
+  expect(result.viewBoxAfterPan).not.toBe(result.originalViewBox);
+  expect(result.viewBoxAfterPanReinitialize).toBe(result.originalViewBox);
+});
