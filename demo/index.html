@@ -10,7 +10,7 @@
     <script type="module" src="./js/app.js"></script>
   </head>
 
-  <body>
+  <body data-test="app-body">
     <!-- @include components/header/header.html -->
     <div class="filters-container">
       <button
@@ -57,7 +57,7 @@
       </div>
     </div>
     <pit-modal></pit-modal>
-    <map-component class="block">
+    <map-component data-test="map-component" class="block">
       <!-- @include components/map/plantation-map.svg -->
     </map-component>
   </body>
