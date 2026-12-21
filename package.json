@@ -40,5 +40,16 @@
       "prettier --write"
     ],
     "*.{css,html,json,md,yml,yaml}": "prettier --write"
+  },
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "style": "./lib/style.css",
+  "exports": {
+    ".": {
+      "import": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./data": "./lib/data/index.js",
+    "./style.css": "./lib/style.css"
   }
 }
