@@ -27,6 +27,31 @@
   height: 100%;
 }
 
+.map-attribution {
+  z-index: 20;
+  bottom: var(--size-4);
+  left: var(--size-4);
+  max-width: calc(100% - var(--size-6));
+  padding: var(--size-1) var(--size-2);
+  border: 1px solid rgb(23 33 43 / 12%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 88%);
+  color: #233832;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  box-shadow: 0 1px 4px rgb(23 33 43 / 12%);
+}
+
+.map-attribution a {
+  color: #2d896f;
+  text-decoration: none;
+}
+
+.map-attribution a:hover,
+.map-attribution a:focus-visible {
+  text-decoration: underline;
+}
+
 /* Reusable styles for markers rendered by the map component. */
 .pit-marker {
   cursor: pointer;

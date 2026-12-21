@@ -30,6 +30,38 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('[data-test="pit-marker"]').first()).toBeVisible();
 });
 
+test("renders the library attribution as a fixed map overlay", async ({
+  page,
+}) => {
+  const attribution = page.getByText("mom-jochhona/plantation-explorer", {
+    exact: true,
+  });
+  const mapComponent = page.locator("map-component");
+
+  await expect(attribution).toBeVisible();
+  await expect(attribution).toHaveAttribute(
+    "href",
+    "https://github.com/mom-jochhona/plantation-explorer",
+  );
+  await expect(page.locator('[data-test="code-attribution"]')).toContainText(
+    "powered by",
+  );
+  await expect(page.locator(".site-footer")).toHaveCount(0);
+
+  const initialBounds = await mapComponent
+    .locator(".map-attribution")
+    .boundingBox();
+
+  await page.getByRole("button", { name: "Zoom in" }).click();
+
+  const zoomedBounds = await mapComponent
+    .locator(".map-attribution")
+    .boundingBox();
+
+  expect(zoomedBounds.x).toBe(initialBounds.x);
+  expect(zoomedBounds.y).toBe(initialBounds.y);
+});
+
 test("renders accessible SVG pit markers", async ({ page }) => {
   const markers = page.locator('[data-test="pit-marker"]');
 
