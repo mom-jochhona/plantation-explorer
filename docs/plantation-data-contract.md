@@ -7,9 +7,9 @@ The plantation model is intentional: consumers supply plantation pits using this
 ## Sources of truth
 
 - `demo/data/pits.csv` is the demo's editable authoring source.
-- `lib/data/schema.js` defines the public pit record fields and validation rules.
+- `lib/data/schema.js` defines the public pit record fields and structural validation rules.
 - `demo/data/enums.js` defines the demo application status, plant-type, and purpose values.
-- `scripts/data/read-pits-csv.mjs` converts CSV rows into runtime pit objects.
+- `scripts/data/parse-pits-csv.js` parses and normalizes the demo's CSV records.
 - `demo/js/data.js` is generated output. Do not edit it directly.
 
 The schema defines only the shared record structure. Status, type, and purpose values belong to each consuming application; the values documented here describe this demo. The demo also owns its dataset-specific assertions and marker colours under `demo/data/`.
@@ -54,33 +54,33 @@ const pit = {
 
 ### Field reference
 
-| Field | Type | Requirement | Meaning and use |
-| --- | --- | --- | --- |
-| `id` | string | Required; unique within the collection | Stable pit identifier. Used in marker labels, modal details, URLs, and photograph naming. |
-| `coordinates` | object | Required | Position in the plantation SVG's coordinate system, not latitude/longitude. |
-| `coordinates.x` | finite number | Required | Horizontal SVG coordinate. |
-| `coordinates.y` | finite number | Required | Vertical SVG coordinate. |
-| `status` | string | Required | Plant/pit status. Drives the marker's base style and is used by the status filter. |
-| `location` | object | Required | Human-readable plantation location. |
-| `location.section` | string | Required | Section or row label, such as `R1` or `AVENUE`. |
-| `location.position` | integer | Required | Position within the section. Displayed with the section in the modal. |
-| `photos` | string array | Required; may be empty | Photograph filenames/relative paths, in display order. The modal uses them to build image URLs. |
-| `plantationDate` | string | Required by the current schema; may be empty | Planting date in `YYYYMMDD` form. Used with the date encoded in a photo filename to calculate plant age. |
-| `name` | object | Optional in the shared schema; the demo requires it except for `empty` status | Plant identity. |
-| `name.common` | string | Required when `name` is present | Common/display name; used by map labels, name filtering, and modal/photo alternative text. |
-| `name.scientific` | string | Required when `name` is present | Scientific name. |
-| `type` | string | Required | Plant growth/form category; used by the type filter. |
-| `purposes` | string array | Required; may be empty | One or more planting purposes; used by the purpose filter and shown as links in the modal. |
-| `observation` | object with string values | Required | Reserved observation metadata. The current schema validates each value as a string but does not define named observation keys or render this field in the UI. |
-| `remark` | object | Optional | Optional action/attention panel in the modal. If present, all three properties below are required. |
-| `remark.title` | string | Required when `remark` is present | Panel heading. |
-| `remark.titleColor` | string | Required when `remark` is present | Intended title colour. The current modal does not yet apply this value to styling. |
-| `remark.text` | string | Required when `remark` is present | Panel content. |
-| `overrides` | object | Optional; must not be empty | Per-pit marker style overrides. |
-| `overrides.fill` | string | Optional | SVG marker fill colour, overriding the status fill. |
-| `overrides.stroke` | string | Optional | SVG marker stroke colour, overriding the status stroke. |
+| Field               | Type                      | Requirement                                                                   | Meaning and use                                                                                                                                               |
+| ------------------- | ------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                | string                    | Required; unique within the collection                                        | Stable pit identifier. Used in marker labels, modal details, URLs, and photograph naming.                                                                     |
+| `coordinates`       | object                    | Required                                                                      | Position in the plantation SVG's coordinate system, not latitude/longitude.                                                                                   |
+| `coordinates.x`     | finite number             | Required                                                                      | Horizontal SVG coordinate.                                                                                                                                    |
+| `coordinates.y`     | finite number             | Required                                                                      | Vertical SVG coordinate.                                                                                                                                      |
+| `status`            | string                    | Required                                                                      | Plant/pit status. Drives the marker's base style and is used by the status filter.                                                                            |
+| `location`          | object                    | Required                                                                      | Human-readable plantation location.                                                                                                                           |
+| `location.section`  | string                    | Required                                                                      | Section or row label, such as `R1` or `AVENUE`.                                                                                                               |
+| `location.position` | integer                   | Required                                                                      | Position within the section. Displayed with the section in the modal.                                                                                         |
+| `photos`            | string array              | Required; may be empty                                                        | Photograph filenames/relative paths, in display order. The modal uses them to build image URLs.                                                               |
+| `plantationDate`    | string                    | Required by the current schema; may be empty                                  | Planting date in `YYYYMMDD` form. Used with the date encoded in a photo filename to calculate plant age.                                                      |
+| `name`              | object                    | Optional in the shared schema; the demo requires it except for `empty` status | Plant identity.                                                                                                                                               |
+| `name.common`       | string                    | Required when `name` is present                                               | Common/display name; used by map labels, name filtering, and modal/photo alternative text.                                                                    |
+| `name.scientific`   | string                    | Required when `name` is present                                               | Scientific name.                                                                                                                                              |
+| `type`              | string                    | Required                                                                      | Plant growth/form category; used by the type filter.                                                                                                          |
+| `purposes`          | string array              | Required; may be empty                                                        | One or more planting purposes; used by the purpose filter and shown as links in the modal.                                                                    |
+| `observation`       | object with string values | Required                                                                      | Reserved observation metadata. The current schema validates each value as a string but does not define named observation keys or render this field in the UI. |
+| `remark`            | object                    | Optional                                                                      | Optional action/attention panel in the modal. If present, all three properties below are required.                                                            |
+| `remark.title`      | string                    | Required when `remark` is present                                             | Panel heading.                                                                                                                                                |
+| `remark.titleColor` | string                    | Required when `remark` is present                                             | Intended title colour. The current modal does not yet apply this value to styling.                                                                            |
+| `remark.text`       | string                    | Required when `remark` is present                                             | Panel content.                                                                                                                                                |
+| `overrides`         | object                    | Optional; must not be empty                                                   | Per-pit marker style overrides.                                                                                                                               |
+| `overrides.fill`    | string                    | Optional                                                                      | SVG marker fill colour, overriding the status fill.                                                                                                           |
+| `overrides.stroke`  | string                    | Optional                                                                      | SVG marker stroke colour, overriding the status stroke.                                                                                                       |
 
-The demo validator rejects unknown pit fields and unknown nested properties in `coordinates`, `location`, `name`, `remark`, and `overrides`. Treat additions or renames as schema changes: update the schema, CSV reader/generator where applicable, consumers, tests, and this document together.
+The structural validator rejects unknown pit fields and unknown nested properties in `coordinates`, `location`, `name`, `remark`, and `overrides`. Treat additions or renames as schema changes: update the schema, CSV reader/generator where applicable, consumers, tests, and this document together.
 
 ## Allowed values
 
@@ -88,11 +88,11 @@ The demo validator rejects unknown pit fields and unknown nested properties in `
 
 Defined by `PIT_STATUSES` in `demo/data/enums.js`:
 
-| Value | Meaning |
-| --- | --- |
-| `healthy` | Healthy plant. |
-| `weak` | Plant requiring attention. |
-| `empty` | Planting location currently without a plant. |
+| Value     | Meaning                                      |
+| --------- | -------------------------------------------- |
+| `healthy` | Healthy plant.                               |
+| `weak`    | Plant requiring attention.                   |
+| `empty`   | Planting location currently without a plant. |
 
 Every status used by the map must have a matching entry in the `statusStyles` object passed to map initialization. Each style entry supplies SVG `fill` and `stroke` values. A pit's optional `overrides.fill` and `overrides.stroke` take precedence over the corresponding status style.
 
@@ -154,20 +154,20 @@ The library's `isPitVisible(pit)` helper treats a pit as visible unless `isVisib
 
 The CSV is a flattened representation of the pit object:
 
-| CSV column | Runtime property |
-| --- | --- |
-| `id` | `id` |
-| `x`, `y` | `coordinates.x`, `coordinates.y` |
-| `photos` | `photos` (semicolon-separated) |
-| `status` | `status` |
-| `section`, `position` | `location.section`, `location.position` |
-| `name.common`, `name.scientific` | `name.common`, `name.scientific` |
-| `plantationDate` | `plantationDate` |
-| `observation` | `observation` (JSON object) |
-| `type` | `type` |
-| `purposes` | `purposes` (semicolon-separated) |
+| CSV column                                         | Runtime property                                   |
+| -------------------------------------------------- | -------------------------------------------------- |
+| `id`                                               | `id`                                               |
+| `x`, `y`                                           | `coordinates.x`, `coordinates.y`                   |
+| `photos`                                           | `photos` (semicolon-separated)                     |
+| `status`                                           | `status`                                           |
+| `section`, `position`                              | `location.section`, `location.position`            |
+| `name.common`, `name.scientific`                   | `name.common`, `name.scientific`                   |
+| `plantationDate`                                   | `plantationDate`                                   |
+| `observation`                                      | `observation` (JSON object)                        |
+| `type`                                             | `type`                                             |
+| `purposes`                                         | `purposes` (semicolon-separated)                   |
 | `remark.title`, `remark.titleColor`, `remark.text` | `remark.title`, `remark.titleColor`, `remark.text` |
-| `overrides.fill`, `overrides.stroke` | `overrides.fill`, `overrides.stroke` |
+| `overrides.fill`, `overrides.stroke`               | `overrides.fill`, `overrides.stroke`               |
 
 An empty CSV value becomes an empty list for `photos` and `purposes`. For `observation`, provide valid JSON (normally `{}`). The reader omits `name` for `empty` status records, and omits `remark` or `overrides` when all of their CSV columns are blank.
 
