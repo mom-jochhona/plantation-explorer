@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures.js";
+import { expect, test } from "@playwright/test";
 
 const helperPath = new URL(
   "./component-lifecycle-test-helpers.js",
@@ -14,7 +14,7 @@ test("map teardown removes listeners and repeated initialization keeps only the 
 }) => {
   const result = await page.evaluate(async (path) => {
     const { pits, STATUS_STYLES } = await import(`/@fs${path}`);
-    const root = document.querySelector("map-component");
+    const root = document.querySelector('[data-test="map-component"]');
     let firstSelections = 0;
     let secondSelections = 0;
 
@@ -32,7 +32,7 @@ test("map teardown removes listeners and repeated initialization keeps only the 
     });
 
     first.destroy();
-    const marker = root.querySelector(".pit-marker");
+    const marker = root.querySelector('[data-test="pit-marker"]');
     marker.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     const selectionsAfterFirstDestroy = {
       first: firstSelections,
@@ -42,9 +42,9 @@ test("map teardown removes listeners and repeated initialization keeps only the 
     second.destroy();
     second.destroy();
     const viewBoxAfterDestroy = root
-      .querySelector("#map")
+      .querySelector('[data-test="map"]')
       .getAttribute("viewBox");
-    root.querySelector("#zoom-in").click();
+    root.querySelector('[data-test="zoom-in"]').click();
     marker.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
     const third = root.initialize({
@@ -54,7 +54,7 @@ test("map teardown removes listeners and repeated initialization keeps only the 
       onPitSelect: () => secondSelections++,
     });
     root
-      .querySelector(".pit-marker")
+      .querySelector('[data-test="pit-marker"]')
       .dispatchEvent(new MouseEvent("click", { bubbles: true }));
     third.destroy();
 
@@ -63,7 +63,9 @@ test("map teardown removes listeners and repeated initialization keeps only the 
       firstSelections,
       secondSelections,
       viewBoxAfterDestroy,
-      viewBoxAfterZoomClick: root.querySelector("#map").getAttribute("viewBox"),
+      viewBoxAfterZoomClick: root
+        .querySelector('[data-test="map"]')
+        .getAttribute("viewBox"),
     };
   }, helperPath);
 
@@ -78,8 +80,8 @@ test("modal teardown restores background state, cancels interaction and is safe 
 }) => {
   const result = await page.evaluate(async (path) => {
     const { pits, initPitModal } = await import(`/@fs${path}`);
-    const modalElement = document.querySelector("pit-modal");
-    const background = document.querySelector("map-component");
+    const modalElement = document.querySelector('[data-test="pit-modal"]');
+    const background = document.querySelector('[data-test="map-component"]');
     let closeCalls = 0;
     let navigationCalls = 0;
 
@@ -112,7 +114,7 @@ test("modal teardown restores background state, cancels interaction and is safe 
     second.open(0);
     second.destroy();
 
-    modalElement.querySelector("#close-modal").click();
+    modalElement.querySelector('[data-test="modal-close"]').click();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight" }));
 
     return {
@@ -120,7 +122,8 @@ test("modal teardown restores background state, cancels interaction and is safe 
       inertAfterDestroy: background.inert,
       modalHiddenAfterDestroy:
         modalElement.getAttribute("aria-hidden") === "true",
-      modalClosedAfterStaleCalls: !modalElement.classList.contains("is-open"),
+      modalClosedAfterStaleCalls:
+        modalElement.getAttribute("aria-hidden") === "true",
       closeCalls,
       navigationCalls,
     };
@@ -139,8 +142,8 @@ test("map reinitialization restores the original viewBox after zooming or pannin
 }) => {
   const result = await page.evaluate(async (path) => {
     const { pits, STATUS_STYLES } = await import(`/@fs${path}`);
-    const root = document.querySelector("map-component");
-    const map = root.querySelector("#map");
+    const root = document.querySelector('[data-test="map-component"]');
+    const map = root.querySelector('[data-test="map"]');
     const originalViewBox = map.getAttribute("viewBox");
     const options = {
       root,
@@ -150,7 +153,7 @@ test("map reinitialization restores the original viewBox after zooming or pannin
     };
 
     const zoomed = root.initialize(options);
-    root.querySelector("#zoom-in").click();
+    root.querySelector('[data-test="zoom-in"]').click();
     const viewBoxAfterZoom = map.getAttribute("viewBox");
     zoomed.destroy();
 

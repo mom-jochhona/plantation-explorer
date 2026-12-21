@@ -1,6 +1,4 @@
-import { expect, test } from "./fixtures.js";
-
-const marker = (pitId) => `[data-test="pit-marker"][aria-label*="${pitId}"]`;
+import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -9,11 +7,13 @@ test.beforeEach(async ({ page }) => {
 test("opens pit details, makes the background inert and focuses Close", async ({
   page,
 }) => {
-  const pitMarker = page.locator(marker("AVENUE-1"));
+  const pitMarker = page.locator(
+    '[data-test="pit-marker"][aria-label*="AVENUE-1"]',
+  );
   await pitMarker.focus();
   await page.keyboard.press("Enter");
 
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
   await expect(page.locator('[data-test="pit-title"]')).toContainText(
     "Kanchan",
   );
@@ -22,12 +22,20 @@ test("opens pit details, makes the background inert and focuses Close", async ({
     "aria-hidden",
     "false",
   );
-  await expect(page.locator("body")).toHaveJSProperty("inert", false);
-  await expect(page.locator("map-component")).toHaveJSProperty("inert", true);
+  await expect(page.locator('[data-test="app-body"]')).toHaveJSProperty(
+    "inert",
+    false,
+  );
+  await expect(page.locator('[data-test="map-component"]')).toHaveJSProperty(
+    "inert",
+    true,
+  );
 });
 
 test("traps keyboard focus inside the open dialog", async ({ page }) => {
-  await page.locator(marker("AVENUE-1")).click();
+  await page
+    .locator('[data-test="pit-marker"][aria-label*="AVENUE-1"]')
+    .click();
 
   const closeButton = page.locator('[data-test="modal-close"]');
   await expect(closeButton).toBeFocused();
@@ -42,21 +50,25 @@ test("traps keyboard focus inside the open dialog", async ({ page }) => {
 test("Escape closes the dialog and restores focus to its marker", async ({
   page,
 }) => {
-  const pitMarker = page.locator(marker("AVENUE-1"));
+  const pitMarker = page.locator(
+    '[data-test="pit-marker"][aria-label*="AVENUE-1"]',
+  );
   await pitMarker.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
 
   await page.keyboard.press("Escape");
 
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
   await expect(pitMarker).toBeFocused();
 });
 
 test("navigates between visible pits using the dialog controls", async ({
   page,
 }) => {
-  await page.locator(marker("AVENUE-1")).click();
+  await page
+    .locator('[data-test="pit-marker"][aria-label*="AVENUE-1"]')
+    .click();
 
   const title = page.locator('[data-test="pit-title"]');
   await expect(title).toContainText("Kanchan");
@@ -72,7 +84,9 @@ test("navigates between visible pits using the dialog controls", async ({
 test("arrow keys navigate pits and Shift+Arrow keys navigate photographs", async ({
   page,
 }) => {
-  await page.locator(marker("AVENUE-4")).click();
+  await page
+    .locator('[data-test="pit-marker"][aria-label*="AVENUE-4"]')
+    .click();
 
   const photoCount = page.locator('[data-test="photo-count"]');
   await expect(photoCount).toHaveText("Photo 2 of 2");
@@ -92,7 +106,7 @@ test("shows the no-photographs message for an empty pit", async ({ page }) => {
     .first()
     .click();
 
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
   await expect(page.locator('[data-test="no-photo-message"]')).toBeVisible();
   await expect(page.locator('[data-test="no-photo-message"]')).toHaveText(
     "No photographs are linked to this pit yet.",
@@ -108,7 +122,9 @@ test("loads and navigates photographs in the browser", async ({ page }) => {
     }),
   );
 
-  await page.locator(marker("AVENUE-4")).click();
+  await page
+    .locator('[data-test="pit-marker"][aria-label*="AVENUE-4"]')
+    .click();
 
   const image = page.locator('[data-test="pit-photo"]');
   const photoCount = page.locator('[data-test="photo-count"]');
@@ -127,14 +143,16 @@ test("loads and navigates photographs in the browser", async ({ page }) => {
 test("closes through browser history and restores focus after popstate", async ({
   page,
 }) => {
-  const pitMarker = page.locator(marker("AVENUE-1"));
+  const pitMarker = page.locator(
+    '[data-test="pit-marker"][aria-label*="AVENUE-1"]',
+  );
   await pitMarker.focus();
   await page.keyboard.press("Enter");
 
   await expect(page).toHaveURL(/pitId=AVENUE-1/);
   await page.locator('[data-test="modal-close"]').click();
 
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
   await expect(page).not.toHaveURL(/pitId=/);
   await expect(pitMarker).toBeFocused();
 });

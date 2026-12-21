@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures.js";
+import { expect, test } from "@playwright/test";
 
 test("initializes filters and opens the pit identified by the URL", async ({
   page,
@@ -16,7 +16,7 @@ test("initializes filters and opens the pit identified by the URL", async ({
   await expect(
     page.locator('[data-test="filter-type"] [data-test="filter-select"]'),
   ).toHaveValue("Small Tree");
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
   await expect(page.locator('[data-test="pit-title"]')).toContainText(
     "Kanchan",
   );
@@ -27,7 +27,7 @@ test("does not open a pit hidden by the initial URL filters", async ({
 }) => {
   await page.goto("/?status=weak&pitId=AVENUE-1");
 
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
   await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(1);
   await expect(
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
@@ -37,7 +37,7 @@ test("does not open a pit hidden by the initial URL filters", async ({
 test("ignores an unknown pit ID in the initial URL", async ({ page }) => {
   await page.goto("/?pitId=not-a-real-pit");
 
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
   await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(152);
 });
 
@@ -46,9 +46,9 @@ test("clearing the opened pit URL parameter closes the dialog", async ({
 }) => {
   await page.goto("/?pitId=AVENUE-1");
 
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
   await page.locator('[data-test="modal-close"]').click();
 
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
   await expect(page).not.toHaveURL(/pitId=/);
 });
