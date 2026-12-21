@@ -4,10 +4,10 @@
 
   position: absolute;
   z-index: 25;
-  top: var(--header-height);
+  top: var(--size-0);
   bottom: 0;
   left: 0;
-  width: min(80%, 360px);
+  right: 0;
   pointer-events: none;
 }
 
@@ -51,6 +51,8 @@
 .filters-panel {
   position: absolute;
   inset: 0;
+  right: auto;
+  width: min(80%, 360px);
   padding: calc(var(--size-5) + var(--filters-toggle-size) + var(--size-3))
     var(--size-3) var(--size-4);
   background: #ffffffc9;
