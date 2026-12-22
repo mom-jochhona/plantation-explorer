@@ -102,13 +102,6 @@ plantationExplorer.configure({
   },
   imageBaseUrl: "https://example.com/photos",
   initialZoom: 1,
-  searchParams: {
-    status: "health",
-    name: "plant",
-    type: "kind",
-    purpose: "use",
-    pitId: "pit",
-  },
 });
 ```
 
@@ -117,20 +110,6 @@ plantationExplorer.configure({
 | Property | Type  | Description                                                                                                          |
 | -------- | ----- | -------------------------------------------------------------------------------------------------------------------- |
 | `pits`   | array | Required array of plantation pit records following the [plantation data contract](docs/plantation-data-contract.md). |
-
-#### URL search parameters
-
-The library uses URL search parameters for filter selections and the selected pit. Consumers can override the parameter names through `searchParams`:
-
-| Property               | Default   | Description                                                                 |
-| ---------------------- | --------- | --------------------------------------------------------------------------- |
-| `searchParams.status`  | `status`  | Search parameter for the status filter.                                     |
-| `searchParams.name`    | `name`    | Search parameter for the plant-name filter.                                 |
-| `searchParams.type`    | `type`    | Search parameter for the type filter.                                       |
-| `searchParams.purpose` | `purpose` | Search parameter for the purpose filter and purpose links in the pit modal. |
-| `searchParams.pitId`   | `pitId`   | Search parameter identifying the selected pit in the modal.                 |
-
-All values must be non-empty strings and must be unique.
 
 #### Optional presentation settings
 
