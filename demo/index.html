@@ -11,14 +11,35 @@
   </head>
 
   <body data-test="app-body">
-    <!-- @include components/header/header.html -->
+    <header
+      data-test="site-header"
+      class="site-header flex items-center justify-between gap-2 bg-white"
+    >
+      <div class="brand-wordmarks flex items-center gap-2">
+        <img
+          class="brand-logo"
+          src="images/mom-jochhona-logo-transparent.png"
+          alt="Mom Jochhona"
+        />
+        <img
+          class="brand-wordmark"
+          src="images/mom-jochhona-text-transparent.png"
+          alt="মোম জোছোনা"
+        />
+      </div>
+      <img
+        class="brand-wordmark"
+        src="images/dokhin-hawa-text-transparent.png"
+        alt="দখিন হাওয়া"
+      />
+    </header>
     <plantation-explorer
       data-test="plantation-explorer"
       class="relative flex flex-1 min-w-0 min-h-0 overflow-hidden"
     >
       <!-- @include ../lib/components/plantation-explorer/plantation-explorer.html -->
       <map-component data-test="map-component" class="flex-1 min-w-0 min-h-0">
-        <!-- @include components/map/plantation-map.svg -->
+        <!-- @include assets/plantation-map.svg -->
       </map-component>
     </plantation-explorer>
   </body>
