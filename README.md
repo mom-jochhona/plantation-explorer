@@ -89,46 +89,104 @@ The library is consumed directly by the demo; it does not have a separate build 
 
 The reusable map and pit-modal components consume a documented plantation pit model. The contract defines pit fields, statuses, plant types, purposes, photograph naming, runtime-only visibility, and the CSV-to-runtime mapping. See [Plantation data contract](docs/plantation-data-contract.md) before supplying or changing pit data.
 
-### Component configuration
+### Public configuration API
 
-Configuration is supplied when each component is initialized. All options are optional unless stated otherwise; omitted values use the defaults shown below. The demo exposes `mapConfig` and `pitModalConfig` through `initializeApp()` and forwards them to the library.
+Consuming applications configure the `<plantation-explorer>` element through its `configure()` method. Plantation data and presentation settings are supplied directly as named options:
+
+```js
+plantationExplorer.configure({
+  pits,
+  pitRenderingSpec: {
+    healthy: { fill: "#32b900", stroke: "#17212b" },
+    weak: { fill: "#ff0000", stroke: "#17212b" },
+  },
+  imageBaseUrl: "https://example.com/photos",
+  initialZoom: 1,
+});
+```
+
+#### Required input
+
+| Property | Type  | Description                                                                                                          |
+| -------- | ----- | -------------------------------------------------------------------------------------------------------------------- |
+| `pits`   | array | Required array of plantation pit records following the [plantation data contract](docs/plantation-data-contract.md). |
+
+#### Optional presentation settings
+
+All presentation settings are optional. Omitted settings use the component defaults.
+
+| Property                                | Type   | Description                                                                                                                                            |
+| --------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pitRenderingSpec`                      | object | Consumer-defined rendering specification for plantation pits. The library does not impose an application-specific status vocabulary or colour palette. |
+| `pitRadius`                             | number | Radius of rendered pit markers. Must be greater than zero.                                                                                             |
+| `initialZoom`                           | number | Initial map zoom. Must be within the configured zoom limits.                                                                                           |
+| `minZoom`                               | number | Minimum permitted zoom. Must be greater than zero and less than `maxZoom`.                                                                             |
+| `maxZoom`                               | number | Maximum permitted zoom. Must be greater than `minZoom`.                                                                                                |
+| `title`                                 | string | Accessible map title.                                                                                                                                  |
+| `description`                           | string | Accessible map description.                                                                                                                            |
+| `northIndicator`                        | object | North indicator settings: `label` and `imageSrc`.                                                                                                      |
+| `zoomControl`                           | object | Zoom control accessible labels: `groupLabel`, `zoomInLabel`, `zoomOutLabel`, and `resetLabel`.                                                         |
+| `imageBaseUrl`                          | string | Base URL used to retrieve pit photographs. Defaults to an empty string.                                                                                |
+| `emptyPitLabel`                         | string | Label used when a pit has no plant name. Defaults to `Empty`.                                                                                          |
+| `closeLabel`                            | string | Accessible name for the close button. Defaults to `Close`.                                                                                             |
+| `previousPitLabel` / `nextPitLabel`     | string | Labels for previous/next pit navigation.                                                                                                               |
+| `previousPhotoLabel` / `nextPhotoLabel` | string | Accessible names for previous/next photograph controls.                                                                                                |
+| `loadingPhotoMessage`                   | string | Message shown while a photograph loads.                                                                                                                |
+| `noPhotosMessage`                       | string | Message shown when a pit has no photographs.                                                                                                           |
+| `photoLoadErrorMessage`                 | string | Message shown when a photograph cannot be loaded.                                                                                                      |
+
+The public method accepts application-owned pit data and presentation choices without requiring applications to call internal initialization functions. The options remain flat at the public boundary; the library maps them to the relevant component configuration internally.
 
 #### Map
 
 ```js
 mapComponent.initialize({
   pits,
-  statusStyles: {
+  pitRenderingSpec: {
     healthy: { fill: "#32b900", stroke: "#17212b" },
     weak: { fill: "#ff0000", stroke: "#17212b" },
     empty: { fill: "#ffffff", stroke: "#17212b" },
   },
   onPitSelect,
   config: {
-    pitRadius: 16, initialZoom: 1, minZoom: 0.5, maxZoom: 10,
+    pitRadius: 16,
+    initialZoom: 1,
+    minZoom: 0.5,
+    maxZoom: 10,
     title: "Interactive map",
     description: "An interactive map with selectable markers.",
-    northIndicator: { label: "North", imageSrc: "./images/north-indicator.webp" },
+    northIndicator: {
+      label: "North",
+      imageSrc: "./images/north-indicator.webp",
+    },
     zoomControl: {
-      groupLabel: "Map zoom controls", zoomInLabel: "Zoom in",
-      zoomOutLabel: "Zoom out", resetLabel: "Reset zoom",
+      groupLabel: "Map zoom controls",
+      zoomInLabel: "Zoom in",
+      zoomOutLabel: "Zoom out",
+      resetLabel: "Reset zoom",
     },
   },
 });
 ```
 
-`pits` and `onPitSelect` are required. `statusStyles` is an optional consumer-owned mapping from pit status to SVG `fill` and `stroke` values; the library does not prescribe default status colours. Statuses without a supplied style use the SVG presentation defaults. `pitRadius` must be positive, zoom values must satisfy `0 < minZoom < maxZoom`, and `initialZoom` must be within those limits. Text and image-path settings must be non-empty strings. The pit data shape remains the plantation data contract used by the demo.
+`pits` and `onPitSelect` are required. `pitRenderingSpec` is an optional consumer-owned mapping from pit status to SVG `fill` and `stroke` values; the library does not prescribe default status colours. Statuses without a supplied style use the SVG presentation defaults. `pitRadius` must be positive, zoom values must satisfy `0 < minZoom < maxZoom`, and `initialZoom` must be within those limits. Text and image-path settings must be non-empty strings. The pit data shape remains the plantation data contract used by the demo.
 
 #### Pit modal
 
 ```js
 initPitModal({
-  root: document, pits, resetUrl, navigateTo,
+  root: document,
+  pits,
+  resetUrl,
+  navigateTo,
   config: {
-    imageBaseUrl: "https://example.com/photos", purposeSearchParam: "purpose",
-    emptyPitLabel: "Empty", closeLabel: "Close",
-    previousPitLabel: "Previous pit", nextPitLabel: "Next pit",
-    previousPhotoLabel: "Previous photograph", nextPhotoLabel: "Next photograph",
+    imageBaseUrl: "https://example.com/photos",
+    emptyPitLabel: "Empty",
+    closeLabel: "Close",
+    previousPitLabel: "Previous pit",
+    nextPitLabel: "Next pit",
+    previousPhotoLabel: "Previous photograph",
+    nextPhotoLabel: "Next photograph",
     loadingPhotoMessage: "Loading photograph…",
     noPhotosMessage: "No photographs are linked to this pit yet.",
     photoLoadErrorMessage: "This photograph could not be loaded.",
@@ -136,7 +194,7 @@ initPitModal({
 });
 ```
 
-`root`, `pits`, `resetUrl`, and `navigateTo` are required. `backgroundElements` defaults to the root's direct children other than the modal. `onPitNavigate` and `onClose` are optional. The legacy top-level `imageBaseUrl` and `purposeSearchParam` arguments remain supported; values in `config` take precedence.
+`root`, `pits`, `resetUrl`, and `navigateTo` are required. `backgroundElements` defaults to the root's direct children other than the modal. `onPitNavigate` and `onClose` are optional. The legacy top-level `imageBaseUrl` argument remains supported; a value in `config` takes precedence.
 
 #### Filter and zoom controls
 
@@ -175,9 +233,7 @@ Shared design tokens live in `lib/tokens.css` and are exposed through `lib/style
 Utility classes are the primary way to express default layout and presentation in component markup. They are concise, composable wrappers over individual styling behaviors.
 
 ```html
-<div class="flex flex-col gap-2 w-full filters-container">
-  ...
-</div>
+<div class="flex flex-col gap-2 w-full filters-container">...</div>
 ```
 
 Here, the utility classes define the default layout, while `filters-container` is a descriptive hook for contextual styling.

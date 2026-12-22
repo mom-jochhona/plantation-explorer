@@ -72,18 +72,18 @@ test("map teardown removes listeners and repeated initialization keeps only the 
   expect(result.viewBoxAfterZoomClick).toBe(result.viewBoxAfterDestroy);
 });
 
-test("status styles are optional, consumer-configurable, and ignore legacy pit overrides", async ({
+test("pit rendering specifications are optional, consumer-configurable, and ignore legacy pit overrides", async ({
   page,
 }) => {
   const result = await page.evaluate(async (path) => {
     const { pits } = await import(`/@fs${path}`);
     const root = document.querySelector('[data-test="map-component"]');
-    const statusStyles = {
+    const pitRenderingSpec = {
       healthy: { fill: "#123456", stroke: "#abcdef" },
     };
     const configured = root.initialize({
       pits,
-      statusStyles,
+      pitRenderingSpec,
       onPitSelect: () => {},
     });
     const healthyIndex = pits.findIndex((pit) => pit.status === "healthy");
@@ -139,9 +139,9 @@ test("map rejects invalid consumer status style configuration", async ({
       { healthy: { fill: "" } },
     ];
 
-    return invalidConfigurations.map((statusStyles) => {
+    return invalidConfigurations.map((pitRenderingSpec) => {
       try {
-        root.initialize({ pits, statusStyles, onPitSelect: () => {} });
+        root.initialize({ pits, pitRenderingSpec, onPitSelect: () => {} });
         return null;
       } catch (error) {
         return error.message;
@@ -150,9 +150,9 @@ test("map rejects invalid consumer status style configuration", async ({
   }, helperPath);
 
   expect(errors).toEqual([
-    "Map status styles must be an object.",
-    'Map status style "healthy" must be an object.',
-    'Map status style "healthy" fill must be a non-empty string.',
+    "Map pit rendering specification must be an object.",
+    'Map pit rendering style "healthy" must be an object.',
+    'Map pit rendering style "healthy" fill must be a non-empty string.',
   ]);
 });
 
