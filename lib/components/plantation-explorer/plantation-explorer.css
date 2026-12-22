@@ -107,3 +107,46 @@
     transition: none;
   }
 }
+
+/* Visible summary of the currently displayed pits. */
+.filter-results {
+  position: absolute;
+  z-index: 20;
+  top: var(--size-5);
+  right: calc(var(--size-4) + var(--size-12) + var(--size-3));
+  height: var(--size-11);
+  margin: 0;
+  padding: 0 var(--size-4);
+  border: 0;
+  background: var(--text-main);
+  box-shadow: var(--shadow-map);
+  color: var(--surface);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: filter-results-attention 1.8s ease-out 2;
+}
+
+@keyframes filter-results-attention {
+  0%,
+  100% {
+    box-shadow: var(--shadow-map);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--text-main) 25%, transparent),
+      var(--shadow-map);
+  }
+}
+
+@media (max-width: 700px) {
+  .filter-results {
+    right: calc(var(--size-4) + var(--size-10) + var(--size-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-results {
+    animation: none;
+  }
+}
