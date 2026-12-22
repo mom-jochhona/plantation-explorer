@@ -12,20 +12,14 @@ async function fixture() {
   return { root, demo };
 }
 
-test("assembles demo component fragments", async () => {
+test("assembles demo assets", async () => {
   const { root, demo } = await fixture();
 
   try {
-    await mkdir(join(demo, "components/header"), { recursive: true });
-    await writeFile(
-      join(demo, "components/header/header.html"),
-      "<header>Header</header>",
-    );
-    const html = await assembleHtml(
-      "<!-- @include components/header/header.html -->",
-      demo,
-    );
-    assert.match(html, /<header>Header<\/header>/);
+    await mkdir(join(demo, "assets"), { recursive: true });
+    await writeFile(join(demo, "assets/map.svg"), "<svg>Map</svg>");
+    const html = await assembleHtml("<!-- @include assets/map.svg -->", demo);
+    assert.match(html, /<svg>Map<\/svg>/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -54,17 +48,17 @@ test("rejects circular fragment includes", async () => {
   const { root, demo } = await fixture();
 
   try {
-    await mkdir(join(demo, "components/header"), { recursive: true });
+    await mkdir(join(demo, "assets"), { recursive: true });
     await writeFile(
-      join(demo, "components/header/first.html"),
-      "<!-- @include components/header/second.html -->",
+      join(demo, "assets/first.html"),
+      "<!-- @include assets/second.html -->",
     );
     await writeFile(
-      join(demo, "components/header/second.html"),
-      "<!-- @include components/header/first.html -->",
+      join(demo, "assets/second.html"),
+      "<!-- @include assets/first.html -->",
     );
     await assert.rejects(
-      assembleHtml("<!-- @include components/header/first.html -->", demo),
+      assembleHtml("<!-- @include assets/first.html -->", demo),
       /Circular HTML fragment include/,
     );
   } finally {
@@ -72,7 +66,7 @@ test("rejects circular fragment includes", async () => {
   }
 });
 
-test("rejects include paths outside allowed component directories", async () => {
+test("rejects include paths outside allowed directories", async () => {
   const { root, demo } = await fixture();
 
   try {

@@ -19,7 +19,7 @@ function isWithin(directory, filePath) {
 
 export async function assembleHtml(template, rootDirectory = demoRoot) {
   const allowedRoots = [
-    resolve(rootDirectory, "components"),
+    resolve(rootDirectory, "assets"),
     resolve(rootDirectory, "../lib/components"),
   ];
   const includePattern = /<!--\s*@include\s+([\w./-]+)\s*-->/g;
