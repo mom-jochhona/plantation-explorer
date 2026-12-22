@@ -24,7 +24,7 @@ async function createOutputPath() {
 }
 
 describe("generateData", () => {
-  it("serializes pit records with enum references and preserves nested data", async () => {
+  it("serializes pit records with plain string values and preserves nested data", async () => {
     const pits = [
       {
         id: "R1-1",
@@ -52,39 +52,12 @@ describe("generateData", () => {
     );
 
     assert.deepEqual(generated.pits, pits);
-    assert.deepEqual(generated.STATUS, {
-      HEALTHY: "healthy",
-      WEAK: "weak",
-      EMPTY: "empty",
-    });
-    assert.equal("STATUS_STYLES" in generated, false);
-    assert.match(source, /"status": STATUS\.HEALTHY/);
-    assert.match(source, /"type": PLANT_TYPES\.SMALL_TREE/);
+    assert.deepEqual(Object.keys(generated), ["pits"]);
+    assert.match(source, /"status": "healthy"/);
+    assert.match(source, /"type": "Small Tree"/);
     assert.match(source, /"purposes": \[/);
-    assert.match(source, /PLANT_PURPOSES\.FLOWER_SHOWY/);
-    assert.match(source, /PLANT_PURPOSES\.BIODIVERSITY/);
-  });
-
-  it("rejects unknown enum values", () => {
-    const basePit = {
-      id: "R1-1",
-      status: "healthy",
-      type: "Small Tree",
-      purposes: ["Flower (Showy)"],
-    };
-
-    assert.throws(
-      () => generateData([{ ...basePit, status: "unknown" }]),
-      /Unknown STATUS value "unknown"/,
-    );
-    assert.throws(
-      () => generateData([{ ...basePit, type: "Unknown plant type" }]),
-      /Unknown PLANT_TYPES value "Unknown plant type"/,
-    );
-    assert.throws(
-      () => generateData([{ ...basePit, purposes: ["Unknown purpose"] }]),
-      /Unknown PLANT_PURPOSES value "Unknown purpose"/,
-    );
+    assert.match(source, /"Flower \(Showy\)"/);
+    assert.doesNotMatch(source, /\b(?:STATUS|PLANT_TYPES|PLANT_PURPOSES)\b/);
   });
 });
 

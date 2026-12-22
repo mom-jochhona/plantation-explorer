@@ -8,7 +8,6 @@ The plantation model is intentional: consumers supply plantation pits using this
 
 - `demo/data/pits.csv` is the demo's editable authoring source.
 - `lib/data/schema.js` defines the public pit record fields and structural validation rules.
-- `demo/data/enums.js` defines the demo application status, plant-type, and purpose values.
 - `scripts/data/parse-pits-csv.js` parses and normalizes the demo's CSV records.
 - `demo/js/data.js` is generated output. Do not edit it directly.
 
@@ -86,7 +85,7 @@ The structural validator rejects unknown pit fields and unknown nested propertie
 
 ### Status
 
-Defined by `PIT_STATUSES` in `demo/data/enums.js`:
+The demo currently uses these values:
 
 | Value     | Meaning                                      |
 | --------- | -------------------------------------------- |
@@ -100,7 +99,7 @@ An `empty` pit must not have a `name` property. The demo validator requires `typ
 
 ### Plant types
 
-Defined by `PLANT_TYPES` in `demo/data/enums.js`:
+The demo currently uses these values:
 
 - `Big Tree`
 - `Medium Tree`
@@ -116,7 +115,7 @@ Defined by `PLANT_TYPES` in `demo/data/enums.js`:
 
 ### Purposes
 
-Defined by `PLANT_PURPOSES` in `demo/data/enums.js`:
+The demo currently uses these values:
 
 - `Flower (Showy)`
 - `Flower (Fragrant)`
@@ -173,8 +172,8 @@ An empty CSV value becomes an empty list for `photos` and `purposes`. For `obser
 
 ## Validation and dataset-specific assertions
 
-Run `npm run data:validate` to validate the CSV after editing it. Run `npm run data` to regenerate `demo/js/data.js` and validate the result. The demo validator applies the library structural schema, then adds demo-specific vocabulary and dataset assertions.
+Run `npm run data:validate` to validate the CSV after editing it. Run `npm run data` to regenerate `demo/js/data.js` and validate the result. The demo validator applies the library structural schema, then adds demo-specific status/name rules and dataset assertions.
 
 The demo validator additionally checks that the demo dataset contains exactly 152 pits, including 10 empty pits and 1 weak pit. These assertions live in `demo/data/dataset-assertions.js`; they are not part of the reusable schema and do not constrain consumer datasets. The demo supplies its marker colours through application-level `pitRenderingSpec` configuration in `demo/js/config.js`.
 
-The demo validator checks the shared field structure, demo enum membership, and demo-specific status/name rules, but it does not enforce a date format for `plantationDate` or verify that photo filenames contain a valid date. The date format and filename convention above are therefore producer/consumer expectations; malformed dates simply cannot produce a calculated plant age.
+The demo validator checks the shared field structure and demo-specific status/name rules, but it does not enforce a fixed list of plant types or purposes, a date format for `plantationDate`, or verify that photo filenames contain a valid date. The date format and filename convention above are therefore producer/consumer expectations; malformed dates simply cannot produce a calculated plant age.

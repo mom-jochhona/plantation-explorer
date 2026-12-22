@@ -2,41 +2,24 @@ import { pathToFileURL } from "node:url";
 import { readPitsCsv } from "./read-pits-csv.mjs";
 import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
 import { validatePits } from "../../lib/data/validate-pits.js";
-import {
-  PIT_STATUSES,
-  PLANT_TYPES,
-  PLANT_PURPOSES,
-} from "../../demo/data/enums.js";
 
-function validateDemoVocabulary(pits) {
+const PIT_STATUSES = ["healthy", "weak", "empty"];
+
+function validateDemoRules(pits) {
   const errors = [];
 
   for (const pit of pits) {
     const label = pit.id ?? "(unknown id)";
 
-    if (!Object.values(PIT_STATUSES).includes(pit.status)) {
+    if (!PIT_STATUSES.includes(pit.status)) {
       errors.push(`${label}.status: invalid value "${pit.status}"`);
     }
 
-    if (!Object.values(PLANT_TYPES).includes(pit.type)) {
-      errors.push(`${label}.type: invalid value "${pit.type}"`);
-    }
-
-    if (Array.isArray(pit.purposes)) {
-      pit.purposes.forEach((purpose, index) => {
-        if (!Object.values(PLANT_PURPOSES).includes(purpose)) {
-          errors.push(
-            `${label}.purposes[${index}]: invalid value "${purpose}"`,
-          );
-        }
-      });
-    }
-
-    if (pit.status === PIT_STATUSES.EMPTY && Object.hasOwn(pit, "name")) {
+    if (pit.status === "empty" && Object.hasOwn(pit, "name")) {
       errors.push(`${label}.name: must not be present`);
     } else if (
-      Object.values(PIT_STATUSES).includes(pit.status) &&
-      pit.status !== PIT_STATUSES.EMPTY &&
+      PIT_STATUSES.includes(pit.status) &&
+      pit.status !== "empty" &&
       !Object.hasOwn(pit, "name")
     ) {
       errors.push(`${label}.name: missing required field`);
@@ -56,7 +39,7 @@ export function validateData(sourcePits) {
   }
 
   errors.push(...validatePits(sourcePits));
-  errors.push(...validateDemoVocabulary(sourcePits));
+  errors.push(...validateDemoRules(sourcePits));
 
   for (const [status, expectedCount] of Object.entries(
     DATASET_ASSERTIONS.statusCounts,
@@ -86,7 +69,7 @@ async function runValidation() {
   }
 
   console.log(`Validated ${pits.length} pits successfully.`);
-  console.log(`Statuses: ${Object.values(PIT_STATUSES).join(", ")}`);
+  console.log(`Statuses: ${PIT_STATUSES.join(", ")}`);
 }
 
 if (
