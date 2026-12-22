@@ -4,21 +4,6 @@ export const STATUS = {
   EMPTY: "empty",
 };
 
-export const STATUS_STYLES = {
-  healthy: {
-    fill: "#32b900",
-    stroke: "#17212b",
-  },
-  weak: {
-    fill: "#ff0000",
-    stroke: "#17212b",
-  },
-  empty: {
-    fill: "#ffffff",
-    stroke: "#17212b",
-  },
-};
-
 export const PLANT_TYPES = {
   BIG_TREE: "Big Tree",
   MEDIUM_TREE: "Medium Tree",

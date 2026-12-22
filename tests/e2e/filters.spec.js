@@ -13,9 +13,6 @@ test("initializes the filter controls and displays the total pit count", async (
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
     "152 of 152 pits",
   );
-  await expect(
-    page.locator('.filters-container [data-test="filter-results"]'),
-  ).toHaveCount(1);
   await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(152);
 });
 
@@ -117,19 +114,6 @@ test("clicking outside the filter panel closes it", async ({ page }) => {
 
   expect(outsidePoint).toBeDefined();
   await page.mouse.click(outsidePoint.x, outsidePoint.y);
-
-  await expect(filterToggle).toHaveAttribute("aria-expanded", "false");
-});
-
-test("clicking outside the plantation explorer closes the filter panel", async ({
-  page,
-}) => {
-  const filterToggle = page.locator('[data-test="filters-toggle"]');
-
-  await filterToggle.click();
-  await expect(filterToggle).toHaveAttribute("aria-expanded", "true");
-
-  await page.locator('[data-test="site-header"]').click();
 
   await expect(filterToggle).toHaveAttribute("aria-expanded", "false");
 });

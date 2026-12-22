@@ -1,4 +1,4 @@
-import { getInternalNavigationUrl } from "../../../../lib/utils/internal-navigation.js";
+import { getInternalNavigationUrl } from "../../../lib/utils/internal-navigation.js";
 
 export function createRouter({ root, location, onNavigate }) {
   function handleClick(event) {
