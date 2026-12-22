@@ -2,7 +2,4 @@
 @import url("../../lib/style.css");
 @import url("./tokens.css");
 @import url("./base.css");
-@import url("./filters.css");
-@import url("./filter-results.css");
-@import url("../components/map/map.css");
 @import url("../components/header/header.css");
