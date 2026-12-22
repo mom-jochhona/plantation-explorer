@@ -57,6 +57,7 @@ describe("generateData", () => {
       WEAK: "weak",
       EMPTY: "empty",
     });
+    assert.equal("STATUS_STYLES" in generated, false);
     assert.match(source, /"status": STATUS\.HEALTHY/);
     assert.match(source, /"type": PLANT_TYPES\.SMALL_TREE/);
     assert.match(source, /"purposes": \[/);
