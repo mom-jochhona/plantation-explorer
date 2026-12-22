@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-});
 
 test("initializes the filter controls and displays the total pit count", async ({
   page,
