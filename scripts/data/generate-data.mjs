@@ -1,57 +1,10 @@
 import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { readPitsCsv } from "./read-pits-csv.mjs";
-import {
-  PIT_STATUSES,
-  PLANT_TYPES,
-  PLANT_PURPOSES,
-} from "../../demo/data/enums.js";
 import { validateData } from "./validate-data.mjs";
 
 export function generateData(pits) {
-  const definitions = [
-    ["STATUS", PIT_STATUSES],
-    ["PLANT_TYPES", PLANT_TYPES],
-    ["PLANT_PURPOSES", PLANT_PURPOSES],
-  ];
-
-  const exports = definitions
-    .map(
-      ([name, value]) =>
-        `export const ${name} = ${JSON.stringify(value, null, 2)};\n`,
-    )
-    .join("\n");
-
-  const enumReferences = new Map();
-  function enumReference(enumName, values, value) {
-    const entry = Object.entries(values).find(
-      ([, enumValue]) => enumValue === value,
-    );
-    if (!entry) {
-      throw new Error(`Unknown ${enumName} value "${value}"`);
-    }
-
-    const [key] = entry;
-    const marker = `__ENUM_REFERENCE_${enumName}_${key}__`;
-    enumReferences.set(JSON.stringify(marker), `${enumName}.${key}`);
-    return marker;
-  }
-
-  const serializablePits = pits.map((pit) => ({
-    ...pit,
-    status: enumReference("STATUS", PIT_STATUSES, pit.status),
-    type: enumReference("PLANT_TYPES", PLANT_TYPES, pit.type),
-    purposes: pit.purposes.map((purpose) =>
-      enumReference("PLANT_PURPOSES", PLANT_PURPOSES, purpose),
-    ),
-  }));
-
-  let serializedPits = JSON.stringify(serializablePits, null, 2);
-  for (const [marker, reference] of enumReferences) {
-    serializedPits = serializedPits.replaceAll(marker, reference);
-  }
-
-  return `${exports}\nexport const pits = ${serializedPits};\n`;
+  return `export const pits = ${JSON.stringify(pits, null, 2)};\n`;
 }
 
 export async function generateDataFile({

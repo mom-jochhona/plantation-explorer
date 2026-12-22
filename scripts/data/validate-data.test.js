@@ -49,7 +49,6 @@ describe("validateData", () => {
     const errors = validateData(invalidPits);
 
     assert.ok(errors.includes('R1-1.status: invalid value "unknown"'));
-    assert.ok(errors.includes('R1-1.type: invalid value "Unknown type"'));
     assert.ok(errors.includes("R1-1.coordinates: expected an object"));
     assert.ok(errors.includes("R1-1.location.position: expected a number"));
     assert.ok(errors.includes("R1-1.name: expected an object"));
@@ -65,6 +64,30 @@ describe("validateData", () => {
     assert.ok(errors.includes("R1-1.name: must not be present"));
     assert.ok(errors.includes("(unknown id): missing or invalid id"));
     assert.ok(errors.includes("R1-1.overrides: must not be empty"));
+  });
+
+  it("accepts consumer-defined plant types and purposes", () => {
+    const customPits = [
+      {
+        id: "CUSTOM-1",
+        coordinates: { x: 1, y: 2 },
+        photos: [],
+        status: "healthy",
+        location: { section: "CUSTOM", position: 1 },
+        name: { common: "Plant", scientific: "Plantus example" },
+        plantationDate: "",
+        observation: {},
+        type: "Epiphyte",
+        purposes: ["Soil restoration"],
+      },
+    ];
+
+    const errors = validateData(customPits);
+
+    assert.ok(!errors.some((error) => error.includes(".type: invalid value")));
+    assert.ok(
+      !errors.some((error) => error.includes(".purposes[0]: invalid value")),
+    );
   });
 
   it("reports dataset-level count mismatches", () => {
