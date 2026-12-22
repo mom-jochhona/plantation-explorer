@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+const helperPath = new URL(
+  "./component-lifecycle-test-helpers.js",
+  import.meta.url,
+).pathname;
+
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
@@ -149,6 +154,80 @@ test("purpose links navigate through the app filter flow", async ({ page }) => {
     page.locator('[data-test="filter-purpose"] [data-test="filter-select"]'),
   ).toHaveValue("Flower (Showy)");
   await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
+});
+
+test("uses configured search parameter names for pit and purpose navigation", async ({
+  page,
+}) => {
+  await page.evaluate(async (path) => {
+    const module = await import("/@fs" + path);
+    document.querySelector("plantation-explorer").configure({
+      pits: module.pits,
+      searchParams: {
+        status: "health",
+        name: "plant",
+        type: "kind",
+        purpose: "use",
+        pitId: "pit",
+      },
+    });
+  }, helperPath);
+
+  await page.locator('[data-test="pit-marker"]').first().click();
+  await expect(page).toHaveURL(/pit=/);
+  await expect(page).not.toHaveURL(/pitId=/);
+
+  await page
+    .locator('[data-test="pit-purpose-link"][data-purpose="Flower (Showy)"]')
+    .click();
+  await expect(page).toHaveURL(/use=/);
+  await expect(page).not.toHaveURL(/purpose=/);
+});
+
+test("restores filters using consumer-configured search parameter names", async ({
+  page,
+}) => {
+  await page.evaluate(async (path) => {
+    const module = await import("/@fs" + path);
+    document.querySelector("plantation-explorer").configure({
+      pits: module.pits,
+      searchParams: {
+        status: "health",
+        name: "plant",
+        type: "kind",
+        purpose: "use",
+        pitId: "pit",
+      },
+    });
+    history.replaceState(
+      history.state,
+      "",
+      "/?health=weak&plant=Golden%20Shower&kind=Small%20Tree&use=Flower%20%28Showy%29",
+    );
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }, helperPath);
+
+  await expect(
+    page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
+  ).toHaveValue("weak");
+  await expect(
+    page.locator('[data-test="filter-species"] [data-test="filter-select"]'),
+  ).toHaveValue("Golden Shower");
+  await expect(
+    page.locator('[data-test="filter-type"] [data-test="filter-select"]'),
+  ).toHaveValue("Small Tree");
+  await expect(
+    page.locator('[data-test="filter-purpose"] [data-test="filter-select"]'),
+  ).toHaveValue("Flower (Showy)");
+
+  await page.locator('[data-test="clear-filters"]').click();
+  await page.locator('[data-test="filters-toggle"]').click();
+  await page
+    .locator('[data-test="filter-status"] [data-test="filter-select"]')
+    .selectOption("weak");
+
+  await expect(page).toHaveURL(/health=weak/);
+  await expect(page).not.toHaveURL(/status=weak/);
 });
 
 test("restores valid filters from the initial URL", async ({ page }) => {
