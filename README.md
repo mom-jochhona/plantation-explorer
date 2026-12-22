@@ -37,12 +37,11 @@ The repository separates the reusable component library from the demo applicatio
 │   ├── data/
 │   │   ├── pits.csv             # Authoring source of truth
 │   │   ├── enums.js             # Demo statuses, types, and purposes
-│   │   ├── dataset-assertions.js # Demo dataset integrity checks
-│   │   └── status-styles.js     # Demo marker colours
+│   │   └── dataset-assertions.js # Demo dataset integrity checks
 │   ├── images/                  # Logos, icons, and other demo assets
 │   ├── js/
 │   │   ├── app.js               # Application entry point
-│   │   ├── config.js            # External photograph URL configuration
+│   │   ├── config.js            # Photograph URL and marker style configuration
 │   │   ├── data.js              # Generated runtime data; do not edit
 │   │   ├── filter-panel.js
 │   │   └── utils/
@@ -98,7 +97,13 @@ Configuration is supplied when each component is initialized. All options are op
 
 ```js
 mapComponent.initialize({
-  pits, statusStyles, onPitSelect,
+  pits,
+  statusStyles: {
+    healthy: { fill: "#32b900", stroke: "#17212b" },
+    weak: { fill: "#ff0000", stroke: "#17212b" },
+    empty: { fill: "#ffffff", stroke: "#17212b" },
+  },
+  onPitSelect,
   config: {
     pitRadius: 16, initialZoom: 1, minZoom: 0.5, maxZoom: 10,
     title: "Interactive map",
@@ -112,7 +117,7 @@ mapComponent.initialize({
 });
 ```
 
-`pits`, `statusStyles`, and `onPitSelect` are required. `pitRadius` must be positive, zoom values must satisfy `0 < minZoom < maxZoom`, and `initialZoom` must be within those limits. Text and image-path settings must be non-empty strings. The pit data shape remains the plantation data contract used by the demo.
+`pits` and `onPitSelect` are required. `statusStyles` is an optional consumer-owned mapping from pit status to SVG `fill` and `stroke` values; the library does not prescribe default status colours. Statuses without a supplied style use the SVG presentation defaults. `pitRadius` must be positive, zoom values must satisfy `0 < minZoom < maxZoom`, and `initialZoom` must be within those limits. Text and image-path settings must be non-empty strings. The pit data shape remains the plantation data contract used by the demo.
 
 #### Pit modal
 
@@ -148,7 +153,7 @@ The `demo/` directory contains the plantation explorer application.
 - `demo/js/app.js` coordinates the map, filters, URL state, and pit modal.
 - `demo/data/pits.csv` is the source of truth for plantation pit records.
 - `lib/data/schema.js` defines the reusable plantation record structure; `demo/data/enums.js` defines the demo application vocabulary.
-- `demo/data/status-styles.js` and `demo/data/dataset-assertions.js` contain demo-specific presentation and dataset integrity settings.
+- `demo/data/dataset-assertions.js` contains demo-specific dataset integrity settings. Marker colours are configured by the demo application in `demo/js/config.js`.
 - `demo/js/data.js` is generated from the CSV. Do not edit it directly.
 - `demo/js/config.js` contains the base URL used to retrieve photographs.
 - `demo/css/` owns demo page layout, responsive styles, and demo-only tokens.

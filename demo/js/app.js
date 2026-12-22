@@ -1,5 +1,5 @@
-import { pits, STATUS_STYLES } from "./data.js";
-import { IMAGE_BASE_URL } from "./config.js";
+import { pits } from "./data.js";
+import { IMAGE_BASE_URL, STATUS_STYLES } from "./config.js";
 import "./plantation-explorer/index.js";
 
 document.querySelector("plantation-explorer").configure({

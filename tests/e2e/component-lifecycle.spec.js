@@ -13,7 +13,7 @@ test("map teardown removes listeners and repeated initialization keeps only the 
   page,
 }) => {
   const result = await page.evaluate(async (path) => {
-    const { pits, STATUS_STYLES } = await import(`/@fs${path}`);
+    const { pits } = await import(`/@fs${path}`);
     const root = document.querySelector('[data-test="map-component"]');
     let firstSelections = 0;
     let secondSelections = 0;
@@ -21,13 +21,11 @@ test("map teardown removes listeners and repeated initialization keeps only the 
     const first = root.initialize({
       root,
       pits,
-      statusStyles: STATUS_STYLES,
       onPitSelect: () => firstSelections++,
     });
     const second = root.initialize({
       root,
       pits,
-      statusStyles: STATUS_STYLES,
       onPitSelect: () => secondSelections++,
     });
 
@@ -50,7 +48,6 @@ test("map teardown removes listeners and repeated initialization keeps only the 
     const third = root.initialize({
       root,
       pits,
-      statusStyles: STATUS_STYLES,
       onPitSelect: () => secondSelections++,
     });
     root
@@ -73,6 +70,90 @@ test("map teardown removes listeners and repeated initialization keeps only the 
   expect(result.firstSelections).toBe(0);
   expect(result.secondSelections).toBe(2);
   expect(result.viewBoxAfterZoomClick).toBe(result.viewBoxAfterDestroy);
+});
+
+test("status styles are optional, consumer-configurable, and ignore legacy pit overrides", async ({
+  page,
+}) => {
+  const result = await page.evaluate(async (path) => {
+    const { pits } = await import(`/@fs${path}`);
+    const root = document.querySelector('[data-test="map-component"]');
+    const statusStyles = {
+      healthy: { fill: "#123456", stroke: "#abcdef" },
+    };
+    const configured = root.initialize({
+      pits,
+      statusStyles,
+      onPitSelect: () => {},
+    });
+    const healthyIndex = pits.findIndex((pit) => pit.status === "healthy");
+    const weakIndex = pits.findIndex((pit) => pit.status === "weak");
+    const overriddenIndex = pits.findIndex((pit) => pit.overrides?.fill);
+    const configuredStyles = {
+      healthyFill: root
+        .querySelector(`[data-index="${healthyIndex}"]`)
+        .getAttribute("fill"),
+      healthyStroke: root
+        .querySelector(`[data-index="${healthyIndex}"]`)
+        .getAttribute("stroke"),
+      weakFill: root
+        .querySelector(`[data-index="${weakIndex}"]`)
+        .getAttribute("fill"),
+      legacyOverrideFill: root
+        .querySelector(`[data-index="${overriddenIndex}"]`)
+        .getAttribute("fill"),
+    };
+    configured.destroy();
+
+    const unstyled = root.initialize({ pits, onPitSelect: () => {} });
+    const unstyledMarker = root.querySelector(
+      `[data-index="${overriddenIndex}"]`,
+    );
+    const unstyledValues = {
+      fill: unstyledMarker.getAttribute("fill"),
+      stroke: unstyledMarker.getAttribute("stroke"),
+    };
+    unstyled.destroy();
+
+    return { configuredStyles, unstyledValues };
+  }, helperPath);
+
+  expect(result.configuredStyles).toEqual({
+    healthyFill: "#123456",
+    healthyStroke: "#abcdef",
+    weakFill: null,
+    legacyOverrideFill: "#123456",
+  });
+  expect(result.unstyledValues).toEqual({ fill: null, stroke: null });
+});
+
+test("map rejects invalid consumer status style configuration", async ({
+  page,
+}) => {
+  const errors = await page.evaluate(async (path) => {
+    const { pits } = await import(`/@fs${path}`);
+    const root = document.querySelector('[data-test="map-component"]');
+    const invalidConfigurations = [
+      [],
+      { healthy: null },
+      { healthy: { fill: "" } },
+    ];
+
+    return invalidConfigurations.map((statusStyles) => {
+      try {
+        root.initialize({ pits, statusStyles, onPitSelect: () => {} });
+        return null;
+      } catch (error) {
+        return error.message;
+      }
+    });
+  }, helperPath);
+
+  expect(errors).toEqual([
+    "Map status styles must be an object.",
+    'Map status style "healthy" must be an object.',
+    'Map status style "healthy" fill must be a non-empty string.',
+  ]);
 });
 
 test("modal teardown restores background state, cancels interaction and is safe to repeat", async ({
@@ -141,14 +222,13 @@ test("map reinitialization restores the original viewBox after zooming or pannin
   page,
 }) => {
   const result = await page.evaluate(async (path) => {
-    const { pits, STATUS_STYLES } = await import(`/@fs${path}`);
+    const { pits } = await import(`/@fs${path}`);
     const root = document.querySelector('[data-test="map-component"]');
     const map = root.querySelector('[data-test="map"]');
     const originalViewBox = map.getAttribute("viewBox");
     const options = {
       root,
       pits,
-      statusStyles: STATUS_STYLES,
       onPitSelect: () => {},
     };
 
