@@ -6,11 +6,13 @@ import {
   PLANT_TYPES,
   PLANT_PURPOSES,
 } from "../../demo/data/enums.js";
+import { STATUS_STYLES } from "../../demo/data/status-styles.js";
 import { validateData } from "./validate-data.mjs";
 
 export function generateData(pits) {
   const definitions = [
     ["STATUS", PIT_STATUSES],
+    ["STATUS_STYLES", STATUS_STYLES],
     ["PLANT_TYPES", PLANT_TYPES],
     ["PLANT_PURPOSES", PLANT_PURPOSES],
   ];
