@@ -38,7 +38,6 @@ The repository separates the reusable component library from the demo applicatio
 │   │   ├── pits.csv             # Authoring source of truth
 │   │   ├── enums.js             # Demo statuses, types, and purposes
 │   │   ├── dataset-assertions.js # Demo dataset integrity checks
-│   │   └── status-styles.js     # Demo marker colours
 │   ├── images/                  # Logos, icons, and other demo assets
 │   ├── js/
 │   │   ├── app.js               # Application entry point
@@ -98,32 +97,53 @@ Configuration is supplied when each component is initialized. All options are op
 
 ```js
 mapComponent.initialize({
-  pits, statusStyles, onPitSelect,
+  pits,
+  statusStyles: {
+    healthy: { fill: "#32b900", stroke: "#17212b" },
+    weak: { fill: "#ff0000", stroke: "#17212b" },
+    empty: { fill: "#ffffff", stroke: "#17212b" },
+  },
+  onPitSelect,
   config: {
-    pitRadius: 16, initialZoom: 1, minZoom: 0.5, maxZoom: 10,
+    pitRadius: 16,
+    initialZoom: 1,
+    minZoom: 0.5,
+    maxZoom: 10,
     title: "Interactive map",
     description: "An interactive map with selectable markers.",
-    northIndicator: { label: "North", imageSrc: "./images/north-indicator.webp" },
+    northIndicator: {
+      label: "North",
+      imageSrc: "./images/north-indicator.webp",
+    },
     zoomControl: {
-      groupLabel: "Map zoom controls", zoomInLabel: "Zoom in",
-      zoomOutLabel: "Zoom out", resetLabel: "Reset zoom",
+      groupLabel: "Map zoom controls",
+      zoomInLabel: "Zoom in",
+      zoomOutLabel: "Zoom out",
+      resetLabel: "Reset zoom",
     },
   },
 });
 ```
 
-`pits`, `statusStyles`, and `onPitSelect` are required. `pitRadius` must be positive, zoom values must satisfy `0 < minZoom < maxZoom`, and `initialZoom` must be within those limits. Text and image-path settings must be non-empty strings. The pit data shape remains the plantation data contract used by the demo.
+`pits` and `onPitSelect` are required. `statusStyles` is an optional consumer-owned mapping from pit status to SVG `fill` and `stroke` values; the library does not prescribe default status colours. Statuses without a supplied style use the SVG/CSS presentation defaults. `pitRadius` must be positive, zoom values must satisfy `0 < minZoom < maxZoom`, and `initialZoom` must be within those limits. Text and image-path settings must be non-empty strings. The pit data shape remains the plantation data contract used by the demo.
 
 #### Pit modal
 
 ```js
 initPitModal({
-  root: document, pits, resetUrl, navigateTo,
+  root: document,
+  pits,
+  resetUrl,
+  navigateTo,
   config: {
-    imageBaseUrl: "https://example.com/photos", purposeSearchParam: "purpose",
-    emptyPitLabel: "Empty", closeLabel: "Close",
-    previousPitLabel: "Previous pit", nextPitLabel: "Next pit",
-    previousPhotoLabel: "Previous photograph", nextPhotoLabel: "Next photograph",
+    imageBaseUrl: "https://example.com/photos",
+    purposeSearchParam: "purpose",
+    emptyPitLabel: "Empty",
+    closeLabel: "Close",
+    previousPitLabel: "Previous pit",
+    nextPitLabel: "Next pit",
+    previousPhotoLabel: "Previous photograph",
+    nextPhotoLabel: "Next photograph",
     loadingPhotoMessage: "Loading photograph…",
     noPhotosMessage: "No photographs are linked to this pit yet.",
     photoLoadErrorMessage: "This photograph could not be loaded.",
@@ -148,7 +168,7 @@ The `demo/` directory contains the plantation explorer application.
 - `demo/js/app.js` coordinates the map, filters, URL state, and pit modal.
 - `demo/data/pits.csv` is the source of truth for plantation pit records.
 - `lib/data/schema.js` defines the reusable plantation record structure; `demo/data/enums.js` defines the demo application vocabulary.
-- `demo/data/status-styles.js` and `demo/data/dataset-assertions.js` contain demo-specific presentation and dataset integrity settings.
+- `demo/data/dataset-assertions.js` contains demo-specific dataset integrity settings. Marker presentation is configured by the demo application.
 - `demo/js/data.js` is generated from the CSV. Do not edit it directly.
 - `demo/js/config.js` contains the base URL used to retrieve photographs.
 - `demo/css/` owns demo page layout, responsive styles, and demo-only tokens.
@@ -170,9 +190,7 @@ Shared design tokens live in `lib/tokens.css` and are exposed through `lib/style
 Utility classes are the primary way to express default layout and presentation in component markup. They are concise, composable wrappers over individual styling behaviors.
 
 ```html
-<div class="flex flex-col gap-2 w-full filters-container">
-  ...
-</div>
+<div class="flex flex-col gap-2 w-full filters-container">...</div>
 ```
 
 Here, the utility classes define the default layout, while `filters-container` is a descriptive hook for contextual styling.

@@ -12,7 +12,7 @@ The plantation model is intentional: consumers supply plantation pits using this
 - `scripts/data/parse-pits-csv.js` parses and normalizes the demo's CSV records.
 - `demo/js/data.js` is generated output. Do not edit it directly.
 
-The schema defines only the shared record structure. Status, type, and purpose values belong to each consuming application; the values documented here describe this demo. The demo also owns its dataset-specific assertions and marker colours under `demo/data/`.
+The schema defines only the shared record structure. Status, type, and purpose values belong to each consuming application; the values documented here describe this demo. The demo also owns its dataset-specific assertions and marker colours in its application configuration.
 
 ## Pit record
 
@@ -94,7 +94,7 @@ Defined by `PIT_STATUSES` in `demo/data/enums.js`:
 | `weak`    | Plant requiring attention.                   |
 | `empty`   | Planting location currently without a plant. |
 
-Every status used by the map must have a matching entry in the `statusStyles` object passed to map initialization. Each style entry supplies SVG `fill` and `stroke` values. A pit's optional `overrides.fill` and `overrides.stroke` take precedence over the corresponding status style.
+Applications may pass a `statusStyles` object to map initialization to define SVG `fill` and `stroke` values for the statuses they use. The library does not provide default status styles; statuses without a supplied style use the SVG/CSS presentation defaults. A pit's optional `overrides.fill` and `overrides.stroke` take precedence over the corresponding status style.
 
 An `empty` pit must not have a `name` property. The demo validator requires `type`, `purposes`, `plantationDate`, and `observation` for empty pits; it uses `Unknown`, an empty array, an empty string, and an empty object respectively when there is no applicable value. The reusable library schema does not impose this status-dependent rule.
 
@@ -175,6 +175,6 @@ An empty CSV value becomes an empty list for `photos` and `purposes`. For `obser
 
 Run `npm run data:validate` to validate the CSV after editing it. Run `npm run data` to regenerate `demo/js/data.js` and validate the result. The demo validator applies the library structural schema, then adds demo-specific vocabulary and dataset assertions.
 
-The demo validator additionally checks that the demo dataset contains exactly 152 pits, including 10 empty pits and 1 weak pit. These assertions live in `demo/data/dataset-assertions.js`; they are not part of the reusable schema and do not constrain consumer datasets. Status marker colours are likewise demo presentation settings in `demo/data/status-styles.js`.
+The demo validator additionally checks that the demo dataset contains exactly 152 pits, including 10 empty pits and 1 weak pit. These assertions live in `demo/data/dataset-assertions.js`; they are not part of the reusable schema and do not constrain consumer datasets. The demo supplies its marker colours through application-level `statusStyles` configuration.
 
 The demo validator checks the shared field structure, demo enum membership, and demo-specific status/name rules, but it does not enforce a date format for `plantationDate` or verify that photo filenames contain a valid date. The date format and filename convention above are therefore producer/consumer expectations; malformed dates simply cannot produce a calculated plant age.
