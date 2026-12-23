@@ -13,17 +13,33 @@
   <body data-test="app-body">
     <header
       data-test="site-header"
-      class="site-header flex items-center bg-white"
+      class="site-header flex items-center justify-between bg-white"
     >
-      <img
-        class="brand-logo block"
-        src="./images/plantation-explorer.svg"
-        alt=""
-        aria-hidden="true"
-      />
-      <div class="brand-copy flex flex-col justify-center">
-        <h1 class="brand-title text-sm">plantation-explorer</h1>
-        <p class="brand-subtitle text-xs">a মোম জোছোনা initiative</p>
+      <div class="flex">
+        <img
+          class="brand-logo block"
+          src="./images/plantation-explorer.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <div class="brand-copy flex flex-col justify-center">
+          <h1 class="brand-title text-sm">plantation-explorer</h1>
+          <p class="brand-subtitle text-xs">a মোম জোছোনা initiative</p>
+        </div>
+      </div>
+      <div class="flex gap-1">
+        <img
+          class="brand-logo block"
+          src="./images/mom-jochhona-logo-transparent.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="brand-logo-text relative"
+          src="./images/mom-jochhona-text-transparent.png"
+          alt=""
+          aria-hidden="true"
+        />
       </div>
     </header>
     <plantation-explorer

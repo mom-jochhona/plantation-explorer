@@ -10,6 +10,11 @@
   height: var(--logo-size);
 }
 
+.brand-logo-text {
+  height: var(--logo-size);
+  top: -4px;
+}
+
 .brand-copy {
   height: var(--logo-size);
 }
