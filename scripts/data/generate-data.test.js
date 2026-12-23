@@ -24,7 +24,7 @@ async function createOutputPath() {
 }
 
 describe("generateData", () => {
-  it("serializes pit records with plain string values and preserves nested data", async () => {
+  it("serializes pit records as JavaScript data", async () => {
     const pits = [
       {
         id: "R1-1",
@@ -68,7 +68,9 @@ describe("generateDataFile", () => {
     await generateDataFile({ output });
 
     const generatedSource = await readFile(output, "utf8");
-    assert.equal(generatedSource, generateData(await readPitsCsv()));
+    const sourcePits = await readPitsCsv();
+
+    assert.equal(generatedSource, generateData(sourcePits));
   });
 
   it("does not write a file when the source data fails validation", async () => {

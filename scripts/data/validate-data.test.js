@@ -1,16 +1,14 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { beforeEach, describe, it } from "node:test";
 
 import { pits } from "../../demo/js/data.js";
 import { validateData } from "./validate-data.mjs";
 
 describe("validateData", () => {
-  it("accepts the current plant dataset", () => {
-    assert.deepEqual(validateData(pits), []);
-  });
+  let invalidPits;
 
-  it("reports invalid pit records using the schema", () => {
-    const invalidPits = [
+  beforeEach(() => {
+    invalidPits = [
       {
         id: "R1-1",
         status: "unknown",
@@ -42,13 +40,30 @@ describe("validateData", () => {
         status: "weak",
         coordinates: { x: 1, y: 2 },
         location: { section: "R1", position: 3 },
-        name: null,
       },
     ];
+  });
 
+  it("accepts the current plant dataset", () => {
+    assert.deepEqual(validateData(pits), []);
+  });
+
+  it("reports invalid demo status values", () => {
     const errors = validateData(invalidPits);
 
     assert.ok(errors.includes('R1-1.status: invalid value "unknown"'));
+  });
+
+  it("requires names for non-empty pits and forbids names for empty pits", () => {
+    const errors = validateData(invalidPits);
+
+    assert.ok(errors.includes("R1-1.name: must not be present"));
+    assert.ok(errors.includes("(unknown id).name: missing required field"));
+  });
+
+  it("reports structural validation errors", () => {
+    const errors = validateData(invalidPits);
+
     assert.ok(errors.includes("R1-1.coordinates: expected an object"));
     assert.ok(errors.includes("R1-1.location.position: expected a number"));
     assert.ok(errors.includes("R1-1.name: expected an object"));
@@ -56,14 +71,18 @@ describe("validateData", () => {
       errors.includes("R1-1.remark.titleColor: missing required field"),
     );
     assert.ok(errors.includes("R1-1.remark.text: missing required field"));
+    assert.ok(errors.includes("R1-1: duplicate id"));
+    assert.ok(errors.includes("(unknown id): missing or invalid id"));
+    assert.ok(errors.includes("R1-1.overrides: must not be empty"));
+  });
+
+  it("rejects fields that are not part of the data contract", () => {
+    const errors = validateData(invalidPits);
+
     assert.ok(errors.includes("R1-1.section: unexpected field"));
     assert.ok(errors.includes("R1-1.position: unexpected field"));
     assert.ok(errors.includes("R1-1.remarks: unexpected field"));
     assert.ok(errors.includes("R1-1.overrides.color: unexpected field"));
-    assert.ok(errors.includes("R1-1: duplicate id"));
-    assert.ok(errors.includes("R1-1.name: must not be present"));
-    assert.ok(errors.includes("(unknown id): missing or invalid id"));
-    assert.ok(errors.includes("R1-1.overrides: must not be empty"));
   });
 
   it("accepts consumer-defined plant types and purposes", () => {
