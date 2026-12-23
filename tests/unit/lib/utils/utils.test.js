@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { getDate, getPitLocation, getPlantAge } from "./utils.js";
+import {
+  getDate,
+  getPitLocation,
+  getPlantAge,
+} from "../../../../lib/utils/utils.js";
 
 test("formats a pit location from its section and position", () => {
   assert.equal(

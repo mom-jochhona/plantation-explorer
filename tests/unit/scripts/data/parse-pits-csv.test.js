@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { parsePitsCsv } from "./parse-pits-csv.js";
+import { parsePitsCsv } from "../../../../scripts/data/parse-pits-csv.js";
 
 const headers = [
   "id",

@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { assembleHtml } from "./assemble-html.mjs";
+import { assembleHtml } from "../../../scripts/assemble-html.mjs";
 
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), "html-assembly-"));

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 
-import { validatePits } from "./validate-pits.js";
+import { validatePits } from "../../../../lib/data/validate-pits.js";
 
 describe("validatePits", () => {
   let validPit;

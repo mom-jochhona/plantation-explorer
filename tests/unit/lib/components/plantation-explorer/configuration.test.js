@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { resolveConfiguration } from "./configuration.js";
+import { resolveConfiguration } from "../../../../../lib/components/plantation-explorer/configuration.js";
 
 test("requires a pits array", () => {
   assert.throws(() => resolveConfiguration(), /requires a pits array/);
