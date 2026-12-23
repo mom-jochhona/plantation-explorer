@@ -1,8 +1,6 @@
-/* Demo-only design tokens. Shared tokens are defined in lib/tokens.css. */
+/* Demo-only design tokens. */
 
 :root {
-  --header-height: var(--size-17);
-  --page-bg: #fff;
-  --border-color: #aaa;
-  --radius-xs: var(--size-1);
+  --demo-header-height: var(--pe-size-17);
+  --demo-page-background: #fff;
 }

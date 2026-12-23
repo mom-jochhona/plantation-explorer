@@ -1,10 +1,10 @@
 /* Map filter drawer and its stationary toggle control. */
 .filters-container {
-  --filters-toggle-size: var(--size-11);
+  --filters-toggle-size: var(--pe-size-11);
 
   position: absolute;
   z-index: 25;
-  top: var(--size-0);
+  top: var(--pe-size-0);
   bottom: 0;
   left: 0;
   right: 0;
@@ -14,37 +14,37 @@
 .filters-toggle {
   position: absolute;
   z-index: 2;
-  top: var(--size-5);
-  left: var(--size-3);
+  top: var(--pe-size-5);
+  left: var(--pe-size-3);
   width: var(--filters-toggle-size);
   height: var(--filters-toggle-size);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-glass);
-  box-shadow: var(--shadow-map);
-  color: var(--text-main);
+  border-radius: var(--pe-radius-md);
+  background: var(--pe-surface-glass-color);
+  box-shadow: var(--pe-default-shadow);
+  color: var(--pe-text-color);
   line-height: 1;
   cursor: pointer;
   pointer-events: auto;
-  backdrop-filter: blur(var(--blur-sm));
+  backdrop-filter: blur(var(--pe-blur-sm));
 }
 
 .filters-toggle:hover {
-  background: var(--surface);
+  background: var(--pe-surface-color);
 }
 
 .filters-active-count {
   position: absolute;
-  top: calc(-1 * var(--size-1));
-  right: calc(-1 * var(--size-1));
-  min-width: var(--size-5);
-  height: var(--size-5);
-  padding: 0 var(--size-1);
+  top: calc(-1 * var(--pe-size-1));
+  right: calc(-1 * var(--pe-size-1));
+  min-width: var(--pe-size-5);
+  height: var(--pe-size-5);
+  padding: 0 var(--pe-size-1);
   border-radius: 50%;
-  background: var(--focus-color);
+  background: var(--pe-focus-color);
   color: #fff;
-  line-height: var(--size-5);
+  line-height: var(--pe-size-5);
   text-align: center;
 }
 
@@ -53,11 +53,13 @@
   inset: 0;
   right: auto;
   width: min(80%, 360px);
-  padding: calc(var(--size-5) + var(--filters-toggle-size) + var(--size-3))
-    var(--size-3) var(--size-4);
+  padding: calc(
+      var(--pe-size-5) + var(--filters-toggle-size) + var(--pe-size-3)
+    )
+    var(--pe-size-3) var(--pe-size-4);
   background: #ffffffc9;
-  box-shadow: var(--shadow-map);
-  backdrop-filter: blur(var(--blur-md));
+  box-shadow: var(--pe-default-shadow);
+  backdrop-filter: blur(var(--pe-blur-md));
   transform: translateX(-100%);
   visibility: hidden;
   pointer-events: none;
@@ -80,13 +82,13 @@
 .reset-filters {
   position: absolute;
   z-index: 2;
-  top: var(--size-5);
-  left: calc(var(--size-3) + var(--filters-toggle-size) + var(--size-2));
+  top: var(--pe-size-5);
+  left: calc(var(--pe-size-3) + var(--filters-toggle-size) + var(--pe-size-2));
   height: var(--filters-toggle-size);
-  padding: 0 var(--size-4);
+  padding: 0 var(--pe-size-4);
   border: 0;
-  background: var(--focus-color);
-  box-shadow: var(--shadow-map);
+  background: var(--pe-focus-color);
+  box-shadow: var(--pe-default-shadow);
   color: #fff;
   cursor: pointer;
   pointer-events: auto;
@@ -112,15 +114,15 @@
 .filter-results {
   position: absolute;
   z-index: 20;
-  top: var(--size-5);
-  right: calc(var(--size-4) + var(--size-12) + var(--size-3));
-  height: var(--size-11);
+  top: var(--pe-size-5);
+  right: calc(var(--pe-size-4) + var(--pe-size-12) + var(--pe-size-3));
+  height: var(--pe-size-11);
   margin: 0;
-  padding: 0 var(--size-4);
+  padding: 0 var(--pe-size-4);
   border: 0;
-  background: var(--text-main);
-  box-shadow: var(--shadow-map);
-  color: var(--surface);
+  background: var(--pe-text-color);
+  box-shadow: var(--pe-default-shadow);
+  color: var(--pe-surface-color);
   white-space: nowrap;
   pointer-events: none;
   animation: filter-results-attention 1.8s ease-out 2;
@@ -129,19 +131,19 @@
 @keyframes filter-results-attention {
   0%,
   100% {
-    box-shadow: var(--shadow-map);
+    box-shadow: var(--pe-default-shadow);
   }
 
   50% {
     box-shadow:
-      0 0 0 5px color-mix(in srgb, var(--text-main) 25%, transparent),
-      var(--shadow-map);
+      0 0 0 5px color-mix(in srgb, var(--pe-text-color) 25%, transparent),
+      var(--pe-default-shadow);
   }
 }
 
 @media (max-width: 700px) {
   .filter-results {
-    right: calc(var(--size-4) + var(--size-10) + var(--size-2));
+    right: calc(var(--pe-size-4) + var(--pe-size-10) + var(--pe-size-2));
   }
 }
 

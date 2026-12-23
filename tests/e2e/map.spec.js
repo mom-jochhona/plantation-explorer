@@ -9,25 +9,25 @@ test.beforeEach(async ({ page }) => {
 test("renders the library attribution as a fixed map overlay", async ({
   page,
 }) => {
-  await expect(page.locator('[data-test="map-attribution"]')).toBeVisible();
+  await expect(page.locator('[data-test="library-attribution"]')).toBeVisible();
   await expect(
-    page.locator('[data-test="map-attribution-link"]'),
+    page.locator('[data-test="library-attribution-link"]'),
   ).toHaveAttribute(
     "href",
     "https://github.com/mom-jochhona/plantation-explorer",
   );
-  await expect(page.locator('[data-test="map-attribution"]')).toContainText(
+  await expect(page.locator('[data-test="library-attribution"]')).toContainText(
     "Powered by",
   );
 
   const initialBounds = await page
-    .locator('[data-test="map-attribution"]')
+    .locator('[data-test="library-attribution"]')
     .boundingBox();
 
   await page.locator('[data-test="zoom-in"]').click();
 
   const zoomedBounds = await page
-    .locator('[data-test="map-attribution"]')
+    .locator('[data-test="library-attribution"]')
     .boundingBox();
 
   expect(zoomedBounds.x).toBe(initialBounds.x);

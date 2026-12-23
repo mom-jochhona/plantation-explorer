@@ -9,19 +9,19 @@
 }
 
 .gap-1 {
-  gap: var(--gap, var(--size-1));
+  gap: var(--pe-size-1);
 }
 
 .gap-2 {
-  gap: var(--size-2);
+  gap: var(--pe-size-2);
 }
 
 .gap-3 {
-  gap: var(--size-3);
+  gap: var(--pe-size-3);
 }
 
 .gap-4 {
-  gap: var(--size-4);
+  gap: var(--pe-size-4);
 }
 
 .flex-1 {
@@ -45,39 +45,39 @@
 }
 
 .rounded-sm {
-  border-radius: var(--radius-sm);
+  border-radius: var(--pe-radius-sm);
 }
 
 .rounded-md {
-  border-radius: var(--radius-md);
+  border-radius: var(--pe-radius-md);
 }
 
 .rounded-full {
-  border-radius: var(--radius-pill);
+  border-radius: var(--pe-radius-pill);
 }
 
 .bg-white {
-  background: var(--surface);
+  background: var(--pe-surface-color);
 }
 
 .text-main {
-  color: var(--text-main);
+  color: var(--pe-text-color);
 }
 
 .text-xs {
-  font-size: var(--font-xs);
+  font-size: var(--pe-font-size-xs);
 }
 
 .text-sm {
-  font-size: var(--font-sm);
+  font-size: var(--pe-font-size-sm);
 }
 
 .text-lg {
-  font-size: var(--font-lg);
+  font-size: var(--pe-font-size-lg);
 }
 
 .text-xl {
-  font-size: var(--font-xl);
+  font-size: var(--pe-font-size-xl);
 }
 
 .font-bold {
@@ -155,4 +155,17 @@
 /* Preserve the native hidden attribute when display utilities are applied. */
 :where([hidden]) {
   display: none !important;
+}
+
+/* Visually hide content while keeping it available to assistive technology. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

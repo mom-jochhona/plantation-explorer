@@ -1,4 +1,4 @@
-/* Global reset, shared controls and accessibility utilities. */
+/* Global reset and demo page defaults. */
 
 * {
   box-sizing: border-box;
@@ -10,7 +10,7 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: var(--page-bg);
+  background: var(--demo-page-background);
   font-family: Arial, sans-serif;
 }
 
@@ -18,41 +18,4 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-}
-
-button,
-select {
-  padding: var(--size-2) var(--size-3);
-  border: var(--size-0) solid var(--border-color);
-  border-radius: var(--radius-xs);
-  background: var(--surface);
-  cursor: pointer;
-  font: inherit;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.4;
-}
-
-button:focus-visible,
-select:focus-visible {
-  outline: var(--size-0) solid var(--focus-color);
-  outline-offset: var(--size-0);
-}
-
-/* =========================================================
-   ACCESSIBILITY UTILITIES
-========================================================= */
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
