@@ -16,16 +16,36 @@ A reusable JavaScript library for building interactive plantation maps, accompan
 
 ## Usage
 
-The primary integration point is the `<plantation-explorer>` custom element. Import the library JavaScript entry point and stylesheet:
+The primary integration point is the `<plantation-explorer>` custom element. The custom element creates its own filters and pit modal. Provide the map component and its SVG content as a child, then configure the element from your application entry point.
+
+### HTML integration
+
+The page markup only needs to load your application module and provide the map component inside `<plantation-explorer>`. The explorer creates its internal UI automatically. Refer to [`demo/index.html`](demo/index.html) for the complete page markup.
+
+```html
+<head>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <plantation-explorer>
+    <map-component>
+      <!-- Your plantation-map.svg -->
+    </map-component>
+  </plantation-explorer>
+</body>
+```
+
+### JavaScript integration
+
+In `app.js`, import the library and stylesheet, then configure the `<plantation-explorer>` element:
 
 ```js
 import "plantation-explorer";
 import "plantation-explorer/style.css";
-```
 
-Provide the component markup and configure the element with pit data and optional presentation settings:
+// Import or otherwise prepare your source-independent pit records.
+import { pits } from "./data.js";
 
-```js
 document.querySelector("plantation-explorer").configure({
   pits,
   pitRenderingSpec: {
@@ -37,7 +57,7 @@ document.querySelector("plantation-explorer").configure({
 });
 ```
 
-The `pits` array follows the [plantation data contract](docs/plantation-data-contract.md). The contract describes the pit record, supported fields, photograph conventions, and CSV mapping.
+The `pits` array follows the [plantation data contract](docs/plantation-data-contract.md). The contract defines the source-independent pit record, supported fields, and photograph conventions. Prepare data from any source in that shape before passing it to the component.
 
 The package is currently private and is not yet published to npm. The import paths above describe the package entry points; until publication, use the repository's local development setup.
 

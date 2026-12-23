@@ -4,6 +4,19 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
+test("creates its internal UI and preserves the consumer-provided map", async ({
+  page,
+}) => {
+  const explorer = page.locator('[data-test="plantation-explorer"]');
+
+  await expect(explorer.locator('[data-test="filters-container"]')).toHaveCount(
+    1,
+  );
+  await expect(explorer.locator('[data-test="pit-modal"]')).toHaveCount(1);
+  await expect(explorer.locator('[data-test="map-component"]')).toHaveCount(1);
+  await expect(explorer.locator('[data-test="map"]')).toHaveCount(1);
+});
+
 test("initializes the filter controls and displays the total pit count", async ({
   page,
 }) => {
