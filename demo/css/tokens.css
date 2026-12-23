@@ -1,6 +1,8 @@
 /* Demo-only design tokens. */
 
 :root {
-  --demo-header-height: var(--pe-size-17);
+  --logo-size: 44px;
   --demo-page-background: #fff;
+  --brand-title-color: #183b25;
+  --brand-subtitle-color: #718075;
 }
