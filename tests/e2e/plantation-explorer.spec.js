@@ -1,9 +1,14 @@
 import { expect, test } from "@playwright/test";
 
+async function loadApplication(page) {
+  await page.goto("/");
+  await page.evaluate(() => customElements.whenDefined("plantation-explorer"));
+}
+
 test("mounts the explorer root and initializes its child components", async ({
   page,
 }) => {
-  await page.goto("/");
+  await loadApplication(page);
 
   await expect(page.locator('[data-test="plantation-explorer"]')).toBeVisible();
   await expect(page.locator('[data-test="map-component"]')).toBeVisible();
@@ -21,7 +26,7 @@ test("mounts the explorer root and initializes its child components", async ({
 test("tears down and reinitializes the explorer when disconnected and reconnected", async ({
   page,
 }) => {
-  await page.goto("/");
+  await loadApplication(page);
 
   const initialViewBox = await page
     .locator('[data-test="map"]')
@@ -47,7 +52,7 @@ test("tears down and reinitializes the explorer when disconnected and reconnecte
 test("configuring a disconnected explorer does not initialize it", async ({
   page,
 }) => {
-  await page.goto("/");
+  await loadApplication(page);
 
   const initializeCalls = await page.evaluate(() => {
     const element = document.createElement("plantation-explorer");
@@ -66,7 +71,7 @@ test("configuring a disconnected explorer does not initialize it", async ({
 });
 
 test("connecting a configured explorer initializes it", async ({ page }) => {
-  await page.goto("/");
+  await loadApplication(page);
 
   const initializeCalls = await page.evaluate(() => {
     const element = document.createElement("plantation-explorer");
@@ -87,7 +92,7 @@ test("connecting a configured explorer initializes it", async ({ page }) => {
 });
 
 test("disconnecting an explorer destroys its application", async ({ page }) => {
-  await page.goto("/");
+  await loadApplication(page);
 
   const destroyCalls = await page.evaluate(() => {
     const element = document.createElement("plantation-explorer");
@@ -112,7 +117,7 @@ test("disconnecting an explorer destroys its application", async ({ page }) => {
 });
 
 test("reconnecting an explorer initializes it again", async ({ page }) => {
-  await page.goto("/");
+  await loadApplication(page);
 
   const lifecycle = await page.evaluate(() => {
     const element = document.createElement("plantation-explorer");

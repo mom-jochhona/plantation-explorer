@@ -118,7 +118,6 @@ The repository keeps the reusable library, demo application, data tooling, and t
 │   └── style.css                # Public stylesheet entry point
 ├── scripts/
 │   ├── data/                    # CSV reading, generation, and validation
-│   ├── assemble-html.mjs        # Expands HTML fragments
 │   └── optimize_images.py       # Optional local photograph optimization
 ├── tests/
 │   ├── e2e/                     # Playwright browser tests
