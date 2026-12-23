@@ -122,62 +122,44 @@ test("map destroy removes zoom listeners", async ({ page }) => {
 test("map applies consumer rendering specifications to marker styles", async ({
   page,
 }) => {
-  const result = await page.evaluate(async (path) => {
-    const { pits } = await import(`/@fs${path}`);
+  const result = await page.evaluate(() => {
     const root = document.querySelector('[data-test="map-component"]');
+    const renderingPits = [
+      {
+        id: "healthy-pit",
+        status: "healthy",
+        coordinates: { x: 100, y: 100 },
+      },
+      {
+        id: "weak-pit",
+        status: "weak",
+        coordinates: { x: 200, y: 200 },
+      },
+    ];
     const pitRenderingSpec = {
       healthy: { fill: "#123456", stroke: "#abcdef" },
     };
     const map = root.initialize({
-      pits,
+      pits: renderingPits,
       pitRenderingSpec,
       onPitSelect: () => {},
     });
-    const markers = root.querySelectorAll('[data-test="pit-marker"]');
-    const healthyIndex = pits.findIndex((pit) => pit.status === "healthy");
-    const weakIndex = pits.findIndex((pit) => pit.status === "weak");
-    const overriddenIndex = pits.findIndex((pit) => pit.overrides?.fill);
+    const markerFor = (id) => root.querySelector(`[data-test-id="${id}"]`);
     const styles = {
-      healthyFill: markers[healthyIndex].getAttribute("fill"),
-      healthyStroke: markers[healthyIndex].getAttribute("stroke"),
-      weakFill: markers[weakIndex].getAttribute("fill"),
-      configuredLegacyOverrideFill:
-        markers[overriddenIndex].getAttribute("fill"),
+      healthyFill: markerFor("healthy-pit").getAttribute("fill"),
+      healthyStroke: markerFor("healthy-pit").getAttribute("stroke"),
+      weakFill: markerFor("weak-pit").getAttribute("fill"),
     };
 
     map.destroy();
     return styles;
-  }, helperPath);
+  });
 
   expect(result).toEqual({
     healthyFill: "#123456",
     healthyStroke: "#abcdef",
     weakFill: null,
-    configuredLegacyOverrideFill: "#123456",
   });
-});
-
-test("map ignores legacy pit overrides without a rendering specification", async ({
-  page,
-}) => {
-  const result = await page.evaluate(async (path) => {
-    const { pits } = await import(`/@fs${path}`);
-    const root = document.querySelector('[data-test="map-component"]');
-    const map = root.initialize({ pits, onPitSelect: () => {} });
-    const overriddenIndex = pits.findIndex((pit) => pit.overrides?.fill);
-    const marker = root.querySelectorAll('[data-test="pit-marker"]')[
-      overriddenIndex
-    ];
-    const styles = {
-      fill: marker.getAttribute("fill"),
-      stroke: marker.getAttribute("stroke"),
-    };
-
-    map.destroy();
-    return styles;
-  }, helperPath);
-
-  expect(result).toEqual({ fill: null, stroke: null });
 });
 
 test("map rejects invalid consumer status style configuration", async ({

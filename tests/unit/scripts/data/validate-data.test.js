@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 
-import { pits } from "../../../../demo/js/data.js";
+import { pits } from "../../../../demo/js/pits.js";
 import { validateData } from "../../../../scripts/data/validate-data.mjs";
 
 describe("validateData", () => {
@@ -16,11 +16,12 @@ describe("validateData", () => {
         coordinates: null,
         location: { section: "R1", position: "one" },
         name: null,
+        observation: {},
         remark: { title: "Needs attention" },
+        overrides: { color: "red" },
         section: "R1",
         position: 1,
         remarks: [],
-        overrides: { color: "red" },
       },
       {
         id: "R1-1",
@@ -28,7 +29,6 @@ describe("validateData", () => {
         coordinates: { x: 1, y: 2 },
         location: { section: "R1", position: 2 },
         name: { common: "Should not exist", scientific: "" },
-        overrides: {},
       },
       {
         status: "healthy",
@@ -67,13 +67,11 @@ describe("validateData", () => {
     assert.ok(errors.includes("R1-1.coordinates: expected an object"));
     assert.ok(errors.includes("R1-1.location.position: expected a number"));
     assert.ok(errors.includes("R1-1.name: expected an object"));
-    assert.ok(
-      errors.includes("R1-1.remark.titleColor: missing required field"),
-    );
-    assert.ok(errors.includes("R1-1.remark.text: missing required field"));
+    assert.ok(errors.includes("R1-1.observation: unexpected field"));
+    assert.ok(errors.includes("R1-1.remark: unexpected field"));
     assert.ok(errors.includes("R1-1: duplicate id"));
     assert.ok(errors.includes("(unknown id): missing or invalid id"));
-    assert.ok(errors.includes("R1-1.overrides: must not be empty"));
+    assert.ok(errors.includes("R1-1.overrides: unexpected field"));
   });
 
   it("rejects fields that are not part of the data contract", () => {
@@ -82,7 +80,6 @@ describe("validateData", () => {
     assert.ok(errors.includes("R1-1.section: unexpected field"));
     assert.ok(errors.includes("R1-1.position: unexpected field"));
     assert.ok(errors.includes("R1-1.remarks: unexpected field"));
-    assert.ok(errors.includes("R1-1.overrides.color: unexpected field"));
   });
 
   it("accepts consumer-defined plant types and purposes", () => {
@@ -95,7 +92,6 @@ describe("validateData", () => {
         location: { section: "CUSTOM", position: 1 },
         name: { common: "Plant", scientific: "Plantus example" },
         plantationDate: "",
-        observation: {},
         type: "Epiphyte",
         purposes: ["Soil restoration"],
       },

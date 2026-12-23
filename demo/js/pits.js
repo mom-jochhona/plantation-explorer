@@ -12,7 +12,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20251225",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -33,7 +32,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20251225",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -54,7 +52,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20251225",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -75,7 +72,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Sacred", "Flower (Showy)"],
     name: {
@@ -96,7 +92,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -117,7 +112,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20251225",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -138,7 +132,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20251225",
-    observation: {},
     type: "Big Tree",
     purposes: ["Flower (Fragrant)"],
     name: {
@@ -159,7 +152,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Biodiversity"],
     name: {
@@ -180,7 +172,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -201,7 +192,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -222,7 +212,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Aromatic"],
     name: {
@@ -243,7 +232,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -264,7 +252,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit", "Biodiversity"],
     name: {
@@ -285,7 +272,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred", "Flower (Fragrant)", "Flower (Showy)"],
     name: {
@@ -306,7 +292,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred"],
     name: {
@@ -327,7 +312,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Big Tree",
     purposes: ["Flower (Fragrant)"],
     name: {
@@ -348,7 +332,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -369,15 +352,11 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -393,7 +372,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Natural Cleaning"],
     name: {
@@ -414,7 +392,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -435,7 +412,6 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
@@ -456,7 +432,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -477,7 +452,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -498,7 +472,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -519,15 +492,11 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Justicia beddomei",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -543,7 +512,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -564,7 +532,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Aromatic"],
     name: {
@@ -585,7 +552,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -606,15 +572,11 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: [],
     name: {
       common: "Lipstick Plant",
       scientific: "Bixa orellana",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -630,7 +592,6 @@ export const pits = [
       position: 9,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Fragrant)", "Flower (Showy)"],
     name: {
@@ -651,7 +612,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Sacred", "Flower (Showy)"],
     name: {
@@ -672,7 +632,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -693,7 +652,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
   },
@@ -710,7 +668,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Natural Cleaning"],
     name: {
@@ -731,7 +688,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
   },
@@ -748,7 +704,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit", "Biomass"],
     name: {
@@ -769,15 +724,11 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -793,7 +744,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: [],
     name: {
@@ -814,7 +764,6 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Shrub",
     purposes: ["Fruit"],
     name: {
@@ -835,7 +784,6 @@ export const pits = [
       position: 9,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -856,7 +804,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -881,7 +828,6 @@ export const pits = [
       position: 11,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -902,7 +848,6 @@ export const pits = [
       position: 12,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -923,7 +868,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -944,15 +888,11 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred", "Fruit"],
     name: {
       common: "Bilva Patra",
       scientific: "Aegle marmelos",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -968,7 +908,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -989,12 +928,8 @@ export const pits = [
       position: 4,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
-    overrides: {
-      stroke: "#ff0000",
-    },
   },
   {
     id: "R5-5",
@@ -1009,15 +944,11 @@ export const pits = [
       position: 5,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      stroke: "#ff0000",
     },
   },
   {
@@ -1033,12 +964,8 @@ export const pits = [
       position: 6,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
-    overrides: {
-      stroke: "#ff0000",
-    },
   },
   {
     id: "R5-7",
@@ -1053,15 +980,11 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Pterospermum suberifolium",
       scientific: "Pterospermum suberifolium",
-    },
-    overrides: {
-      stroke: "#ff0000",
     },
   },
   {
@@ -1077,15 +1000,11 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: [],
     name: {
       common: "Spanish Cherry",
       scientific: "Mimusops elengi",
-    },
-    overrides: {
-      stroke: "#ff0000",
     },
   },
   {
@@ -1101,15 +1020,11 @@ export const pits = [
       position: 9,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred", "Fruit"],
     name: {
       common: "Bilva Patra",
       scientific: "Aegle marmelos",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1125,7 +1040,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -1146,7 +1060,6 @@ export const pits = [
       position: 11,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -1167,7 +1080,6 @@ export const pits = [
       position: 12,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred"],
     name: {
@@ -1188,7 +1100,6 @@ export const pits = [
       position: 13,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -1209,7 +1120,6 @@ export const pits = [
       position: 14,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -1230,7 +1140,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Big Tree",
     purposes: ["Flower (Fragrant)", "Flower (Showy)"],
     name: {
@@ -1251,17 +1160,11 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Showy)"],
     name: {
       common: "Golden Shower",
       scientific: "Cassia fistula",
-    },
-    remark: {
-      title: "Action Required",
-      titleColor: "#ff0000",
-      text: "This plant is suffering, take an immediate look",
     },
   },
   {
@@ -1277,15 +1180,11 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1301,15 +1200,11 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Shrub",
     purposes: [],
     name: {
       common: "Wild Pomegranate",
       scientific: "Burchellia bubalina",
-    },
-    overrides: {
-      stroke: "#ff0000",
     },
   },
   {
@@ -1325,12 +1220,8 @@ export const pits = [
       position: 5,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
-    overrides: {
-      stroke: "#ff0000",
-    },
   },
   {
     id: "R6-6",
@@ -1345,15 +1236,11 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: [],
     name: {
       common: "Guava",
       scientific: "Psidium guajava",
-    },
-    overrides: {
-      stroke: "#ff0000",
     },
   },
   {
@@ -1369,15 +1256,11 @@ export const pits = [
       position: 7,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      stroke: "#ff0000",
     },
   },
   {
@@ -1393,12 +1276,8 @@ export const pits = [
       position: 8,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
-    overrides: {
-      stroke: "#ff0000",
-    },
   },
   {
     id: "R6-9",
@@ -1413,15 +1292,11 @@ export const pits = [
       position: 9,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1437,7 +1312,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Shrub",
     purposes: ["Fruit"],
     name: {
@@ -1458,7 +1332,6 @@ export const pits = [
       position: 11,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -1479,7 +1352,6 @@ export const pits = [
       position: 12,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -1500,7 +1372,6 @@ export const pits = [
       position: 13,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -1525,7 +1396,6 @@ export const pits = [
       position: 14,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Big Tree",
     purposes: ["Flower (Fragrant)", "Flower (Showy)"],
     name: {
@@ -1546,15 +1416,11 @@ export const pits = [
       position: 15,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: [],
     name: {
       common: "Lipstick Plant",
       scientific: "Bixa orellana",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1570,7 +1436,6 @@ export const pits = [
       position: 16,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -1591,7 +1456,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred", "Flower (Fragrant)", "Flower (Showy)"],
     name: {
@@ -1612,7 +1476,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -1633,7 +1496,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred", "Fruit"],
     name: {
@@ -1654,7 +1516,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -1675,7 +1536,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit", "Biomass"],
     name: {
@@ -1696,7 +1556,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred"],
     name: {
@@ -1717,7 +1576,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -1738,7 +1596,6 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Sacred"],
     name: {
@@ -1759,15 +1616,11 @@ export const pits = [
       position: 9,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1783,7 +1636,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -1804,15 +1656,11 @@ export const pits = [
       position: 11,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Spanish Cherry",
       scientific: "Mimusops elengi",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1828,15 +1676,11 @@ export const pits = [
       position: 12,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1852,7 +1696,6 @@ export const pits = [
       position: 13,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Biodiversity"],
     name: {
@@ -1873,7 +1716,6 @@ export const pits = [
       position: 14,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Fragrant)", "Flower (Showy)"],
     name: {
@@ -1894,15 +1736,11 @@ export const pits = [
       position: 15,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Small Tree",
     purposes: ["Flower (Fragrant)", "Flower (Showy)", "Medicinal"],
     name: {
       common: "Night Jasmine",
       scientific: "Nyctanthes arbor-tristis",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -1918,7 +1756,6 @@ export const pits = [
       position: 16,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -1939,7 +1776,6 @@ export const pits = [
       position: 17,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
@@ -1960,7 +1796,6 @@ export const pits = [
       position: 18,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit", "Biodiversity"],
     name: {
@@ -1981,7 +1816,6 @@ export const pits = [
       position: 19,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Biodiversity"],
     name: {
@@ -2002,7 +1836,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -2023,7 +1856,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
   },
@@ -2040,15 +1872,11 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Natural Cleaning"],
     name: {
       common: "Soap Nut",
       scientific: "Sapindus mukorossi",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -2064,7 +1892,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Aromatic"],
     name: {
@@ -2085,7 +1912,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2106,15 +1932,11 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: [],
     name: {
       common: "Lipstick Plant",
       scientific: "Bixa orellana",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -2130,7 +1952,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -2151,15 +1972,11 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
       common: "Unknown",
       scientific: "Unknown",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -2175,7 +1992,6 @@ export const pits = [
       position: 9,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2196,7 +2012,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred"],
     name: {
@@ -2217,7 +2032,6 @@ export const pits = [
       position: 11,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -2238,7 +2052,6 @@ export const pits = [
       position: 12,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -2259,7 +2072,6 @@ export const pits = [
       position: 13,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -2280,7 +2092,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260826",
-    observation: {},
     type: "Big Tree",
     purposes: ["Sacred", "Flower (Fragrant)", "Flower (Edible)", "Fruit"],
     name: {
@@ -2301,7 +2112,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Sacred"],
     name: {
@@ -2322,7 +2132,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2343,7 +2152,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
   },
@@ -2360,7 +2168,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -2381,7 +2188,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2402,7 +2208,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2423,7 +2228,6 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -2444,7 +2248,6 @@ export const pits = [
       position: 9,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
@@ -2465,7 +2268,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -2486,7 +2288,6 @@ export const pits = [
       position: 11,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Fragrant)", "Flower (Showy)"],
     name: {
@@ -2507,7 +2308,6 @@ export const pits = [
       position: 12,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2528,7 +2328,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -2553,7 +2352,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Palm",
     purposes: ["Fruit"],
     name: {
@@ -2574,7 +2372,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit", "Biodiversity"],
     name: {
@@ -2595,7 +2392,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Biodiversity"],
     name: {
@@ -2616,7 +2412,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -2637,7 +2432,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "",
-    observation: {},
     type: "Unknown",
     purposes: [],
   },
@@ -2654,7 +2448,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -2675,7 +2468,6 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -2696,7 +2488,6 @@ export const pits = [
       position: 9,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2717,7 +2508,6 @@ export const pits = [
       position: 10,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Palm",
     purposes: ["Fruit"],
     name: {
@@ -2738,7 +2528,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Sacred"],
     name: {
@@ -2763,7 +2552,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Palm",
     purposes: ["Fruit"],
     name: {
@@ -2784,7 +2572,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -2805,7 +2592,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Fruit"],
     name: {
@@ -2826,15 +2612,11 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Natural Cleaning"],
     name: {
       common: "Soap Nut",
       scientific: "Sapindus mukorossi",
-    },
-    overrides: {
-      fill: "#ffb000",
     },
   },
   {
@@ -2850,7 +2632,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit"],
     name: {
@@ -2871,7 +2652,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Palm",
     purposes: ["Fruit"],
     name: {
@@ -2892,7 +2672,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Aromatic", "Biodiversity"],
     name: {
@@ -2913,7 +2692,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Palm",
     purposes: ["Fruit"],
     name: {
@@ -2934,7 +2712,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -2955,7 +2732,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Sacred"],
     name: {
@@ -2976,7 +2752,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Tall Grass",
     purposes: ["Biodiversity"],
     name: {
@@ -2997,7 +2772,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -3018,7 +2792,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Sacred"],
     name: {
@@ -3039,7 +2812,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
     name: {
@@ -3060,7 +2832,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Unknown",
     purposes: [],
   },
@@ -3077,7 +2848,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20261019",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -3098,7 +2868,6 @@ export const pits = [
       position: 8,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Biodiversity"],
     name: {
@@ -3119,7 +2888,6 @@ export const pits = [
       position: 1,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Biodiversity"],
     name: {
@@ -3140,7 +2908,6 @@ export const pits = [
       position: 2,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Fruit"],
     name: {
@@ -3161,7 +2928,6 @@ export const pits = [
       position: 3,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Medium Tree",
     purposes: ["Flower (Showy)"],
     name: {
@@ -3182,7 +2948,6 @@ export const pits = [
       position: 4,
     },
     plantationDate: "20260809",
-    observation: {},
     type: "Small Tree",
     purposes: ["Fruit", "Biomass"],
     name: {
@@ -3203,7 +2968,6 @@ export const pits = [
       position: 5,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Medicinal"],
     name: {
@@ -3224,7 +2988,6 @@ export const pits = [
       position: 6,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
@@ -3245,7 +3008,6 @@ export const pits = [
       position: 7,
     },
     plantationDate: "20240909",
-    observation: {},
     type: "Big Tree",
     purposes: ["Timber"],
     name: {
