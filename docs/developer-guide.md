@@ -2,6 +2,26 @@
 
 This document describes how to set up the project, work with its code, run checks, and update the demo data.
 
+## Contents
+
+- [Getting started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Get the source](#get-the-source)
+  - [Install dependencies](#install-dependencies)
+  - [Start the development server](#start-the-development-server)
+- [Repository structure](#repository-structure)
+  - [Library and demo boundaries](#library-and-demo-boundaries)
+  - [Public entry points](#public-entry-points)
+- [Code conventions](#code-conventions)
+  - [CSS](#css)
+  - [JavaScript and components](#javascript-and-components)
+- [Tests and checks](#tests-and-checks)
+- [Plantation data workflow](#plantation-data-workflow)
+  - [CSV-to-runtime-data generation](#csv-to-runtime-data-generation)
+  - [Validation commands](#validation-commands)
+- [Photograph workflow](#photograph-workflow)
+- [Continuous integration and deployment](#continuous-integration-and-deployment)
+
 ## Getting started
 
 ### Prerequisites
@@ -90,22 +110,17 @@ The repository keeps the reusable library, demo application, data tooling, and t
 │   ├── components/              # Reusable Custom Elements
 │   ├── constants/
 │   ├── data/                    # Public pit schema and validation
+│   ├── styles/                  # Baseline library control styles
 │   ├── utils/
-│   ├── controls.css             # Baseline library control styles
 │   ├── index.js                 # Public JavaScript entry point
-│   ├── style.css                # Public stylesheet entry point
-│   ├── tokens.css
-│   └── utilities.css
+│   └── style.css                # Public stylesheet entry point
 ├── scripts/
 │   ├── data/                    # CSV reading, generation, and validation
 │   ├── assemble-html.mjs        # Expands HTML fragments
 │   └── optimize_images.py       # Optional local photograph optimization
 ├── tests/
 │   ├── e2e/                     # Playwright browser tests
-│   ├── integration/             # Component lifecycle tests
-│   └── unit/                    # Node.js unit tests
-│       ├── lib/                 # Tests grouped like the library source
-│       └── scripts/             # Tests for build and data tooling
+│   └── integration/             # Component lifecycle tests
 ├── .github/workflows/
 │   └── build-deploy.yml
 ├── package.json
@@ -161,8 +176,6 @@ npm test
 
 This runs ESLint, Prettier formatting checks, Node.js unit tests, and Playwright browser tests. It does **not** generate or validate plantation data.
 
-Node.js unit tests live under `tests/unit/`, grouped by the source area they cover (`lib/` or `scripts/`). Keep unit tests out of production source directories and preserve the source-area folder structure under `tests/unit/`. Use `tests/integration/` for tests spanning component or subsystem boundaries, and `tests/e2e/` for behaviour exercised through the browser.
-
 Run either test level independently:
 
 ```bash
@@ -199,23 +212,61 @@ Coverage reports are written to `coverage/`.
 
 ## Plantation data workflow
 
-Edit `demo/data/pits.csv` to add or update pit records. Update `lib/data/schema.js` when the shared record structure changes, and update `demo/data/dataset-assertions.js` when demo dataset integrity expectations change.
+The demo's editable source dataset is `demo/data/pits.csv`. The browser application does not consume that file directly. A build-time data pipeline parses it, normalizes each row into the source-independent pit record, validates the records, and writes a JavaScript module that the demo imports.
 
-Generate the runtime data module and validate the CSV:
+### CSV-to-runtime-data generation
+
+The generation path is:
+
+```text
+demo/data/pits.csv
+  │
+  ▼
+scripts/data/read-pits-csv.mjs
+  │ reads the source file
+  ▼
+scripts/data/parse-pits-csv.js
+  │ parses CSV rows and normalizes fields into pit objects
+  ▼
+scripts/data/generate-data.mjs
+  │ validates the normalized records
+  │ serializes them as a JavaScript module
+  ▼
+demo/js/data.js
+  │ imported by
+  ▼
+demo/js/app.js
+```
+
+The responsibilities are separated:
+
+1. **Read** — `readPitsCsv()` reads the demo source file and passes its text to the parser.
+2. **Parse and normalize** — `parsePitsCsv()` parses quoted CSV fields, checks row shape, converts numeric fields, splits list fields, parses the observation object, and builds the nested pit record.
+3. **Validate before writing** — `generateDataFile()` calls `validateData()`. This applies the shared structural validator from `lib/data/validate-pits.js`, then demo-specific status/name rules and dataset assertions from `demo/data/dataset-assertions.js`. If validation fails, generation stops and the existing output is not replaced.
+4. **Generate** — valid records are serialized as an exported `pits` array in `demo/js/data.js`.
+5. **Consume** — `demo/js/app.js` imports that generated array and passes it to `<plantation-explorer>` through `configure()`.
+
+The shared [plantation data contract](plantation-data-contract.md) defines the normalized pit object independently of the source format. The CSV parser is a demo-specific adapter into that contract; it is not part of the library's public data API.
+
+### Validation commands
+
+Run the full data generation and validation sequence after editing `demo/data/pits.csv`:
 
 ```bash
 npm run data
 ```
 
-This parses the CSV, validates records against the library schema and demo-specific rules, generates `demo/js/data.js`, and formats the generated file. The generated module is committed because the browser build consumes it directly. Do not edit it by hand.
+The command runs `data:generate`, then `data:validate`, then formats `demo/js/data.js`. The generator itself validates the normalized records before writing; the subsequent validation command independently rereads and validates the source dataset. The generated module is committed because the browser build consumes it directly. Do not edit it by hand.
 
-Validate the CSV without regenerating the runtime module:
+Validate the source dataset without generating or formatting the runtime module:
 
 ```bash
 npm run data:validate
 ```
 
-See [Plantation data contract](plantation-data-contract.md) for the pit model, field definitions, demo-specific values, photograph conventions, and CSV mapping.
+The data generation step can also be run on its own with `npm run data:generate`, but the normal workflow is `npm run data` so the generated output and validation remain in sync.
+
+When changing the shared pit record, update `lib/data/schema.js`, affected data-source adapters, consumers, tests, and the data contract together. Update `demo/data/dataset-assertions.js` when demo-specific dataset integrity expectations change.
 
 ## Photograph workflow
 

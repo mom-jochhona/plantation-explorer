@@ -1,15 +1,29 @@
 # Plantation data contract
 
-This document defines the runtime pit object consumed by the reusable map and pit-modal components, and explains how the demo's CSV source is converted into that object.
+This document defines the source-independent pit record consumed by the reusable map and pit-modal components. It describes the canonical data shape, field requirements, supported values, and photograph conventions.
 
-The plantation model is intentional: consumers supply plantation pits using this shape. It is not a generic map-marker API.
+The plantation model is intentional: consumers supply plantation pits using this shape, regardless of where their data originates. It is not a generic map-marker API.
+
+## Contents
+
+- [Sources of truth](#sources-of-truth)
+- [Pit record](#pit-record)
+  - [Field reference](#field-reference)
+- [Allowed values](#allowed-values)
+  - [Status](#status)
+  - [Plant types](#plant-types)
+  - [Purposes](#purposes)
+- [Photograph contract](#photograph-contract)
+- [Runtime-only visibility](#runtime-only-visibility)
+- [Data-source independence](#data-source-independence)
+- [Validation and dataset-specific assertions](#validation-and-dataset-specific-assertions)
 
 ## Sources of truth
 
-- `demo/data/pits.csv` is the demo's editable authoring source.
-- `lib/data/schema.js` defines the public pit record fields and structural validation rules.
-- `scripts/data/parse-pits-csv.js` parses and normalizes the demo's CSV records.
-- `demo/js/data.js` is generated output. Do not edit it directly.
+- `lib/data/schema.js` defines the canonical pit record fields and structural validation rules.
+- `lib/data/validate-pits.js` validates records against the shared structural schema.
+- The demo owns its source data, source-specific transformation, and dataset-specific assertions.
+- `demo/js/data.js` is the demo's generated runtime data module. Do not edit it directly.
 
 The schema defines only the shared record structure. Status, type, and purpose values belong to each consuming application; the values documented here describe this demo. The demo owns its dataset-specific assertions under `demo/data/` and its marker colours in `demo/js/config.js`.
 
@@ -79,7 +93,7 @@ const pit = {
 | `overrides.fill`    | string                    | Optional                                                                      | Legacy fill value; does not affect the rendered marker.                                                                                                       |
 | `overrides.stroke`  | string                    | Optional                                                                      | Legacy stroke value; does not affect the rendered marker.                                                                                                     |
 
-The structural validator rejects unknown pit fields and unknown nested properties in `coordinates`, `location`, `name`, `remark`, and `overrides`. Treat additions or renames as schema changes: update the schema, CSV reader/generator where applicable, consumers, tests, and this document together.
+The structural validator rejects unknown pit fields and unknown nested properties in `coordinates`, `location`, `name`, `remark`, and `overrides`. Treat additions or renames as schema changes: update the schema, any affected data-source adapters, consumers, tests, and this document together.
 
 ## Allowed values
 
@@ -138,37 +152,27 @@ These are demo-specific, exact, case-sensitive values. Other applications may su
 
 ## Runtime-only visibility
 
-`isVisibleOnMap` is not part of the persisted pit record and must not be authored in the CSV or generated data. The demo's filtering layer adds this boolean to each pit at runtime:
+`isVisibleOnMap` is not part of the persisted pit record and must not be included in persisted source records or generated data. The demo's filtering layer adds this boolean to each pit at runtime:
 
 - `true`: include the pit in map rendering and pit navigation.
 - `false`: omit it from the map and skip it during previous/next pit navigation.
 
 The library's `isPitVisible(pit)` helper treats a pit as visible unless `isVisibleOnMap === false`. The data validator rejects this runtime property in source records because it is deliberately outside the persisted schema.
 
-## CSV representation
+## Data-source independence
 
-The CSV is a flattened representation of the pit object:
+The pit record is the library's data contract, not a description of any particular storage format or provider.
 
-| CSV column                                         | Runtime property                                   |
-| -------------------------------------------------- | -------------------------------------------------- |
-| `id`                                               | `id`                                               |
-| `x`, `y`                                           | `coordinates.x`, `coordinates.y`                   |
-| `photos`                                           | `photos` (semicolon-separated)                     |
-| `status`                                           | `status`                                           |
-| `section`, `position`                              | `location.section`, `location.position`            |
-| `name.common`, `name.scientific`                   | `name.common`, `name.scientific`                   |
-| `plantationDate`                                   | `plantationDate`                                   |
-| `observation`                                      | `observation` (JSON object)                        |
-| `type`                                             | `type`                                             |
-| `purposes`                                         | `purposes` (semicolon-separated)                   |
-| `remark.title`, `remark.titleColor`, `remark.text` | `remark.title`, `remark.titleColor`, `remark.text` |
-| `overrides.fill`, `overrides.stroke`               | `overrides.fill`, `overrides.stroke`               |
+- A consumer may obtain plantation data from a file, database, API, spreadsheet, or another system.
+- A source-specific adapter is responsible for reading that source and mapping its records into the pit shape defined in this document.
+- Pass the normalized pit objects to the library. The library does not fetch, parse, or interpret a consumer's original data source.
+- Keep source-specific fields and metadata outside the canonical record unless they are deliberately added to the shared schema.
 
-An empty CSV value becomes an empty list for `photos` and `purposes`. For `observation`, provide valid JSON (normally `{}`). The reader omits `name` for `empty` status records, and omits `remark` or `overrides` when all of their CSV columns are blank.
+This boundary allows the same library components and validation rules to work with different data sources without coupling the library to a particular provider or format.
 
 ## Validation and dataset-specific assertions
 
-Run `npm run data:validate` to validate the CSV after editing it. Run `npm run data` to regenerate `demo/js/data.js` and validate the result. The demo validator applies the library structural schema, then adds demo-specific status/name rules and dataset assertions.
+Run the demo's data validation and generation commands after changing its source dataset. The demo validator applies the library structural schema, then adds demo-specific status/name rules and dataset assertions. The source-to-runtime generation steps are documented in the [developer guide](developer-guide.md).
 
 The demo validator additionally checks that the demo dataset contains exactly 152 pits, including 10 empty pits and 1 weak pit. These assertions live in `demo/data/dataset-assertions.js`; they are not part of the reusable schema and do not constrain consumer datasets. The demo supplies its marker colours through application-level `pitRenderingSpec` configuration in `demo/js/config.js`.
 
