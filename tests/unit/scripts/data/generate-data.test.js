@@ -34,7 +34,7 @@ describe("generatePits and generateObservations", () => {
   it("serializes both datasets as named JavaScript exports", () => {
     const pits = [{ id: "P1" }];
     const observations = [
-      { plantId: "P1", date: "20261223", type: "health", note: "" },
+      { plantId: pits[0].id, date: "20261223", type: "health", note: "" },
     ];
 
     assert.match(generatePits(pits), /^export const pits = /);
@@ -50,7 +50,7 @@ describe("generateDataFiles", () => {
     const output = await createOutputPaths();
     const pits = await readPitsCsv();
     const observations = [
-      { plantId: "P1", date: "20261223", type: "health", note: "" },
+      { plantId: pits[0].id, date: "20261223", type: "health", note: "" },
     ];
 
     await generateDataFiles({
@@ -74,7 +74,7 @@ describe("generateDataFiles", () => {
       generateDataFiles({
         readPits: async () => pits,
         readObservations: async () => [
-          { plantId: "P1", date: "20261223", type: "invalid", note: "" },
+          { plantId: pits[0].id, date: "20261223", type: "invalid", note: "" },
         ],
         ...output,
       }),
