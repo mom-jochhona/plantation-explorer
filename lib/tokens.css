@@ -1,60 +1,50 @@
-/* Shared design tokens for library components and consumers. */
+/* Plantation Explorer design tokens. */
 
 :root {
-  /* Component dimensions */
-  --photo-control-size: var(--size-16);
-  --photo-control-font: var(--font-xl);
+  /* Public semantic customization tokens. Override these on plantation-explorer. */
+  --pe-modal-background-color: #192725;
+  --pe-text-color: #263238;
+  --pe-focus-color: #1677ff;
+  --pe-surface-glass-color: #ffffffd9;
+  --pe-surface-color: #fff;
+  --pe-control-border-color: #aaa;
+  --pe-focus-ring-width: 3px;
+  --pe-focus-ring-offset: 3px;
 
-  /* Colors */
-  --modal-bg: #192725;
-  --text-main: #263238;
-  --focus-color: #1677ff;
-  --surface-glass: #ffffffd9;
-  --surface: #fff;
+  /* Internal implementation scales. These are not part of the public API. */
+  --pe-font-size-xs: 12px;
+  --pe-font-size-sm: 16px;
+  --pe-font-size-lg: 24px;
+  --pe-font-size-xl: 32px;
 
-  /* Typography */
-  --font-xs: 12px;
-  --font-sm: 16px;
-  --font-lg: 24px;
-  --font-xl: 32px;
+  --pe-blur-sm: 8px;
+  --pe-blur-md: 12px;
 
-  /* Effects */
-  --blur-sm: 8px;
-  --blur-md: 10px;
+  --pe-size-0: 2px;
+  --pe-size-1: 4px;
+  --pe-size-2: 8px;
+  --pe-size-3: 12px;
+  --pe-size-4: 16px;
+  --pe-size-5: 20px;
+  --pe-size-6: 24px;
+  --pe-size-7: 28px;
+  --pe-size-8: 32px;
+  --pe-size-9: 36px;
+  --pe-size-10: 40px;
+  --pe-size-11: 44px;
+  --pe-size-12: 48px;
+  --pe-size-13: 52px;
+  --pe-size-14: 56px;
+  --pe-size-15: 60px;
+  --pe-size-16: 64px;
+  --pe-size-17: 68px;
+  --pe-size-18: 72px;
+  --pe-size-19: 76px;
 
-  /* Spacing scale */
-  --size-0: 2px;
-  --size-1: 4px;
-  --size-2: 8px;
-  --size-3: 12px;
-  --size-4: 16px;
-  --size-5: 20px;
-  --size-6: 24px;
-  --size-7: 28px;
-  --size-8: 32px;
-  --size-9: 36px;
-  --size-10: 40px;
-  --size-11: 44px;
-  --size-12: 48px;
-  --size-13: 52px;
-  --size-14: 56px;
-  --size-15: 60px;
-  --size-16: 64px;
-  --size-17: 68px;
-  --size-18: 72px;
-  --size-19: 76px;
-
-  /* Component-specific dimensions */
-  --pit-footer-divider-height: 42px;
-  --pit-footer-divider-height-mobile: 34px;
-  --focus-ring-width: 3px;
-  --focus-ring-offset: 3px;
-
-  /* Borders and shadows */
-  --radius-sm: 7px;
-  --radius-md: 6px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
-  --shadow-map: 0 var(--size-0) var(--size-2) #0002;
-  --shadow-modal: 0 12px 50px #0006;
+  --pe-radius-sm: 4px;
+  --pe-radius-md: 8px;
+  --pe-radius-lg: 18px;
+  --pe-radius-pill: 999px;
+  --pe-default-shadow: 0 var(--pe-size-0) var(--pe-size-2) #0002;
+  --pe-modal-shadow: 0 12px 50px #0006;
 }

@@ -1,0 +1,26 @@
+/* Baseline styling for controls owned by the library. */
+:where(plantation-explorer button, plantation-explorer select) {
+  padding: var(--pe-size-2) var(--pe-size-3);
+  border: 1px solid var(--pe-control-border-color);
+  border-radius: var(--pe-radius-sm);
+  background: var(--pe-surface-color);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(
+  plantation-explorer button:disabled,
+  plantation-explorer select:disabled
+) {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+:where(
+  plantation-explorer button:focus-visible,
+  plantation-explorer select:focus-visible
+) {
+  outline: var(--pe-focus-ring-width) solid var(--pe-focus-color);
+  outline-offset: var(--pe-focus-ring-offset);
+}

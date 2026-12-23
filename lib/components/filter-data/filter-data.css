@@ -1,10 +1,6 @@
 /* Component-specific filter behavior. */
 
-label.filter-control {
-  font-size: 0;
-}
-
 label.filter-control select {
-  color: #172321;
-  font-size: var(--font-sm);
+  color: var(--pe-text-color);
+  font-size: var(--pe-font-size-sm);
 }

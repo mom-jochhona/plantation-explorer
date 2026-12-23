@@ -2,23 +2,23 @@
 .zoom-control {
   position: absolute;
   z-index: 10;
-  right: var(--size-4);
-  bottom: var(--size-4);
+  right: var(--pe-size-4);
+  bottom: var(--pe-size-4);
 }
 
 .zoom-control button {
-  min-width: var(--size-12);
-  min-height: var(--size-12);
-  padding: var(--size-2);
-  box-shadow: var(--shadow-map);
-  border-radius: var(--radius-pill);
-  font-size: var(--font-xl);
+  min-width: var(--pe-size-12);
+  min-height: var(--pe-size-12);
+  padding: var(--pe-size-2);
+  box-shadow: var(--pe-default-shadow);
+  border-radius: var(--pe-radius-pill);
+  font-size: var(--pe-font-size-xl);
   line-height: 1;
 }
 
 @media (max-width: 700px) {
   .zoom-control {
-    right: var(--size-2);
-    bottom: var(--size-2);
+    right: var(--pe-size-2);
+    bottom: var(--pe-size-2);
   }
 }

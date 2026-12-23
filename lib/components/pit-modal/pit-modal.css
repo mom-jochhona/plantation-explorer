@@ -10,7 +10,7 @@
   inset: 0;
   display: none;
   place-items: center;
-  padding: var(--size-4);
+  padding: var(--pe-size-4);
   background: #000a;
 }
 
@@ -21,25 +21,25 @@
 .modal-dialog {
   width: min(1500px, 96vw);
   height: min(94dvh, 1100px);
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--modal-bg);
+  border-radius: var(--pe-radius-lg);
+  background: var(--pe-modal-background-color);
   color: #f5f7f6;
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--pe-modal-shadow);
 }
 
 .modal-dialog :focus-visible {
-  outline: 3px solid var(--focus-color);
-  outline-offset: 3px;
+  outline: var(--pe-focus-ring-width) solid var(--pe-focus-color);
+  outline-offset: var(--pe-focus-ring-offset);
 }
 
 /* Modal header */
 
 .modal-header {
   position: relative;
-  gap: var(--size-5);
-  padding: var(--size-5) calc(var(--size-7) + var(--size-12) + var(--size-3))
-    var(--size-4) var(--size-7);
+  gap: var(--pe-size-5);
+  padding: var(--pe-size-5)
+    calc(var(--pe-size-7) + var(--pe-size-12) + var(--pe-size-3))
+    var(--pe-size-4) var(--pe-size-7);
 }
 
 .modal-title {
@@ -51,18 +51,18 @@
 
 .pit-purposes {
   position: absolute;
-  top: var(--size-2);
-  right: var(--size-6);
-  left: var(--size-6);
+  top: var(--pe-size-2);
+  right: var(--pe-size-6);
+  left: var(--pe-size-6);
   z-index: 4;
 }
 
 .modal-close {
   position: absolute;
-  top: var(--size-5);
-  right: var(--size-7);
-  width: var(--size-12);
-  height: var(--size-12);
+  top: var(--pe-size-5);
+  right: var(--pe-size-7);
+  width: var(--pe-size-12);
+  height: var(--pe-size-12);
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -80,11 +80,11 @@
 /* Pit remark */
 
 .pit-action-panel {
-  margin: 0 var(--size-7);
+  margin: 0 var(--pe-size-7);
 }
 
 .pit-action-panel summary {
-  padding: var(--size-3) 0;
+  padding: var(--pe-size-3) 0;
   cursor: pointer;
   color: #f00;
 
@@ -92,20 +92,15 @@
 }
 
 .pit-remark-text {
-  padding: 0 0 var(--size-4);
+  padding: 0 0 var(--pe-size-4);
   color: #d5ddda;
   line-height: 1.55;
 }
 
 /* Photo stage */
 
-.photo-stage {
-  overflow: hidden;
-}
-
 .photo-frame {
-  overflow: hidden;
-  background: var(--modal-bg);
+  background: var(--pe-modal-background-color);
   touch-action: pan-x pan-y pinch-zoom;
 }
 
@@ -119,12 +114,12 @@
 
 .photo-loader {
   z-index: 2;
-  background: var(--modal-bg);
+  background: var(--pe-modal-background-color);
 }
 
 .no-photo-message {
   margin: 0;
-  padding: var(--size-7);
+  padding: var(--pe-size-7);
   color: #c5cecc;
   text-align: center;
   line-height: 1.5;
@@ -133,20 +128,23 @@
 /* Photo controls */
 
 .photo-controls {
+  --pe-photo-control-size: var(--pe-size-16);
+  --pe-photo-control-font-size: var(--pe-font-size-xl);
+
   z-index: 3;
-  padding: 0 var(--size-6);
+  padding: 0 var(--pe-size-6);
   pointer-events: none;
 }
 
 .photo-controls button {
-  width: var(--photo-control-size);
-  height: var(--photo-control-size);
-  padding: 0 0 var(--size-1);
+  width: var(--pe-photo-control-size);
+  height: var(--pe-photo-control-size);
+  padding: 0 0 var(--pe-size-1);
   border: 0;
   border-radius: 50%;
   background: #0009;
   color: #fff;
-  font-size: var(--photo-control-font);
+  font-size: var(--pe-photo-control-font-size);
   line-height: 1;
   pointer-events: auto;
 }
@@ -163,17 +161,12 @@
 
 .photo-date-block,
 .photo-count {
-  position: absolute;
   z-index: 4;
-  bottom: var(--size-5);
-  pointer-events: none;
+  bottom: var(--pe-size-5);
 }
 
 .photo-date-block {
-  left: var(--size-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--size-1);
+  left: var(--pe-size-6);
   color: #fff;
 }
 
@@ -181,14 +174,14 @@
 .photo-date,
 .photo-age,
 .photo-count {
-  padding: var(--size-3) var(--size-4);
+  padding: var(--pe-size-3) var(--pe-size-4);
   background: #000b;
   color: #fff;
 }
 
 .pit-purpose {
   text-decoration: underline;
-  text-underline-offset: var(--size-1);
+  text-underline-offset: var(--pe-size-1);
   cursor: pointer;
   transition:
     color 150ms ease,
@@ -198,29 +191,24 @@
 .pit-purpose:hover {
   background: #ffffff18;
   color: #fff;
-  text-decoration-thickness: var(--size-0);
-}
-
-.photo-age {
-  font-size: inherit;
+  text-decoration-thickness: var(--pe-size-0);
 }
 
 .photo-count {
-  right: var(--size-6);
-  font-size: inherit;
+  right: var(--pe-size-6);
 }
 
 /* Pit navigation */
 
 .pit-footer {
   min-height: 76px;
-  padding: 0 var(--size-7);
+  padding: 0 var(--pe-size-7);
 }
 
 .pit-footer button {
-  padding: var(--size-3);
+  padding: var(--pe-size-3);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--pe-radius-md);
   background: transparent;
   color: #fff;
 
@@ -249,11 +237,6 @@
 /* Responsive modal layout */
 
 @media (max-width: 700px) {
-  :root {
-    --photo-control-size: var(--size-11);
-    --photo-control-font: var(--font-xl);
-  }
-
   /* Full-screen modal */
 
   .modal-overlay {
@@ -273,69 +256,72 @@
   }
 
   .modal-header {
-    gap: var(--size-3);
-    padding: var(--size-4) calc(var(--size-4) + var(--size-11) + var(--size-3))
-      var(--size-3) var(--size-4);
+    gap: var(--pe-size-3);
+    padding: var(--pe-size-4)
+      calc(var(--pe-size-4) + var(--pe-size-11) + var(--pe-size-3))
+      var(--pe-size-3) var(--pe-size-4);
   }
 
   .modal-title {
-    font-size: var(--font-lg);
+    font-size: var(--pe-font-size-lg);
   }
 
   .modal-close {
-    top: var(--size-4);
-    right: var(--size-4);
-    width: var(--size-11);
-    height: var(--size-11);
+    top: var(--pe-size-4);
+    right: var(--pe-size-4);
+    width: var(--pe-size-11);
+    height: var(--pe-size-11);
   }
 
   .pit-action-panel {
-    margin: 0 var(--size-4);
+    margin: 0 var(--pe-size-4);
   }
 
   .pit-purposes {
-    right: var(--size-3);
-    left: var(--size-3);
+    right: var(--pe-size-3);
+    left: var(--pe-size-3);
   }
 
   /* Photo controls and metadata */
 
   .photo-controls {
-    padding: 0 var(--size-3);
+    --pe-photo-control-size: var(--pe-size-11);
+
+    padding: 0 var(--pe-size-3);
   }
 
   .photo-date-block,
   .photo-count {
-    bottom: var(--size-3);
+    bottom: var(--pe-size-3);
   }
 
   .photo-date-block {
-    left: var(--size-3);
+    left: var(--pe-size-3);
   }
 
   .photo-date,
   .photo-age,
   .photo-count {
-    padding: var(--size-2) var(--size-3);
+    padding: var(--pe-size-2) var(--pe-size-3);
   }
 
   .photo-count {
-    right: var(--size-3);
+    right: var(--pe-size-3);
   }
 
   /* Pit navigation */
 
   .pit-footer {
     min-height: 64px;
-    padding: 0 var(--size-3);
+    padding: 0 var(--pe-size-3);
   }
 
   .pit-footer button {
-    padding: var(--size-3) var(--size-2);
+    padding: var(--pe-size-3) var(--pe-size-2);
   }
 
   .pit-footer button span[aria-hidden="true"] {
-    font-size: var(--font-lg);
+    font-size: var(--pe-font-size-lg);
   }
 
   .footer-divider {
