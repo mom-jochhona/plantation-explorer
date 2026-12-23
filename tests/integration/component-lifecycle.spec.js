@@ -7,6 +7,11 @@ const helperPath = new URL(
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
+  await page.evaluate(() => customElements.whenDefined("map-component"));
+  await expect(page.locator('[data-test="map-component"]')).toHaveAttribute(
+    "data-mounted",
+    "",
+  );
 });
 
 test("map destroy removes marker selection listeners", async ({ page }) => {
