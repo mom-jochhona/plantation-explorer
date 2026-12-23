@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('[data-test="map"]')).toBeVisible();
-  await expect(page.locator('[data-test="pit-marker"]').first()).toBeVisible();
+  await expect(
+    page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
+  ).toBeVisible();
 });
 
 test("renders the library attribution as a fixed map overlay", async ({
@@ -37,19 +39,17 @@ test("renders the library attribution as a fixed map overlay", async ({
 test("renders accessible SVG pit markers", async ({ page }) => {
   await expect(page.locator('[data-test="pit-marker"]')).not.toHaveCount(0);
   await expect(
-    page.locator('[data-test="pit-marker"]').first(),
+    page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
   ).toHaveAttribute("role", "button");
   await expect(
-    page.locator('[data-test="pit-marker"]').first(),
+    page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
   ).toHaveAttribute("aria-label", /^Open pit .+/);
   await expect(
-    page.locator('[data-test="pit-marker"]').first(),
+    page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
   ).toHaveAttribute("data-index", "0");
 });
 
-test("zoom controls change the SVG viewBox and reset restores the initial view", async ({
-  page,
-}) => {
+test("zooming in reduces the SVG viewBox", async ({ page }) => {
   const initialViewBox = await page
     .locator('[data-test="map"]')
     .evaluate((svg) => svg.getAttribute("viewBox").split(/\s+/).map(Number));
@@ -59,14 +59,36 @@ test("zoom controls change the SVG viewBox and reset restores the initial view",
   const zoomedViewBox = await page
     .locator('[data-test="map"]')
     .evaluate((svg) => svg.getAttribute("viewBox").split(/\s+/).map(Number));
+
   expect(zoomedViewBox[2]).toBeLessThan(initialViewBox[2]);
+});
+
+test("zooming out increases the SVG viewBox", async ({ page }) => {
+  const initialViewBox = await page
+    .locator('[data-test="map"]')
+    .evaluate((svg) => svg.getAttribute("viewBox").split(/\s+/).map(Number));
 
   await page.locator('[data-test="zoom-out"]').click();
+
+  const zoomedOutViewBox = await page
+    .locator('[data-test="map"]')
+    .evaluate((svg) => svg.getAttribute("viewBox").split(/\s+/).map(Number));
+
+  expect(zoomedOutViewBox[2]).toBeGreaterThan(initialViewBox[2]);
+});
+
+test("resetting zoom restores the initial SVG viewBox", async ({ page }) => {
+  const initialViewBox = await page
+    .locator('[data-test="map"]')
+    .evaluate((svg) => svg.getAttribute("viewBox").split(/\s+/).map(Number));
+
+  await page.locator('[data-test="zoom-in"]').click();
   await page.locator('[data-test="zoom-reset"]').click();
 
   const resetViewBox = await page
     .locator('[data-test="map"]')
     .evaluate((svg) => svg.getAttribute("viewBox").split(/\s+/).map(Number));
+
   expect(resetViewBox).toEqual(initialViewBox);
 });
 
@@ -173,34 +195,43 @@ test("ordinary wheel events do not zoom the map", async ({ page }) => {
 });
 
 test("activating a marker opens the pit dialog", async ({ page }) => {
-  await page.locator('[data-test="pit-marker"]').first().click();
+  await page
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]')
+    .click();
 
   await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
   await expect(page.locator('[data-test="modal-close"]')).toBeFocused();
 });
 
 test("pit markers can be activated from the keyboard", async ({ page }) => {
-  await page.locator('[data-test="pit-marker"]').first().focus();
+  await page
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]')
+    .focus();
   await page.keyboard.press("Enter");
 
   await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
 });
 
-test("renders marker styles and names from the actual plantation data", async ({
+test("renders healthy marker styles from the plantation data", async ({
   page,
 }) => {
-  await expect(
-    page.locator('[data-test="pit-marker"][aria-label*="AVENUE-1"]'),
-  ).toHaveAttribute("fill", "#32b900");
-  await expect(
-    page.locator('[data-test="pit-marker"][aria-label*="AVENUE-1"]'),
-  ).toHaveAttribute("stroke", "#17212b");
-  await expect(
-    page.locator('[data-test="pit-marker"][aria-label*="empty pit"]').first(),
-  ).toHaveAttribute("fill", "#ffffff");
-  await expect(
-    page.locator('[data-test="pit-marker"][aria-label*="empty pit"]').first(),
-  ).toHaveAttribute("aria-label", /status empty/);
+  const healthyMarker = page.locator(
+    '[data-test="pit-marker"][aria-label^="Open pit AVENUE-1"]',
+  );
+
+  await expect(healthyMarker).toHaveAttribute("data-status", "healthy");
+  await expect(healthyMarker).toHaveAttribute("fill", "#32b900");
+  await expect(healthyMarker).toHaveAttribute("stroke", "#17212b");
+});
+
+test("renders empty markers from the plantation data", async ({ page }) => {
+  const emptyMarker = page.locator(
+    '[data-test="pit-marker"][aria-label^="Open pit R4-2"]',
+  );
+
+  await expect(emptyMarker).toHaveAttribute("data-status", "empty");
+  await expect(emptyMarker).toHaveAttribute("fill", "#ffffff");
+  await expect(emptyMarker).toHaveAttribute("aria-label", /status empty/);
 });
 
 test("zoom controls are exposed as an accessible control group", async ({

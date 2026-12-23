@@ -9,9 +9,11 @@ test("mounts the explorer root and initializes its child components", async ({
   await expect(page.locator('[data-test="map-component"]')).toBeVisible();
   await expect(page.locator('[data-test="map"]')).toBeVisible();
   await expect(
-    page.locator('[data-test="map"] #original-map-geometry'),
+    page.locator('[data-test="original-map-geometry"]'),
   ).toBeAttached();
-  await expect(page.locator('[data-test="pit-marker"]').first()).toBeVisible();
+  await expect(
+    page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
+  ).toBeVisible();
   await expect(page.locator('[data-test="filters-panel"]')).toBeAttached();
   await expect(page.locator('[data-test="pit-modal"]')).toBeAttached();
 });
@@ -31,7 +33,9 @@ test("tears down and reinitializes the explorer when disconnected and reconnecte
   });
 
   await expect(page.locator('[data-test="map"]')).toBeVisible();
-  await expect(page.locator('[data-test="pit-marker"]').first()).toBeVisible();
+  await expect(
+    page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
+  ).toBeVisible();
 
   await page.locator('[data-test="zoom-in"]').click();
 
@@ -39,45 +43,96 @@ test("tears down and reinitializes the explorer when disconnected and reconnecte
     .poll(() => page.locator('[data-test="map"]').getAttribute("viewBox"))
     .not.toBe(initialViewBox);
 });
-test("honours the custom element configure, connect, and disconnect lifecycle", async ({
+
+test("configuring a disconnected explorer does not initialize it", async ({
   page,
 }) => {
   await page.goto("/");
 
-  const lifecycle = await page.evaluate(() => {
+  const initializeCalls = await page.evaluate(() => {
     const element = document.createElement("plantation-explorer");
-    const calls = { initialize: 0, destroy: 0 };
+    let calls = 0;
 
     element.initialize = () => {
-      calls.initialize += 1;
+      calls += 1;
+    };
+
+    element.configure({ pits: [] });
+
+    return calls;
+  });
+
+  expect(initializeCalls).toBe(0);
+});
+
+test("connecting a configured explorer initializes it", async ({ page }) => {
+  await page.goto("/");
+
+  const initializeCalls = await page.evaluate(() => {
+    const element = document.createElement("plantation-explorer");
+    let calls = 0;
+
+    element.initialize = () => {
+      calls += 1;
+    };
+
+    element.configure({ pits: [] });
+    document.body.append(element);
+    element.remove();
+
+    return calls;
+  });
+
+  expect(initializeCalls).toBe(1);
+});
+
+test("disconnecting an explorer destroys its application", async ({ page }) => {
+  await page.goto("/");
+
+  const destroyCalls = await page.evaluate(() => {
+    const element = document.createElement("plantation-explorer");
+    let calls = 0;
+
+    element.initialize = () => {
       element.application = {
         destroy() {
-          calls.destroy += 1;
+          calls += 1;
         },
       };
     };
 
     element.configure({ pits: [] });
-    const beforeConnect = calls.initialize;
-
     document.body.append(element);
-    const afterConnect = calls.initialize;
-
-    element.remove();
-    const afterDisconnect = calls.destroy;
-
-    document.body.append(element);
-    const afterReconnect = calls.initialize;
-
     element.remove();
 
-    return { beforeConnect, afterConnect, afterDisconnect, afterReconnect };
+    return calls;
   });
 
-  expect(lifecycle).toEqual({
-    beforeConnect: 0,
-    afterConnect: 1,
-    afterDisconnect: 1,
-    afterReconnect: 2,
+  expect(destroyCalls).toBe(1);
+});
+
+test("reconnecting an explorer initializes it again", async ({ page }) => {
+  await page.goto("/");
+
+  const lifecycle = await page.evaluate(() => {
+    const element = document.createElement("plantation-explorer");
+    let initializeCalls = 0;
+
+    element.initialize = () => {
+      initializeCalls += 1;
+      element.application = {
+        destroy() {},
+      };
+    };
+
+    element.configure({ pits: [] });
+    document.body.append(element);
+    element.remove();
+    document.body.append(element);
+    element.remove();
+
+    return initializeCalls;
   });
+
+  expect(lifecycle).toBe(2);
 });

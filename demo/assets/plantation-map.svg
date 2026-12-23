@@ -8,7 +8,7 @@
     .area-label { letter-spacing: 2px; }
   </style>
   <rect id="background" x="0" y="0" width="1920" height="1080" fill="#ffffff" />
-  <g id="original-map-geometry" transform="translate(2.819549 0) scale(1.015037594)">
+  <g id="original-map-geometry" data-test="original-map-geometry" transform="translate(2.819549 0) scale(1.015037594)">
   <g id="plot-boundary">
     <path id="main-plot-quadrilateral" class="plot-boundary" d="M 354,32 L 1668,510 L 1484,966 L 228,536 Z" />
   </g>

@@ -1,11 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-test("initializes filters and opens the pit identified by the URL", async ({
-  page,
-}) => {
-  await page.goto(
-    "/?status=healthy&name=Kanchan&type=Small+Tree&pitId=AVENUE-1",
-  );
+test("initializes filter controls from the URL", async ({ page }) => {
+  await page.goto("/?status=healthy&name=Kanchan&type=Small+Tree");
 
   await expect(
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
@@ -16,6 +12,11 @@ test("initializes filters and opens the pit identified by the URL", async ({
   await expect(
     page.locator('[data-test="filter-type"] [data-test="filter-select"]'),
   ).toHaveValue("Small Tree");
+});
+
+test("opens the pit identified by the URL", async ({ page }) => {
+  await page.goto("/?pitId=AVENUE-1");
+
   await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
   await expect(page.locator('[data-test="pit-title"]')).toContainText(
     "Kanchan",

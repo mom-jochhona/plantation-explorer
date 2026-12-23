@@ -8,7 +8,7 @@ test("opens pit details, makes the background inert and focuses Close", async ({
   page,
 }) => {
   const pitMarker = page.locator(
-    '[data-test="pit-marker"][aria-label*="AVENUE-1"]',
+    '[data-test="pit-marker"][data-test-id="AVENUE-1"]',
   );
   await pitMarker.focus();
   await page.keyboard.press("Enter");
@@ -34,7 +34,7 @@ test("opens pit details, makes the background inert and focuses Close", async ({
 
 test("traps keyboard focus inside the open dialog", async ({ page }) => {
   await page
-    .locator('[data-test="pit-marker"][aria-label*="AVENUE-1"]')
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]')
     .click();
 
   const closeButton = page.locator('[data-test="modal-close"]');
@@ -51,7 +51,7 @@ test("Escape closes the dialog and restores focus to its marker", async ({
   page,
 }) => {
   const pitMarker = page.locator(
-    '[data-test="pit-marker"][aria-label*="AVENUE-1"]',
+    '[data-test="pit-marker"][data-test-id="AVENUE-1"]',
   );
   await pitMarker.focus();
   await page.keyboard.press("Enter");
@@ -67,44 +67,50 @@ test("navigates between visible pits using the dialog controls", async ({
   page,
 }) => {
   await page
-    .locator('[data-test="pit-marker"][aria-label*="AVENUE-1"]')
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]')
     .click();
 
   const title = page.locator('[data-test="pit-title"]');
   await expect(title).toContainText("Kanchan");
 
   await page.locator('[data-test="next-pit"]').click();
-  await expect(title).not.toContainText("Kanchan");
+  await expect(title).toContainText("Tabebuia rosea");
   await expect(page.locator('[data-test="previous-pit"]')).toBeEnabled();
 
   await page.locator('[data-test="previous-pit"]').click();
   await expect(title).toContainText("Kanchan");
 });
 
-test("arrow keys navigate pits and Shift+Arrow keys navigate photographs", async ({
-  page,
-}) => {
+test("arrow keys navigate between pits", async ({ page }) => {
   await page
-    .locator('[data-test="pit-marker"][aria-label*="AVENUE-4"]')
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]')
+    .click();
+
+  const title = page.locator('[data-test="pit-title"]');
+  await expect(title).toContainText("Kanchan");
+
+  await page.keyboard.press("ArrowRight");
+  await expect(title).toContainText("Tabebuia rosea");
+
+  await page.keyboard.press("ArrowLeft");
+  await expect(title).toContainText("Kanchan");
+});
+
+test("Shift+Arrow keys navigate photographs", async ({ page }) => {
+  await page
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-4"]')
     .click();
 
   const photoCount = page.locator('[data-test="photo-count"]');
   await expect(photoCount).toHaveText("Photo 2 of 2");
 
   await page.keyboard.press("Shift+ArrowLeft");
-  await expect(photoCount).toHaveText("Photo 1 of 2");
 
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator('[data-test="pit-title"]')).not.toContainText(
-    "AVENUE / 4",
-  );
+  await expect(photoCount).toHaveText("Photo 1 of 2");
 });
 
 test("shows the no-photographs message for an empty pit", async ({ page }) => {
-  await page
-    .locator('[data-test="pit-marker"][aria-label*="empty pit"]')
-    .first()
-    .click();
+  await page.locator('[data-test="pit-marker"][data-test-id="R4-2"]').click();
 
   await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
   await expect(page.locator('[data-test="no-photo-message"]')).toBeVisible();
@@ -123,7 +129,7 @@ test("loads and navigates photographs in the browser", async ({ page }) => {
   );
 
   await page
-    .locator('[data-test="pit-marker"][aria-label*="AVENUE-4"]')
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-4"]')
     .click();
 
   const image = page.locator('[data-test="pit-photo"]');
@@ -144,7 +150,7 @@ test("closes through browser history and restores focus after popstate", async (
   page,
 }) => {
   const pitMarker = page.locator(
-    '[data-test="pit-marker"][aria-label*="AVENUE-1"]',
+    '[data-test="pit-marker"][data-test-id="AVENUE-1"]',
   );
   await pitMarker.focus();
   await page.keyboard.press("Enter");
