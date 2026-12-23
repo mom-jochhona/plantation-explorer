@@ -4,8 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 
-import { readPitsCsv } from "./read-pits-csv.mjs";
-import { generateData, generateDataFile } from "./generate-data.mjs";
+import { readPitsCsv } from "../../../../scripts/data/read-pits-csv.mjs";
+import {
+  generateData,
+  generateDataFile,
+} from "../../../../scripts/data/generate-data.mjs";
 
 const temporaryDirectories = [];
 

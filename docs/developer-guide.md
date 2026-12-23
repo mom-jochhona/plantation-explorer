@@ -102,7 +102,10 @@ The repository keeps the reusable library, demo application, data tooling, and t
 │   └── optimize_images.py       # Optional local photograph optimization
 ├── tests/
 │   ├── e2e/                     # Playwright browser tests
-│   └── integration/             # Component lifecycle tests
+│   ├── integration/             # Component lifecycle tests
+│   └── unit/                    # Node.js unit tests
+│       ├── lib/                 # Tests grouped like the library source
+│       └── scripts/             # Tests for build and data tooling
 ├── .github/workflows/
 │   └── build-deploy.yml
 ├── package.json
@@ -157,6 +160,8 @@ npm test
 ```
 
 This runs ESLint, Prettier formatting checks, Node.js unit tests, and Playwright browser tests. It does **not** generate or validate plantation data.
+
+Node.js unit tests live under `tests/unit/`, grouped by the source area they cover (`lib/` or `scripts/`). Keep unit tests out of production source directories and preserve the source-area folder structure under `tests/unit/`. Use `tests/integration/` for tests spanning component or subsystem boundaries, and `tests/e2e/` for behaviour exercised through the browser.
 
 Run either test level independently:
 

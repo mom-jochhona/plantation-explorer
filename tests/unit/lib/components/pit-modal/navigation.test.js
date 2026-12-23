@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { createPitNavigation } from "./navigation.js";
+import { createPitNavigation } from "../../../../../lib/components/pit-modal/navigation.js";
 
 const pits = [{ id: "R1-1" }, { id: "R1-2" }, { id: "R1-3" }];
 

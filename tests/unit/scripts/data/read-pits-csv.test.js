@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { readPitsCsv } from "./read-pits-csv.mjs";
+import { readPitsCsv } from "../../../../scripts/data/read-pits-csv.mjs";
 
 describe("readPitsCsv", () => {
   it("reads the pit records from the CSV source", async () => {

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { schema } from "../index.js";
+import { schema } from "../../../../lib/index.js";
 
 describe("public plantation data contract", () => {
   it("marks the shared record fields as required", () => {

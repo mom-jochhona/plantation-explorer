@@ -1,10 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DEFAULT_MAP_CONFIG, resolveMapConfig } from "./components/map/map.js";
+import {
+  DEFAULT_MAP_CONFIG,
+  resolveMapConfig,
+} from "../../../lib/components/map/map.js";
 import {
   DEFAULT_PIT_MODAL_CONFIG,
   resolvePitModalConfig,
-} from "./components/pit-modal/pit-modal.js";
+} from "../../../lib/components/pit-modal/pit-modal.js";
 
 test("map configuration exposes defaults and merges nested options", () => {
   const config = resolveMapConfig({ zoomControl: { zoomInLabel: "Enlarge" } });

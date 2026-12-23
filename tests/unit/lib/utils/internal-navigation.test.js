@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { getInternalNavigationUrl } from "./internal-navigation.js";
+import { getInternalNavigationUrl } from "../../../../lib/utils/internal-navigation.js";
 
 function createRoot(link) {
   return {
