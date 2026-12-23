@@ -77,26 +77,6 @@
   background: #ffffff18;
 }
 
-/* Pit remark */
-
-.pit-action-panel {
-  margin: 0 var(--pe-size-7);
-}
-
-.pit-action-panel summary {
-  padding: var(--pe-size-3) 0;
-  cursor: pointer;
-  color: #f00;
-
-  text-transform: uppercase;
-}
-
-.pit-remark-text {
-  padding: 0 0 var(--pe-size-4);
-  color: #d5ddda;
-  line-height: 1.55;
-}
-
 /* Photo stage */
 
 .photo-frame {
@@ -271,10 +251,6 @@
     right: var(--pe-size-4);
     width: var(--pe-size-11);
     height: var(--pe-size-11);
-  }
-
-  .pit-action-panel {
-    margin: 0 var(--pe-size-4);
   }
 
   .pit-purposes {
