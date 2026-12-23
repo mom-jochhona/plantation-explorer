@@ -59,17 +59,79 @@ export function validateData(sourcePits) {
   return errors;
 }
 
-export function validateObservations(observations) {
-  return observations.flatMap((observation, index) => {
-    if (OBSERVATION_TYPES.includes(observation.type)) {
-      return [];
+function isValidDate(value) {
+  if (typeof value !== "string" || !/^\d{8}$/.test(value)) {
+    return false;
+  }
+
+  const isoDate =
+    value.slice(0, 4) + "-" + value.slice(4, 6) + "-" + value.slice(6, 8);
+  const parsed = new Date(isoDate + "T00:00:00Z");
+
+  return (
+    !Number.isNaN(parsed.getTime()) &&
+    parsed.toISOString().slice(0, 10) === isoDate
+  );
+}
+
+export function validateObservations(observations, pits) {
+  const errors = [];
+  const fields = ["plantId", "date", "type", "note"];
+  const pitIds = new Set(pits.map((pit) => pit.id));
+
+  observations.forEach((observation, index) => {
+    const record =
+      observation &&
+      typeof observation === "object" &&
+      !Array.isArray(observation)
+        ? observation
+        : {};
+    const label =
+      typeof record.plantId === "string" && record.plantId
+        ? record.plantId
+        : "row " + (index + 2);
+
+    for (const field of fields) {
+      if (!Object.hasOwn(record, field)) {
+        errors.push(label + "." + field + ": missing required field");
+      }
     }
 
-    const label = observation.plantId || `row ${index + 2}`;
-    return [
-      `${label}.type: invalid value "${observation.type}"; expected one of: ${OBSERVATION_TYPES.join(", ")}`,
-    ];
+    if (typeof record.plantId !== "string" || !record.plantId) {
+      errors.push(label + ".plantId: must be a non-empty string");
+    } else if (!pitIds.has(record.plantId)) {
+      errors.push(label + '.plantId: unknown pit id "' + record.plantId + '"');
+    }
+
+    if (!isValidDate(record.date)) {
+      errors.push(label + ".date: expected a valid YYYYMMDD date");
+    }
+
+    if (
+      typeof record.type !== "string" ||
+      !OBSERVATION_TYPES.includes(record.type)
+    ) {
+      errors.push(
+        label +
+          '.type: invalid value "' +
+          record.type +
+          '"; expected one of: ' +
+          OBSERVATION_TYPES.join(", "),
+      );
+    }
+
+    if (typeof record.note !== "string") {
+      errors.push(label + ".note: expected a string");
+    }
+
+    for (const field of Object.keys(record)) {
+      if (!fields.includes(field)) {
+        errors.push(label + "." + field + ": unexpected field");
+      }
+    }
   });
+
+  return errors;
 }
 
 async function runValidation() {
@@ -77,7 +139,10 @@ async function runValidation() {
     readPitsCsv(),
     readObservationsCsv(),
   ]);
-  const errors = [...validateData(pits), ...validateObservations(observations)];
+  const errors = [
+    ...validateData(pits),
+    ...validateObservations(observations, pits),
+  ];
 
   if (errors.length) {
     console.error(`Validation failed with ${errors.length} error(s):`);

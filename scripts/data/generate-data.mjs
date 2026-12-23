@@ -25,7 +25,10 @@ export async function generateDataFiles({
     readPits(),
     readObservations(),
   ]);
-  const errors = [...validateData(pits), ...validateObservations(observations)];
+  const errors = [
+    ...validateData(pits),
+    ...validateObservations(observations, pits),
+  ];
 
   if (errors.length) {
     throw new Error(
