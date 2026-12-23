@@ -1,4 +1,6 @@
-# Plantation Explorer
+# plantation-explorer | a মোম জোছোনা initiative
+
+<img src="demo/images/plantation-explorer.svg" alt="" width="36" />
 
 A reusable JavaScript library for building interactive plantation maps, accompanied by a demo application.
 

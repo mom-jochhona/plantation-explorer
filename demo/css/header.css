@@ -1,45 +1,34 @@
 /* Site header and branding. */
 
 .site-header {
-  flex: 0 0 var(--demo-header-height);
-  padding: var(--pe-size-3) var(--pe-size-3) var(--pe-size-4);
+  flex: 0 0 var(--pe-size-16);
+  padding: var(--pe-size-2) var(--pe-size-2) 0;
 }
 
 .brand-logo {
-  position: relative;
-  top: 3px;
-  width: var(--pe-size-10);
-  height: var(--pe-size-10);
-  object-fit: contain;
+  width: var(--logo-size);
+  height: var(--logo-size);
 }
 
-.brand-wordmark {
-  display: block;
-  width: auto;
-  height: var(--pe-size-10);
-  object-fit: contain;
+.brand-copy {
+  height: var(--logo-size);
+}
+
+.brand-title {
+  color: var(--brand-title-color);
+}
+
+.brand-subtitle {
+  color: var(--brand-subtitle-color);
 }
 
 @media (max-width: 700px) {
   :root {
-    --demo-header-height: var(--pe-size-16);
-  }
-
-  .site-header {
-    padding: var(--pe-size-2) var(--pe-size-3);
-  }
-
-  .brand-logo {
-    width: var(--pe-size-11);
-    height: var(--pe-size-11);
-  }
-
-  .brand-wordmark {
-    height: 30px;
+    --logo-size: 36px;
   }
 }
 
-@media (orientation: landscape) and (max-width: 1200px) {
+@media (orientation: landscape) and (max-height: 600px) {
   .site-header {
     display: none;
   }

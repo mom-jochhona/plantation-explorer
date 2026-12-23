@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>দখিন হাওয়া | Plantation Explorer</title>
+    <title>Plantation Explorer | মোম জোছোনা</title>
     <link rel="icon" href="./images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" href="./images/favicon/apple-touch-icon.png" />
     <link rel="stylesheet" href="./css/styles.css" />
@@ -13,25 +13,18 @@
   <body data-test="app-body">
     <header
       data-test="site-header"
-      class="site-header flex items-center justify-between gap-2 bg-white"
+      class="site-header flex items-center bg-white"
     >
-      <div class="brand-wordmarks flex items-center gap-2">
-        <img
-          class="brand-logo"
-          src="images/mom-jochhona-logo-transparent.png"
-          alt="Mom Jochhona"
-        />
-        <img
-          class="brand-wordmark"
-          src="images/mom-jochhona-text-transparent.png"
-          alt="মোম জোছোনা"
-        />
-      </div>
       <img
-        class="brand-wordmark"
-        src="images/dokhin-hawa-text-transparent.png"
-        alt="দখিন হাওয়া"
+        class="brand-logo block"
+        src="./images/plantation-explorer.svg"
+        alt=""
+        aria-hidden="true"
       />
+      <div class="brand-copy flex flex-col justify-center">
+        <h1 class="brand-title text-sm">plantation-explorer</h1>
+        <p class="brand-subtitle text-xs">a মোম জোছোনা initiative</p>
+      </div>
     </header>
     <plantation-explorer
       data-test="plantation-explorer"
