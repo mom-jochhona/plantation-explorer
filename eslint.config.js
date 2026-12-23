@@ -29,7 +29,7 @@ export default [
     },
   },
   {
-    files: ["tests/e2e/**/*.js"],
+    files: ["tests/e2e/**/*.js", "tests/integration/**/*.js"],
     languageOptions: {
       globals: {
         ...globals.node,

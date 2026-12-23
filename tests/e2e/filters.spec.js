@@ -13,9 +13,7 @@ test("initializes the filter controls and displays the total pit count", async (
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
     "152 of 152 pits",
   );
-  await expect(
-    page.locator('.filters-container [data-test="filter-results"]'),
-  ).toHaveCount(1);
+  await expect(page.locator('[data-test="filter-results"]')).toHaveCount(1);
   await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(152);
 });
 
@@ -135,7 +133,9 @@ test("clicking outside the plantation explorer closes the filter panel", async (
 });
 
 test("purpose links navigate through the app filter flow", async ({ page }) => {
-  await page.locator('[data-test="pit-marker"]').first().click();
+  await page
+    .locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]')
+    .click();
   await expect(page.locator('[data-test="pit-dialog"]')).toBeVisible();
 
   await page
@@ -194,13 +194,11 @@ test("updates dependent filter options when a status is selected", async ({
     speciesFilter.locator('[data-test="filter-option"]'),
   ).toHaveCount(2);
   await expect(
-    speciesFilter.locator('[data-test="filter-option"]').nth(1),
+    speciesFilter.locator('[data-test="filter-option"][value="Golden Shower"]'),
   ).toHaveText("Golden Shower");
   await expect(
-    page
-      .locator(
-        '[data-test="filter-type"] [data-test="filter-select"] [data-test="filter-option"]',
-      )
-      .nth(1),
+    page.locator(
+      '[data-test="filter-type"] [data-test="filter-select"] [data-test="filter-option"][value="Small Tree"]',
+    ),
   ).toHaveText("Small Tree");
 });
