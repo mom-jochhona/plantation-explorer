@@ -95,12 +95,14 @@ The repository keeps the reusable library, demo application, data tooling, and t
 │   ├── css/                     # Demo page styles and demo-only tokens
 │   ├── data/
 │   │   ├── pits.csv             # Editable source of plantation pit records
+│   │   ├── observations.csv      # Editable source of historical observations
 │   │   └── dataset-assertions.js
 │   ├── images/                  # Logos and favicon assets
 │   ├── js/
 │   │   ├── app.js               # Demo application entry point
 │   │   ├── config.js            # Photograph URL and marker styles
-│   │   └── data.js              # Generated runtime data; do not edit
+│   │   ├── pits.js              # Generated pit records; do not edit
+│   │   └── observations.js      # Generated observations; do not edit
 │   └── index.html               # Vite application entry point
 ├── docs/
 │   ├── developer-guide.md
@@ -212,41 +214,35 @@ Coverage reports are written to `coverage/`.
 
 ## Plantation data workflow
 
-The demo's editable source dataset is `demo/data/pits.csv`. The browser application does not consume that file directly. A build-time data pipeline parses it, normalizes each row into the source-independent pit record, validates the records, and writes a JavaScript module that the demo imports.
+The demo's editable source datasets are `demo/data/pits.csv` and `demo/data/observations.csv`. The browser application does not consume these files directly. A build-time data pipeline parses and validates both files, then writes separate JavaScript modules that the demo imports.
 
 ### CSV-to-runtime-data generation
 
 The generation path is:
 
 ```text
-demo/data/pits.csv
-  │
-  ▼
-scripts/data/read-pits-csv.mjs
-  │ reads the source file
-  ▼
-scripts/data/parse-pits-csv.js
-  │ parses CSV rows and normalizes fields into pit objects
-  ▼
-scripts/data/generate-data.mjs
-  │ validates the normalized records
-  │ serializes them as a JavaScript module
-  ▼
-demo/js/data.js
-  │ imported by
-  ▼
-demo/js/app.js
+demo/data/pits.csv ───────────────┐
+                                  ├─ readers and CSV parsers
+demo/data/observations.csv ───────┘
+                                  ▼
+                         scripts/data/generate-data.mjs
+                                  │ validates both datasets
+                                  ▼
+                 demo/js/pits.js + demo/js/observations.js
+                                  │ imported by
+                                  ▼
+                           demo/js/app.js
 ```
 
 The responsibilities are separated:
 
-1. **Read** — `readPitsCsv()` reads the demo source file and passes its text to the parser.
-2. **Parse and normalize** — `parsePitsCsv()` parses quoted CSV fields, checks row shape, converts numeric fields, splits list fields, parses the observation object, and builds the nested pit record.
-3. **Validate before writing** — `generateDataFile()` calls `validateData()`. This applies the shared structural validator from `lib/data/validate-pits.js`, then demo-specific status/name rules and dataset assertions from `demo/data/dataset-assertions.js`. If validation fails, generation stops and the existing output is not replaced.
-4. **Generate** — valid records are serialized as an exported `pits` array in `demo/js/data.js`.
-5. **Consume** — `demo/js/app.js` imports that generated array and passes it to `<plantation-explorer>` through `configure()`.
+1. **Read** — `readPitsCsv()` and `readObservationsCsv()` read their respective source files.
+2. **Parse and normalize** — `parsePitsCsv()` maps the dotted pit CSV columns into the shared pit record. `parseObservationsCsv()` preserves the `plantId`, `date`, `type`, and `note` fields.
+3. **Validate before writing** — the generator applies the shared pit validator, demo-specific pit rules and dataset assertions, and the observation type vocabulary. If validation fails, generation stops before writing either output.
+4. **Generate** — valid records are serialized as named exports in `demo/js/pits.js` and `demo/js/observations.js`.
+5. **Pass through** — `demo/js/app.js` imports both arrays and passes them to `<plantation-explorer>` through `configure()`. The library retains the observations array in its resolved configuration but does not consume it yet.
 
-The shared [plantation data contract](plantation-data-contract.md) defines the normalized pit object independently of the source format. The CSV parser is a demo-specific adapter into that contract; it is not part of the library's public data API.
+The shared [plantation data contract](plantation-data-contract.md) defines the normalized pit object independently of the source format. The CSV parsers are demo-specific adapters; they are not part of the library's public data API. The observation type vocabulary is demo-specific and is maintained in `scripts/data/observation-types.js`.
 
 ### Validation commands
 
@@ -256,7 +252,7 @@ Run the full data generation and validation sequence after editing `demo/data/pi
 npm run data
 ```
 
-The command runs `data:generate`, then `data:validate`, then formats `demo/js/data.js`. The generator itself validates the normalized records before writing; the subsequent validation command independently rereads and validates the source dataset. The generated module is committed because the browser build consumes it directly. Do not edit it by hand.
+The command runs `data:generate`, then `data:validate`, then formats `demo/js/pits.js` and `demo/js/observations.js`. The generator itself validates the normalized records before writing; the subsequent validation command independently rereads and validates the source dataset. The generated modules are committed because the browser build consumes them directly. Do not edit them by hand.
 
 Validate the source dataset without generating or formatting the runtime module:
 

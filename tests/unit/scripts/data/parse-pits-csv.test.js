@@ -5,23 +5,17 @@ import { parsePitsCsv } from "../../../../scripts/data/parse-pits-csv.js";
 
 const headers = [
   "id",
-  "x",
-  "y",
+  "coordinates.x",
+  "coordinates.y",
   "photos",
   "status",
-  "section",
-  "position",
+  "location.section",
+  "location.position",
   "name.common",
   "name.scientific",
   "plantationDate",
-  "observation",
   "type",
   "purposes",
-  "remark.title",
-  "remark.titleColor",
-  "remark.text",
-  "overrides.fill",
-  "overrides.stroke",
 ];
 
 const record = [
@@ -35,14 +29,8 @@ const record = [
   "Mahua",
   "Madhuca longifolia",
   "20260826",
-  "{}",
   "Big Tree",
   "Sacred;Fruit",
-  "",
-  "",
-  "",
-  "",
-  "",
 ];
 
 function toCsvRow(fields) {
@@ -56,7 +44,7 @@ function toCsv(fields = record) {
 }
 
 describe("parsePitsCsv", () => {
-  it("normalizes CSV records into pit objects", () => {
+  it("normalizes the dotted CSV columns into pit objects", () => {
     const [pit] = parsePitsCsv(toCsv());
 
     assert.deepEqual(pit, {
@@ -70,15 +58,15 @@ describe("parsePitsCsv", () => {
         scientific: "Madhuca longifolia",
       },
       plantationDate: "20260826",
-      observation: {},
       type: "Big Tree",
       purposes: ["Sacred", "Fruit"],
     });
   });
 
-  it("omits the name of empty pits", () => {
+  it("omits the name of empty pits but preserves their photos", () => {
     const fields = [...record];
     fields[0] = "P2";
+    fields[3] = "historical.webp";
     fields[4] = "empty";
     fields[7] = "";
     fields[8] = "";
@@ -87,30 +75,14 @@ describe("parsePitsCsv", () => {
 
     assert.equal(pit.status, "empty");
     assert.equal(Object.hasOwn(pit, "name"), false);
+    assert.deepEqual(pit.photos, ["historical.webp"]);
   });
 
-  it("omits empty optional remark and override fields", () => {
-    const [pit] = parsePitsCsv(toCsv());
-
-    assert.equal(Object.hasOwn(pit, "remark"), false);
-    assert.equal(Object.hasOwn(pit, "overrides"), false);
-  });
-
-  it("preserves populated remark and override fields", () => {
-    const fields = [...record];
-    fields[13] = "Important";
-    fields[14] = "#ffffff";
-    fields[15] = "Needs attention";
-    fields[16] = "#123456";
-
-    const [pit] = parsePitsCsv(toCsv(fields));
-
-    assert.deepEqual(pit.remark, {
-      title: "Important",
-      titleColor: "#ffffff",
-      text: "Needs attention",
-    });
-    assert.deepEqual(pit.overrides, { fill: "#123456" });
+  it("rejects CSV files with unexpected headers", () => {
+    assert.throws(
+      () => parsePitsCsv(toCsv().replace("coordinates.x", "x")),
+      /expected headers/,
+    );
   });
 
   it("rejects unterminated quoted fields", () => {
@@ -123,7 +95,7 @@ describe("parsePitsCsv", () => {
   it("rejects rows with an incorrect number of fields", () => {
     assert.throws(
       () => parsePitsCsv(`${headers.join(",")}\nP1,10`),
-      /expected 18 fields, found 2/,
+      /expected 12 fields, found 2/,
     );
   });
 
@@ -131,7 +103,10 @@ describe("parsePitsCsv", () => {
     const fields = [...record];
     fields[1] = "not-a-number";
 
-    assert.throws(() => parsePitsCsv(toCsv(fields)), /invalid number in "x"/);
+    assert.throws(
+      () => parsePitsCsv(toCsv(fields)),
+      /invalid number in "coordinates.x"/,
+    );
   });
 
   it("rejects an empty CSV file", () => {

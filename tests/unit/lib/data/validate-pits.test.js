@@ -18,7 +18,6 @@ describe("validatePits", () => {
         scientific: "Madhuca longifolia",
       },
       plantationDate: "20260826",
-      observation: {},
       type: "Big Tree",
       purposes: ["Sacred", "Fruit"],
     };
@@ -68,6 +67,18 @@ describe("validatePits", () => {
     const errors = validatePits([validPit]);
 
     assert.ok(errors.includes("P1.unexpected: unexpected field"));
+  });
+
+  it("rejects legacy observation, remark, and overrides fields", () => {
+    validPit.observation = {};
+    validPit.remark = { title: "Action required" };
+    validPit.overrides = { fill: "#ff0000" };
+
+    const errors = validatePits([validPit]);
+
+    assert.ok(errors.includes("P1.observation: unexpected field"));
+    assert.ok(errors.includes("P1.remark: unexpected field"));
+    assert.ok(errors.includes("P1.overrides: unexpected field"));
   });
 
   it("rejects unexpected nested fields", () => {

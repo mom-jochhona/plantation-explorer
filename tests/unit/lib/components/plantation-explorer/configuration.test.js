@@ -10,13 +10,32 @@ test("requires a pits array", () => {
   );
 });
 
-test("defaults optional presentation settings", () => {
+test("defaults optional data and presentation settings", () => {
   assert.deepEqual(resolveConfiguration({ pits: [] }), {
     pits: [],
+    observations: [],
     pitRenderingSpec: {},
     mapConfig: {},
     pitModalConfig: {},
   });
+});
+
+test("passes observations through without interpreting them", () => {
+  const observations = [
+    { plantId: "P1", date: "20261223", type: "health", note: "Healthy" },
+  ];
+
+  assert.deepEqual(
+    resolveConfiguration({ pits: [], observations }).observations,
+    observations,
+  );
+});
+
+test("rejects a non-array observations value", () => {
+  assert.throws(
+    () => resolveConfiguration({ pits: [], observations: {} }),
+    /observations must be an array/,
+  );
 });
 
 test("separates pit rendering, map, and modal settings internally", () => {
@@ -37,6 +56,7 @@ test("separates pit rendering, map, and modal settings internally", () => {
     }),
     {
       pits,
+      observations: [],
       pitRenderingSpec,
       mapConfig,
       pitModalConfig,

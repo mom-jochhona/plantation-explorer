@@ -1,5 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { readPitsCsv } from "./read-pits-csv.mjs";
+import { readObservationsCsv } from "./read-observations-csv.mjs";
+import { OBSERVATION_TYPES } from "./observation-types.js";
 import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
 import { validatePits } from "../../lib/data/validate-pits.js";
 
@@ -57,9 +59,25 @@ export function validateData(sourcePits) {
   return errors;
 }
 
+export function validateObservations(observations) {
+  return observations.flatMap((observation, index) => {
+    if (OBSERVATION_TYPES.includes(observation.type)) {
+      return [];
+    }
+
+    const label = observation.plantId || `row ${index + 2}`;
+    return [
+      `${label}.type: invalid value "${observation.type}"; expected one of: ${OBSERVATION_TYPES.join(", ")}`,
+    ];
+  });
+}
+
 async function runValidation() {
-  const pits = await readPitsCsv();
-  const errors = validateData(pits);
+  const [pits, observations] = await Promise.all([
+    readPitsCsv(),
+    readObservationsCsv(),
+  ]);
+  const errors = [...validateData(pits), ...validateObservations(observations)];
 
   if (errors.length) {
     console.error(`Validation failed with ${errors.length} error(s):`);
@@ -69,7 +87,9 @@ async function runValidation() {
   }
 
   console.log(`Validated ${pits.length} pits successfully.`);
-  console.log(`Statuses: ${PIT_STATUSES.join(", ")}`);
+  console.log(`Validated ${observations.length} observations successfully.`);
+  console.log(`Observation types: ${OBSERVATION_TYPES.join(", ")}`);
+  console.log(`Pit statuses: ${PIT_STATUSES.join(", ")}`);
 }
 
 if (

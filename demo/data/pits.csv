@@ -1,153 +1,153 @@
-id,x,y,photos,status,section,position,name.common,name.scientific,plantationDate,observation,type,purposes,remark.title,remark.titleColor,remark.text,overrides.fill,overrides.stroke
-AVENUE-1,262.53,521.90,AVENUE-1_20261123.webp,healthy,AVENUE,1,Kanchan,Bauhinia variegata,20251225,{},Small Tree,Flower (Showy),,,,,
-AVENUE-2,282.04,439.36,AVENUE-2_20261123.webp,healthy,AVENUE,2,Tabebuia rosea,Tabebuia rosea,20251225,{},Medium Tree,Flower (Showy),,,,,
-AVENUE-3,299.94,374.64,AVENUE-3_20261123.webp,healthy,AVENUE,3,Kanchan,Bauhinia purpurea,20251225,{},Small Tree,Flower (Showy),,,,,
-AVENUE-4,318.43,303.63,AVENUE-4_20261123.webp;AVENUE-4_20261127.webp,healthy,AVENUE,4,Palash,Butea monosperma,20240909,{},Big Tree,Sacred;Flower (Showy),,,,,
-AVENUE-5,334.86,238.70,AVENUE-5_20260924.webp;AVENUE-5_20261123.webp,healthy,AVENUE,5,Golden Shower,Cassia fistula,20260809,{},Small Tree,Flower (Showy),,,,,
-AVENUE-6,355.94,150.93,AVENUE-6_20260924.webp;AVENUE-6_20261123.webp,healthy,AVENUE,6,Pink Shower,Cassia javanica,20251225,{},Medium Tree,Flower (Showy),,,,,
-AVENUE-7,375.15,86.40,AVENUE-7_20260924.webp;AVENUE-7_20261123.webp,healthy,AVENUE,7,Akash Mallige,Millingtonia hortensis,20251225,{},Big Tree,Flower (Fragrant),,,,,
-R1-1,336.65,494.95,R1-1_20261123.webp,healthy,R1,1,Cluster Fig,Ficus racemosa,20240909,{},Big Tree,Biodiversity,,,,,
-R1-2,404.38,502.18,R1-2_20261123.webp,healthy,R1,2,Jamun,Syzygium cumini,20261019,{},Big Tree,Fruit,,,,,
-R1-3,458.16,518.96,R1-3_20261123.webp,healthy,R1,3,Guava,Psidium guajava,20240909,{},Small Tree,Fruit,,,,,
-R1-4,503.10,549.06,R1-4_20261123.webp,healthy,R1,4,Curry Leaves,Murraya koenigii,20240909,{},Small Tree,Aromatic,,,,,
-R1-5,548.21,586.56,R1-5_20261123.webp,healthy,R1,5,Tabebuia pallida,Tabebuia pallida,20261019,{},Medium Tree,Flower (Showy),,,,,
-R1-6,590.96,625.19,R1-6_20261123.webp,healthy,R1,6,Avocado,Persea americana,20261019,{},Big Tree,Fruit;Biodiversity,,,,,
-R2-1,354.38,437.26,R2-1_20260826.webp;R2-1_20261123.webp,healthy,R2,1,Sampige,Magnolia champaca,20260826,{},Medium Tree,Sacred;Flower (Fragrant);Flower (Showy),,,,,
-R2-2,422.21,451.01,R2-2_20261123.webp,healthy,R2,2,Rudraksh,Elaeocarpus ganitrus,20261019,{},Medium Tree,Sacred,,,,,
-R2-3,475.66,465.31,R2-3_20260826.webp;R2-3_20260924.webp;R2-3_20261123.webp,healthy,R2,3,Akash Mallige,Millingtonia hortensis,20260826,{},Big Tree,Flower (Fragrant),,,,,
-R2-4,539.44,479.83,R2-4_20260826.webp;R2-4_20261123.webp,healthy,R2,4,Wild Amla,Phyllanthus emblica,20240909,{},Small Tree,Fruit,,,,,
-R2-5,587.55,515.10,R2-5_20261123.webp,healthy,R2,5,Unknown,Unknown,20240909,{},Unknown,,,,,#ffb000,
-R2-6,604.07,561.36,R2-6_20260826.webp;R2-6_20261123.webp,healthy,R2,6,Soap Nut,Sapindus mukorossi,20260809,{},Medium Tree,Natural Cleaning,,,,,
-R2-7,649.08,617.95,R2-7_20261123.webp,healthy,R2,7,Wood Apple,Limonia acidissima,20260809,{},Medium Tree,Fruit,,,,,
-R2-8,688.19,674.05,R2-8_20260826.webp;R2-8_20261123.webp,healthy,R2,8,Unknown,Unknown,20240909,{},Unknown,,,,,,
-R3-1,375.51,375.24,R3-1_20260826.webp;R3-1_20261123.webp,healthy,R3,1,Mango,Mangifera indica,20240909,{},Big Tree,Fruit,,,,,
-R3-2,431.49,393.02,R3-2_20261123.webp,healthy,R3,2,Mango Mallika,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R3-3,485.37,412.28,R3-3_20260826.webp;R3-3_20261123.webp,healthy,R3,3,Ramphal,Annona reticulata,20240909,{},Small Tree,Fruit,,,,,
-R3-4,540.06,427.23,R3-4_20261123.webp,healthy,R3,4,Justicia beddomei,Unknown,20240909,{},Unknown,,,,,#ffb000,
-R3-5,600.12,455.97,R3-5_20260924.webp;R3-5_20261123.webp,healthy,R3,5,Rose Apple,Syzygium jambos,20260809,{},Small Tree,Fruit,,,,,
-R3-6,641.69,487.71,R3-6_20261123.webp,healthy,R3,6,Cinnamon,Cinnamomum verum,20261019,{},Medium Tree,Aromatic,,,,,
-R3-7,674.18,528.11,R3-7_20260826.webp;R3-7_20261123.webp,healthy,R3,7,Teak,Tectona grandis,20240909,{},Big Tree,Timber,,,,,
-R3-8,711.89,582.22,R3-8_20260826.webp;R3-8_20261123.webp,healthy,R3,8,Lipstick Plant,Bixa orellana,20240909,{},Small Tree,,,,,#ffb000,
-R3-9,745.69,639.09,R3-9_20260826.webp;R3-9_20261123.webp,healthy,R3,9,Spanish Cherry,Mimusops elengi,20240909,{},Small Tree,Flower (Fragrant);Flower (Showy),,,,,
-R3-10,779.40,691.25,R3-10_20261123.webp,healthy,R3,10,Kadam,Neolamarckia cadamba,20261019,{},Big Tree,Sacred;Flower (Showy),,,,,
-R4-1,389.73,304.87,R4-1_20261123.webp,healthy,R4,1,Sapota,Manilkara zapota,20260809,{},Medium Tree,Fruit,,,,,
-R4-2,444.44,318.22,,empty,R4,2,,,,{},Unknown,,,,,,
-R4-3,493.66,335.42,R4-3_20261123.webp,healthy,R4,3,Soap Nut,Sapindus mukorossi,20260809,{},Medium Tree,Natural Cleaning,,,,,
-R4-4,540.44,367.64,,empty,R4,4,,,,{},Unknown,,,,,,
-R4-5,590.22,397.87,R4-5_20261123.webp,healthy,R4,5,Drum Stick,Moringa oleifera,20260809,{},Medium Tree,Fruit;Biomass,,,,,
-R4-6,635.15,430.66,R4-6_20261123.webp,healthy,R4,6,Unknown,Unknown,20240909,{},Unknown,,,,,#ffb000,
-R4-7,673.14,474.62,R4-7_20261123.webp,healthy,R4,7,Unknown,Unknown,20240909,{},Small Tree,,,,,,
-R4-8,711.94,516.14,R4-8_20261123.webp,healthy,R4,8,Wild Pomegranate,Burchellia bubalina,20240909,{},Shrub,Fruit,,,,,
-R4-9,751.84,555.29,R4-9_20261123.webp,healthy,R4,9,Mango Badami,Mangifera indica,20260826,{},Big Tree,Fruit,,,,,
-R4-10,785.40,594.25,R4-10_20260826.webp;R4-10_20261123.webp,healthy,R4,10,Pterospermum suberifolium,Pterospermum suberifolium,20240909,{},Medium Tree,Flower (Showy),,,,,
-R4-11,812.99,639.06,R4-11_20260826.webp;R4-11_20260924.webp;R4-11_20261123.webp,healthy,R4,11,Bottle Brush,Callistemon,20260809,{},Small Tree,Flower (Showy),,,,,
-R4-12,860.43,712.63,R4-12_20261123.webp,healthy,R4,12,Sisham,Dalbergia sissoo,20260809,{},Big Tree,Timber,,,,,
-R5-1,400.67,255.36,R5-1_20261123.webp,healthy,R5,1,Pink Shower,Cassia javanica,20261019,{},Medium Tree,Flower (Showy),,,,,
-R5-2,460.20,265.39,R5-2_20261123.webp,healthy,R5,2,Bilva Patra,Aegle marmelos,20240909,{},Medium Tree,Sacred;Fruit,,,,#ffb000,
-R5-3,506.48,285.04,R5-3_20261123.webp,healthy,R5,3,Teak,Tectona grandis,20240909,{},Big Tree,Timber,,,,,
-R5-4,555.33,308.83,,empty,R5,4,,,,{},Unknown,,,,,,#ff0000
-R5-5,608.81,349.66,R5-5_20261123.webp,healthy,R5,5,Unknown,Unknown,,{},Unknown,,,,,,#ff0000
-R5-6,663.10,380.45,,empty,R5,6,,,,{},Unknown,,,,,,#ff0000
-R5-7,703.90,418.19,R5-7_20261123.webp,healthy,R5,7,Pterospermum suberifolium,Pterospermum suberifolium,20240909,{},Unknown,,,,,,#ff0000
-R5-8,739.53,465.35,R5-8_20261123.webp,healthy,R5,8,Spanish Cherry,Mimusops elengi,20240909,{},Small Tree,,,,,,#ff0000
-R5-9,775.55,514.38,R5-9_20261123.webp,healthy,R5,9,Bilva Patra,Aegle marmelos,20240909,{},Medium Tree,Sacred;Fruit,,,,#ffb000,
-R5-10,818.12,554.10,R5-10_20260924.webp;R5-10_20261123.webp,healthy,R5,10,Water Apple,Syzygium aqueum,20260826,{},Small Tree,Fruit,,,,,
-R5-11,856.07,607.99,R5-11_20261123.webp,healthy,R5,11,Mango Alphanso,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R5-12,906.72,639.56,R5-12_20261123.webp,healthy,R5,12,Sandal Wood,Santalum album,20260809,{},Medium Tree,Sacred,,,,,
-R5-13,928.92,684.19,R5-13_20261123.webp,healthy,R5,13,Litchi,Litchi chinensis,20261019,{},Medium Tree,Fruit,,,,,
-R5-14,939.76,741.36,R5-14_20261123.webp,healthy,R5,14,Mango Banganapalli,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R6-1,418.81,177.42,R6-1_20260826.webp;R6-1_20260924.webp;R6-1_20261123.webp,healthy,R6,1,Cannonball,Couroupita guianensis,20260826,{},Big Tree,Flower (Fragrant);Flower (Showy),,,,,
-R6-2,481.91,185.17,R6-2_20261123.webp,weak,R6,2,Golden Shower,Cassia fistula,20261019,{},Small Tree,Flower (Showy),Action Required,#ff0000,"This plant is suffering, take an immediate look",,
-R6-3,544.69,210.72,R6-3_20261123.webp,healthy,R6,3,Unknown,Unknown,20240909,{},Unknown,,,,,#ffb000,
-R6-4,600.19,242.63,R6-4_20261123.webp,healthy,R6,4,Wild Pomegranate,Burchellia bubalina,20240909,{},Shrub,,,,,,#ff0000
-R6-5,650.57,284.64,,empty,R6,5,,,,{},Unknown,,,,,,#ff0000
-R6-6,706.37,319.72,R6-6_20260826.webp;R6-6_20261123.webp,healthy,R6,6,Guava,Psidium guajava,20240909,{},Small Tree,,,,,,#ff0000
-R6-7,748.01,357.64,R6-7_20261123.webp,healthy,R6,7,Unknown,Unknown,,{},Unknown,,,,,,#ff0000
-R6-8,788.18,394.11,,empty,R6,8,,,,{},Unknown,,,,,,#ff0000
-R6-9,835.81,427.22,R6-9_20261123.webp,healthy,R6,9,Unknown,Unknown,,{},Unknown,,,,,#ffb000,
-R6-10,863.71,491.11,R6-10_20260924.webp;R6-10_20261123.webp,healthy,R6,10,Citrus Lemon,Citrus × limon,20260826,{},Shrub,Fruit,,,,,
-R6-11,896.07,540.42,R6-11_20260826.webp;R6-11_20261123.webp,healthy,R6,11,Wild Amla,Phyllanthus emblica,20240909,{},Small Tree,Fruit,,,,,
-R6-12,941.68,591.69,R6-12_20260924.webp;R6-12_20261123.webp,healthy,R6,12,Apple Ber,Ziziphus mauritiana,20260826,{},Small Tree,Fruit,,,,,
-R6-13,973.83,639.06,R6-13_20260826.webp;R6-13_20261123.webp,healthy,R6,13,Pterospermum suberifolium,Pterospermum suberifolium,20240909,{},Medium Tree,Flower (Showy),,,,,
-R6-14,1026.13,617.95,R6-14_20260826.webp;R6-14_20260924.webp;R6-14_20261123.webp,healthy,R6,14,Cannonball,Couroupita guianensis,20260826,{},Big Tree,Flower (Fragrant);Flower (Showy),,,,,
-R6-15,1009.11,688.42,R6-15_20261123.webp,healthy,R6,15,Lipstick Plant,Bixa orellana,20240909,{},Small Tree,,,,,#ffb000,
-R6-16,1045.83,734.62,R6-16_20260924.webp;R6-16_20261123.webp,healthy,R6,16,Pomelo,Citrus maxima,20260826,{},Small Tree,Fruit,,,,,
-R7-1,436.50,102.23,R7-1_20260826.webp;R7-1_20261123.webp,healthy,R7,1,Sampige,Magnolia champaca,20240909,{},Medium Tree,Sacred;Flower (Fragrant);Flower (Showy),,,,,
-R7-2,486.42,118.13,R7-2_20260826.webp;R7-2_20261123.webp,healthy,R7,2,Mango,Mangifera indica,20240909,{},Big Tree,Fruit,,,,,
-R7-3,535.41,140.07,R7-3_20260826.webp;R7-3_20261123.webp,healthy,R7,3,Bilva Patra,Aegle marmelos,20260809,{},Medium Tree,Sacred;Fruit,,,,,
-R7-4,590.69,169.71,R7-4_20260826.webp;R7-4_20261123.webp,healthy,R7,4,Wood Apple,Limonia acidissima,20260809,{},Medium Tree,Fruit,,,,,
-R7-5,650.69,202.86,R7-5_20260826.webp;R7-5_20260924.webp;R7-5_20261123.webp,healthy,R7,5,Mulberry,Morus alba,20260809,{},Small Tree,Fruit;Biomass,,,,,
-R7-6,703.23,206.26,R7-6_20260826.webp;R7-6_20261123.webp,healthy,R7,6,Sandal Wood,Santalum album,20260809,{},Medium Tree,Sacred,,,,,
-R7-7,753.85,238.93,R7-7_20260826.webp;R7-7_20261123.webp,healthy,R7,7,Mango Raspuri,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R7-8,775.41,297.07,R7-8_20261123.webp,healthy,R7,8,Red Sandal Wood,Pterocarpus santalinus,20260809,{},Big Tree,Sacred,,,,,
-R7-9,818.75,341.90,R7-9_20261123.webp,healthy,R7,9,Unknown,Unknown,20240909,{},Small Tree,,,,,#ffb000,
-R7-10,869.86,371.64,R7-10_20261123.webp,healthy,R7,10,Custard Apple,Annona squamosa,20240909,{},Small Tree,Fruit,,,,,
-R7-11,904.85,412.02,R7-11_20261123.webp,healthy,R7,11,Spanish Cherry,Mimusops elengi,20240909,{},Unknown,,,,,#ffb000,
-R7-12,935.02,462.64,R7-12_20261123.webp,healthy,R7,12,Unknown,Unknown,20240909,{},Unknown,,,,,#ffb000,
-R7-13,963.10,514.06,R7-13_20260826.webp;R7-13_20261123.webp,healthy,R7,13,Cluster Fig,Ficus racemosa,20240909,{},Big Tree,Biodiversity,,,,,
-R7-14,1003.46,555.77,R7-14_20261123.webp,healthy,R7,14,Spanish Cherry,Mimusops elengi,20240909,{},Small Tree,Flower (Fragrant);Flower (Showy),,,,,
-R7-15,1089.17,591.32,R7-15_20260924.webp;R7-15_20261123.webp,healthy,R7,15,Night Jasmine,Nyctanthes arbor-tristis,20260826,{},Small Tree,Flower (Fragrant);Flower (Showy);Medicinal,,,,#ffb000,
-R7-16,1062.51,668.01,R7-16_20261123.webp,healthy,R7,16,Mango Badami,Mangifera indica,20260826,{},Big Tree,Fruit,,,,,
-R7-17,1093.14,726.37,R7-17_20260826.webp;R7-17_20261123.webp,healthy,R7,17,Unknown,Unknown,20240909,{},Unknown,,,,,,
-R7-18,1120.53,766.97,R7-18_20261123.webp,healthy,R7,18,Cashew,Anacardium occidentale,20260826,{},Medium Tree,Fruit;Biodiversity,,,,,
-R7-19,1059.24,788.32,R7-19_20261123.webp,healthy,R7,19,Rubber,Ficus elastica,20261019,{},Big Tree,Biodiversity,,,,,
-R8-1,833.34,274.34,R8-1_20260826.webp;R8-1_20261123.webp,healthy,R8,1,Sisham,Dalbergia sissoo,20260809,{},Big Tree,Timber,,,,,
-R8-2,889.43,289.16,,empty,R8,2,,,,{},Unknown,,,,,,
-R8-3,932.66,331.42,R8-3_20261123.webp,healthy,R8,3,Soap Nut,Sapindus mukorossi,20240909,{},Medium Tree,Natural Cleaning,,,,#ffb000,
-R8-4,960.94,397.76,R8-4_20261123.webp,healthy,R8,4,Bay Leaves,Cinnamomum tamala,20261019,{},Medium Tree,Aromatic,,,,,
-R8-5,994.43,448.48,R8-5_20261123.webp,healthy,R8,5,Ramphal,Annona reticulata,20240909,{},Small Tree,Fruit,,,,,
-R8-6,1023.44,495.64,R8-6_20261123.webp,healthy,R8,6,Lipstick Plant,Bixa orellana,20240909,{},Small Tree,,,,,#ffb000,
-R8-7,1050.72,547.66,R8-7_20261123.webp,healthy,R8,7,Mango Alphanso,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R8-8,1154.46,584.51,R8-8_20261123.webp,healthy,R8,8,Unknown,Unknown,20240909,{},Unknown,,,,,#ffb000,
-R8-9,1124.83,639.34,R8-9_20260924.webp;R8-9_20261123.webp,healthy,R8,9,Pomelo,Citrus maxima,20260826,{},Small Tree,Fruit,,,,,
-R8-10,1160.43,704.66,R8-10_20261123.webp,healthy,R8,10,Sandal Wood,Santalum album,20260809,{},Medium Tree,Sacred,,,,,
-R8-11,1199.39,748.06,R8-11_20261123.webp,healthy,R8,11,Star Fruit,Averrhoa carambola,20240909,{},Medium Tree,Fruit,,,,,
-R8-12,1233.22,801.42,R8-12_20260826.webp;R8-12_20261123.webp,healthy,R8,12,Black Currant,Antidesma ghaesembilla,20240909,{},Medium Tree,Fruit,,,,,
-R8-13,1152.10,824.18,R8-13_20261123.webp,healthy,R8,13,Mahaneem,Melia azedarach,20240909,{},Big Tree,Timber,,,,,
-R9-1,947.89,265.16,R9-1_20260826.webp;R9-1_20260924.webp;R9-1_20261123.webp,healthy,R9,1,Mahua,Madhuca longifolia,20260826,{},Big Tree,Sacred;Flower (Fragrant);Flower (Edible);Fruit,,,,,
-R9-2,991.07,301.93,R9-2_20260826.webp;R9-2_20261123.webp,healthy,R9,2,Sandal Wood,Santalum album,20260809,{},Medium Tree,Sacred,,,,,
-R9-3,1021.81,368.18,R9-3_20260826.webp;R9-3_20261123.webp,healthy,R9,3,Strawberry Guava,Psidium cattleyanum,20260809,{},Small Tree,Fruit,,,,,
-R9-4,1059.88,431.04,R9-4_20261123.webp,empty,R9,4,,,,{},Unknown,,,,,,
-R9-5,1093.73,480.33,R9-5_20261123.webp,healthy,R9,5,Mango Totapuri,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R9-6,1140.04,518.41,R9-6_20261123.webp,healthy,R9,6,Custard Apple,Annona squamosa,20260809,{},Small Tree,Fruit,,,,,
-R9-7,1182.87,632.01,R9-7_20260924.webp;R9-7_20261123.webp,healthy,R9,7,Water Apple,Syzygium aqueum,20260809,{},Small Tree,Fruit,,,,,
-R9-8,1217.06,680.96,R9-8_20261123.webp,healthy,R9,8,Phalsa,Grewia asiatica,20261019,{},Medium Tree,Fruit,,,,,
-R9-9,1252.41,741.38,R9-9_20260826.webp;R9-9_20261123.webp,healthy,R9,9,Unknown,Unknown,20240909,{},Unknown,,,,,,
-R9-10,1289.17,800.18,R9-10_20260826.webp;R9-10_20261123.webp,healthy,R9,10,Teak,Tectona grandis,20240909,{},Big Tree,Timber,,,,,
-R9-11,1268.22,867.97,R9-11_20261123.webp,healthy,R9,11,Sultan Chanpa,Calophyllum inophyllum,20261019,{},Medium Tree,Flower (Fragrant);Flower (Showy),,,,,
-R9-12,1324.82,880.20,R9-12_20261123.webp,healthy,R9,12,Guava,Psidium guajava,20240909,{},Small Tree,Fruit,,,,,
-R10-1,1066.83,304.86,R10-1_20260826.webp;R10-1_20261123.webp,healthy,R10,1,Star Fruit,Averrhoa carambola,20260809,{},Medium Tree,Fruit,,,,,
-R10-2,1108.76,358.03,R10-2_20260826.webp;R10-2_20260924.webp;R10-2_20261123.webp,healthy,R10,2,Coconut,Cocos nucifera,20260809,{},Palm,Fruit,,,,,
-R10-3,1145.82,411.99,R10-3_20261123.webp,healthy,R10,3,Cashew,Anacardium occidentale,20261019,{},Medium Tree,Fruit;Biodiversity,,,,,
-R10-4,1165.46,461.51,R10-4_20261123.webp,healthy,R10,4,Elephant Fig,Ficus auriculata,20261019,{},Big Tree,Biodiversity,,,,,
-R10-5,1208.74,515.89,R10-5_20261123.webp,healthy,R10,5,Mango,Mangifera indica,20240909,{},Big Tree,Fruit,,,,,
-R10-6,1232.35,564.23,R10-6_20260924.webp;R10-6_20261123.webp,empty,R10,6,,,,{},Unknown,,,,,,
-R10-7,1263.46,618.05,R10-7_20261123.webp,healthy,R10,7,Mango Raspuri,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R10-8,1291.68,667.56,R10-8_20261123.webp,healthy,R10,8,Sisham,Dalbergia sissoo,20260809,{},Big Tree,Timber,,,,,
-R10-9,1328.74,720.56,R10-9_20260924.webp;R10-9_20261123.webp,healthy,R10,9,Rose Apple,Syzygium jambos,20260809,{},Small Tree,Fruit,,,,,
-R10-10,1366.21,787.27,R10-10_20261123.webp,healthy,R10,10,Date Palm,Phoenix dactylifera,20240909,{},Palm,Fruit,,,,,
-R11-1,1190.40,358.04,R11-1_20260826.webp;R11-1_20261123.webp,healthy,R11,1,Red Sandal Wood,Pterocarpus santalinus,20260809,{},Big Tree,Sacred,,,,,
-R11-2,1231.21,451.29,R11-2_20260826.webp;R11-2_20260924.webp;R11-2_20261123.webp,healthy,R11,2,Coconut,Cocos nucifera,20260809,{},Palm,Fruit,,,,,
-R11-3,1269.87,502.57,R11-3_20260826.webp;R11-3_20261123.webp,healthy,R11,3,Mango Banganapalli,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-R11-4,1305.09,561.41,R11-4_20261123.webp,healthy,R11,4,Star Gooseberry,Phyllanthus acidus,20260809,{},Medium Tree,Fruit,,,,,
-R11-5,1334.63,607.36,R11-5_20261123.webp,healthy,R11,5,Soap Nut,Sapindus mukorossi,20240909,{},Medium Tree,Natural Cleaning,,,,#ffb000,
-R11-6,1362.54,653.89,R11-6_20261123.webp,healthy,R11,6,Strawberry Guava,Psidium cattleyanum,20260809,{},Small Tree,Fruit,,,,,
-R12-1,1346.99,408.72,R12-1_20260826.webp;R12-1_20261123.webp,healthy,R12,1,Coconut,Cocos nucifera,20260809,{},Palm,Fruit,,,,,
-R12-2,1397.42,472.49,R12-2_20261123.webp,healthy,R12,2,Camphor Laurel,Camphora officinarum,20261019,{},Big Tree,Aromatic;Biodiversity,,,,,
-R12-3,1430.71,524.64,R12-3_20260924.webp;R12-3_20261123.webp,healthy,R12,3,Coconut,Cocos nucifera,20260809,{},Palm,Fruit,,,,,
-R13-1,1460.41,477.01,R13-1_20260826.webp;R13-1_20261123.webp,healthy,R13,1,Mango Mallika,Mangifera indica,20260809,{},Big Tree,Fruit,,,,,
-WILD1-1,1399.97,854.17,WILD1-1_20260826.webp;WILD1-1_20261123.webp,healthy,WILD1,1,Red Sandal Wood,Pterocarpus santalinus,20240909,{},Big Tree,Sacred,,,,,
-WILD1-2,1424.24,788.32,WILD1-2_20261123.webp,healthy,WILD1,2,Buddha Bamboo,Bambusa ventricosa,20261019,{},Tall Grass,Biodiversity,,,,,
-WILD1-3,1416.18,732.73,WILD1-3_20261123.webp,healthy,WILD1,3,Pink Tabebuia,Tabebuia rosea,20261019,{},Medium Tree,Flower (Showy),,,,,
-WILD1-4,1456.72,686.17,WILD1-4_20261123.webp,healthy,WILD1,4,Red Sandal Wood,Pterocarpus santalinus,20261019,{},Big Tree,Sacred,,,,,
-WILD1-5,1450.03,627.59,WILD1-5_20260826.webp;WILD1-5_20261123.webp,healthy,WILD1,5,Unknown,Unknown,20240909,{},Unknown,,,,,,
-WILD1-6,1488.43,570.43,,empty,WILD1,6,,,20240909,{},Unknown,,,,,,
-WILD1-7,1503.15,516.14,WILD1-7_20261123.webp,healthy,WILD1,7,Sisham,Dalbergia sissoo,20261019,{},Big Tree,Timber,,,,,
-WILD1-8,1525.44,462.64,WILD1-8_20261123.webp,healthy,WILD1,8,Silver Oak,Grevillea robusta,20240909,{},Big Tree,Biodiversity,,,,,
-WILD2-1,1512.08,905.58,WILD2-1_20260826.webp;WILD2-1_20261123.webp,healthy,WILD2,1,Drooping Ashoka,Monoon longifolium,20240909,{},Medium Tree,Biodiversity,,,,,
-WILD2-2,1528.21,836.20,WILD2-2_20260826.webp;WILD2-2_20261123.webp,healthy,WILD2,2,Jamun,Syzygium cumini,20240909,{},Big Tree,Fruit,,,,,
-WILD2-3,1526.49,785.02,WILD2-3_20260826.webp;WILD2-3_20261123.webp,healthy,WILD2,3,Honge,Pongamia pinnata,20240909,{},Medium Tree,Flower (Showy),,,,,
-WILD2-4,1559.87,710.89,WILD2-4_20260826.webp;WILD2-4_20261123.webp,healthy,WILD2,4,Mulberry,Morus alba,20260809,{},Small Tree,Fruit;Biomass,,,,,
-WILD2-5,1579.72,640.17,WILD2-5_20260826.webp;WILD2-5_20261123.webp,healthy,WILD2,5,Arjuna,Terminalia arjuna,20240909,{},Big Tree,Medicinal,,,,,
-WILD2-6,1604.71,566.11,WILD2-6_20260826.webp;WILD2-6_20261123.webp,healthy,WILD2,6,Teak,Tectona grandis,20240909,{},Big Tree,Timber,,,,,
-WILD2-7,1626.48,499.43,WILD2-7_20260826.webp;WILD2-7_20261123.webp,healthy,WILD2,7,Mahgony,Swietenia macrophylla,20240909,{},Big Tree,Timber,,,,,
+id,coordinates.x,coordinates.y,photos,status,location.section,location.position,name.common,name.scientific,plantationDate,type,purposes
+AVENUE-1,262.53,521.90,AVENUE-1_20261123.webp,healthy,AVENUE,1,Kanchan,Bauhinia variegata,20251225,Small Tree,Flower (Showy)
+AVENUE-2,282.04,439.36,AVENUE-2_20261123.webp,healthy,AVENUE,2,Tabebuia rosea,Tabebuia rosea,20251225,Medium Tree,Flower (Showy)
+AVENUE-3,299.94,374.64,AVENUE-3_20261123.webp,healthy,AVENUE,3,Kanchan,Bauhinia purpurea,20251225,Small Tree,Flower (Showy)
+AVENUE-4,318.43,303.63,AVENUE-4_20261123.webp;AVENUE-4_20261127.webp,healthy,AVENUE,4,Palash,Butea monosperma,20240909,Big Tree,Sacred;Flower (Showy)
+AVENUE-5,334.86,238.70,AVENUE-5_20260924.webp;AVENUE-5_20261123.webp,healthy,AVENUE,5,Golden Shower,Cassia fistula,20260809,Small Tree,Flower (Showy)
+AVENUE-6,355.94,150.93,AVENUE-6_20260924.webp;AVENUE-6_20261123.webp,healthy,AVENUE,6,Pink Shower,Cassia javanica,20251225,Medium Tree,Flower (Showy)
+AVENUE-7,375.15,86.40,AVENUE-7_20260924.webp;AVENUE-7_20261123.webp,healthy,AVENUE,7,Akash Mallige,Millingtonia hortensis,20251225,Big Tree,Flower (Fragrant)
+R1-1,336.65,494.95,R1-1_20261123.webp,healthy,R1,1,Cluster Fig,Ficus racemosa,20240909,Big Tree,Biodiversity
+R1-2,404.38,502.18,R1-2_20261123.webp,healthy,R1,2,Jamun,Syzygium cumini,20261019,Big Tree,Fruit
+R1-3,458.16,518.96,R1-3_20261123.webp,healthy,R1,3,Guava,Psidium guajava,20240909,Small Tree,Fruit
+R1-4,503.10,549.06,R1-4_20261123.webp,healthy,R1,4,Curry Leaves,Murraya koenigii,20240909,Small Tree,Aromatic
+R1-5,548.21,586.56,R1-5_20261123.webp,healthy,R1,5,Tabebuia pallida,Tabebuia pallida,20261019,Medium Tree,Flower (Showy)
+R1-6,590.96,625.19,R1-6_20261123.webp,healthy,R1,6,Avocado,Persea americana,20261019,Big Tree,Fruit;Biodiversity
+R2-1,354.38,437.26,R2-1_20260826.webp;R2-1_20261123.webp,healthy,R2,1,Sampige,Magnolia champaca,20260826,Medium Tree,Sacred;Flower (Fragrant);Flower (Showy)
+R2-2,422.21,451.01,R2-2_20261123.webp,healthy,R2,2,Rudraksh,Elaeocarpus ganitrus,20261019,Medium Tree,Sacred
+R2-3,475.66,465.31,R2-3_20260826.webp;R2-3_20260924.webp;R2-3_20261123.webp,healthy,R2,3,Akash Mallige,Millingtonia hortensis,20260826,Big Tree,Flower (Fragrant)
+R2-4,539.44,479.83,R2-4_20260826.webp;R2-4_20261123.webp,healthy,R2,4,Wild Amla,Phyllanthus emblica,20240909,Small Tree,Fruit
+R2-5,587.55,515.10,R2-5_20261123.webp,healthy,R2,5,Unknown,Unknown,20240909,Unknown,
+R2-6,604.07,561.36,R2-6_20260826.webp;R2-6_20261123.webp,healthy,R2,6,Soap Nut,Sapindus mukorossi,20260809,Medium Tree,Natural Cleaning
+R2-7,649.08,617.95,R2-7_20261123.webp,healthy,R2,7,Wood Apple,Limonia acidissima,20260809,Medium Tree,Fruit
+R2-8,688.19,674.05,R2-8_20260826.webp;R2-8_20261123.webp,healthy,R2,8,Unknown,Unknown,20240909,Unknown,
+R3-1,375.51,375.24,R3-1_20260826.webp;R3-1_20261123.webp,healthy,R3,1,Mango,Mangifera indica,20240909,Big Tree,Fruit
+R3-2,431.49,393.02,R3-2_20261123.webp,healthy,R3,2,Mango Mallika,Mangifera indica,20260809,Big Tree,Fruit
+R3-3,485.37,412.28,R3-3_20260826.webp;R3-3_20261123.webp,healthy,R3,3,Ramphal,Annona reticulata,20240909,Small Tree,Fruit
+R3-4,540.06,427.23,R3-4_20261123.webp,healthy,R3,4,Justicia beddomei,Unknown,20240909,Unknown,
+R3-5,600.12,455.97,R3-5_20260924.webp;R3-5_20261123.webp,healthy,R3,5,Rose Apple,Syzygium jambos,20260809,Small Tree,Fruit
+R3-6,641.69,487.71,R3-6_20261123.webp,healthy,R3,6,Cinnamon,Cinnamomum verum,20261019,Medium Tree,Aromatic
+R3-7,674.18,528.11,R3-7_20260826.webp;R3-7_20261123.webp,healthy,R3,7,Teak,Tectona grandis,20240909,Big Tree,Timber
+R3-8,711.89,582.22,R3-8_20260826.webp;R3-8_20261123.webp,healthy,R3,8,Lipstick Plant,Bixa orellana,20240909,Small Tree,
+R3-9,745.69,639.09,R3-9_20260826.webp;R3-9_20261123.webp,healthy,R3,9,Spanish Cherry,Mimusops elengi,20240909,Small Tree,Flower (Fragrant);Flower (Showy)
+R3-10,779.40,691.25,R3-10_20261123.webp,healthy,R3,10,Kadam,Neolamarckia cadamba,20261019,Big Tree,Sacred;Flower (Showy)
+R4-1,389.73,304.87,R4-1_20261123.webp,healthy,R4,1,Sapota,Manilkara zapota,20260809,Medium Tree,Fruit
+R4-2,444.44,318.22,,empty,R4,2,,,,Unknown,
+R4-3,493.66,335.42,R4-3_20261123.webp,healthy,R4,3,Soap Nut,Sapindus mukorossi,20260809,Medium Tree,Natural Cleaning
+R4-4,540.44,367.64,,empty,R4,4,,,,Unknown,
+R4-5,590.22,397.87,R4-5_20261123.webp,healthy,R4,5,Drum Stick,Moringa oleifera,20260809,Medium Tree,Fruit;Biomass
+R4-6,635.15,430.66,R4-6_20261123.webp,healthy,R4,6,Unknown,Unknown,20240909,Unknown,
+R4-7,673.14,474.62,R4-7_20261123.webp,healthy,R4,7,Unknown,Unknown,20240909,Small Tree,
+R4-8,711.94,516.14,R4-8_20261123.webp,healthy,R4,8,Wild Pomegranate,Burchellia bubalina,20240909,Shrub,Fruit
+R4-9,751.84,555.29,R4-9_20261123.webp,healthy,R4,9,Mango Badami,Mangifera indica,20260826,Big Tree,Fruit
+R4-10,785.40,594.25,R4-10_20260826.webp;R4-10_20261123.webp,healthy,R4,10,Pterospermum suberifolium,Pterospermum suberifolium,20240909,Medium Tree,Flower (Showy)
+R4-11,812.99,639.06,R4-11_20260826.webp;R4-11_20260924.webp;R4-11_20261123.webp,healthy,R4,11,Bottle Brush,Callistemon,20260809,Small Tree,Flower (Showy)
+R4-12,860.43,712.63,R4-12_20261123.webp,healthy,R4,12,Sisham,Dalbergia sissoo,20260809,Big Tree,Timber
+R5-1,400.67,255.36,R5-1_20261123.webp,healthy,R5,1,Pink Shower,Cassia javanica,20261019,Medium Tree,Flower (Showy)
+R5-2,460.20,265.39,R5-2_20261123.webp,healthy,R5,2,Bilva Patra,Aegle marmelos,20240909,Medium Tree,Sacred;Fruit
+R5-3,506.48,285.04,R5-3_20261123.webp,healthy,R5,3,Teak,Tectona grandis,20240909,Big Tree,Timber
+R5-4,555.33,308.83,,empty,R5,4,,,,Unknown,
+R5-5,608.81,349.66,R5-5_20261123.webp,healthy,R5,5,Unknown,Unknown,,Unknown,
+R5-6,663.10,380.45,,empty,R5,6,,,,Unknown,
+R5-7,703.90,418.19,R5-7_20261123.webp,healthy,R5,7,Pterospermum suberifolium,Pterospermum suberifolium,20240909,Unknown,
+R5-8,739.53,465.35,R5-8_20261123.webp,healthy,R5,8,Spanish Cherry,Mimusops elengi,20240909,Small Tree,
+R5-9,775.55,514.38,R5-9_20261123.webp,healthy,R5,9,Bilva Patra,Aegle marmelos,20240909,Medium Tree,Sacred;Fruit
+R5-10,818.12,554.10,R5-10_20260924.webp;R5-10_20261123.webp,healthy,R5,10,Water Apple,Syzygium aqueum,20260826,Small Tree,Fruit
+R5-11,856.07,607.99,R5-11_20261123.webp,healthy,R5,11,Mango Alphanso,Mangifera indica,20260809,Big Tree,Fruit
+R5-12,906.72,639.56,R5-12_20261123.webp,healthy,R5,12,Sandal Wood,Santalum album,20260809,Medium Tree,Sacred
+R5-13,928.92,684.19,R5-13_20261123.webp,healthy,R5,13,Litchi,Litchi chinensis,20261019,Medium Tree,Fruit
+R5-14,939.76,741.36,R5-14_20261123.webp,healthy,R5,14,Mango Banganapalli,Mangifera indica,20260809,Big Tree,Fruit
+R6-1,418.81,177.42,R6-1_20260826.webp;R6-1_20260924.webp;R6-1_20261123.webp,healthy,R6,1,Cannonball,Couroupita guianensis,20260826,Big Tree,Flower (Fragrant);Flower (Showy)
+R6-2,481.91,185.17,R6-2_20261123.webp,weak,R6,2,Golden Shower,Cassia fistula,20261019,Small Tree,Flower (Showy)
+R6-3,544.69,210.72,R6-3_20261123.webp,healthy,R6,3,Unknown,Unknown,20240909,Unknown,
+R6-4,600.19,242.63,R6-4_20261123.webp,healthy,R6,4,Wild Pomegranate,Burchellia bubalina,20240909,Shrub,
+R6-5,650.57,284.64,,empty,R6,5,,,,Unknown,
+R6-6,706.37,319.72,R6-6_20260826.webp;R6-6_20261123.webp,healthy,R6,6,Guava,Psidium guajava,20240909,Small Tree,
+R6-7,748.01,357.64,R6-7_20261123.webp,healthy,R6,7,Unknown,Unknown,,Unknown,
+R6-8,788.18,394.11,,empty,R6,8,,,,Unknown,
+R6-9,835.81,427.22,R6-9_20261123.webp,healthy,R6,9,Unknown,Unknown,,Unknown,
+R6-10,863.71,491.11,R6-10_20260924.webp;R6-10_20261123.webp,healthy,R6,10,Citrus Lemon,Citrus × limon,20260826,Shrub,Fruit
+R6-11,896.07,540.42,R6-11_20260826.webp;R6-11_20261123.webp,healthy,R6,11,Wild Amla,Phyllanthus emblica,20240909,Small Tree,Fruit
+R6-12,941.68,591.69,R6-12_20260924.webp;R6-12_20261123.webp,healthy,R6,12,Apple Ber,Ziziphus mauritiana,20260826,Small Tree,Fruit
+R6-13,973.83,639.06,R6-13_20260826.webp;R6-13_20261123.webp,healthy,R6,13,Pterospermum suberifolium,Pterospermum suberifolium,20240909,Medium Tree,Flower (Showy)
+R6-14,1026.13,617.95,R6-14_20260826.webp;R6-14_20260924.webp;R6-14_20261123.webp,healthy,R6,14,Cannonball,Couroupita guianensis,20260826,Big Tree,Flower (Fragrant);Flower (Showy)
+R6-15,1009.11,688.42,R6-15_20261123.webp,healthy,R6,15,Lipstick Plant,Bixa orellana,20240909,Small Tree,
+R6-16,1045.83,734.62,R6-16_20260924.webp;R6-16_20261123.webp,healthy,R6,16,Pomelo,Citrus maxima,20260826,Small Tree,Fruit
+R7-1,436.50,102.23,R7-1_20260826.webp;R7-1_20261123.webp,healthy,R7,1,Sampige,Magnolia champaca,20240909,Medium Tree,Sacred;Flower (Fragrant);Flower (Showy)
+R7-2,486.42,118.13,R7-2_20260826.webp;R7-2_20261123.webp,healthy,R7,2,Mango,Mangifera indica,20240909,Big Tree,Fruit
+R7-3,535.41,140.07,R7-3_20260826.webp;R7-3_20261123.webp,healthy,R7,3,Bilva Patra,Aegle marmelos,20260809,Medium Tree,Sacred;Fruit
+R7-4,590.69,169.71,R7-4_20260826.webp;R7-4_20261123.webp,healthy,R7,4,Wood Apple,Limonia acidissima,20260809,Medium Tree,Fruit
+R7-5,650.69,202.86,R7-5_20260826.webp;R7-5_20260924.webp;R7-5_20261123.webp,healthy,R7,5,Mulberry,Morus alba,20260809,Small Tree,Fruit;Biomass
+R7-6,703.23,206.26,R7-6_20260826.webp;R7-6_20261123.webp,healthy,R7,6,Sandal Wood,Santalum album,20260809,Medium Tree,Sacred
+R7-7,753.85,238.93,R7-7_20260826.webp;R7-7_20261123.webp,healthy,R7,7,Mango Raspuri,Mangifera indica,20260809,Big Tree,Fruit
+R7-8,775.41,297.07,R7-8_20261123.webp,healthy,R7,8,Red Sandal Wood,Pterocarpus santalinus,20260809,Big Tree,Sacred
+R7-9,818.75,341.90,R7-9_20261123.webp,healthy,R7,9,Unknown,Unknown,20240909,Small Tree,
+R7-10,869.86,371.64,R7-10_20261123.webp,healthy,R7,10,Custard Apple,Annona squamosa,20240909,Small Tree,Fruit
+R7-11,904.85,412.02,R7-11_20261123.webp,healthy,R7,11,Spanish Cherry,Mimusops elengi,20240909,Unknown,
+R7-12,935.02,462.64,R7-12_20261123.webp,healthy,R7,12,Unknown,Unknown,20240909,Unknown,
+R7-13,963.10,514.06,R7-13_20260826.webp;R7-13_20261123.webp,healthy,R7,13,Cluster Fig,Ficus racemosa,20240909,Big Tree,Biodiversity
+R7-14,1003.46,555.77,R7-14_20261123.webp,healthy,R7,14,Spanish Cherry,Mimusops elengi,20240909,Small Tree,Flower (Fragrant);Flower (Showy)
+R7-15,1089.17,591.32,R7-15_20260924.webp;R7-15_20261123.webp,healthy,R7,15,Night Jasmine,Nyctanthes arbor-tristis,20260826,Small Tree,Flower (Fragrant);Flower (Showy);Medicinal
+R7-16,1062.51,668.01,R7-16_20261123.webp,healthy,R7,16,Mango Badami,Mangifera indica,20260826,Big Tree,Fruit
+R7-17,1093.14,726.37,R7-17_20260826.webp;R7-17_20261123.webp,healthy,R7,17,Unknown,Unknown,20240909,Unknown,
+R7-18,1120.53,766.97,R7-18_20261123.webp,healthy,R7,18,Cashew,Anacardium occidentale,20260826,Medium Tree,Fruit;Biodiversity
+R7-19,1059.24,788.32,R7-19_20261123.webp,healthy,R7,19,Rubber,Ficus elastica,20261019,Big Tree,Biodiversity
+R8-1,833.34,274.34,R8-1_20260826.webp;R8-1_20261123.webp,healthy,R8,1,Sisham,Dalbergia sissoo,20260809,Big Tree,Timber
+R8-2,889.43,289.16,,empty,R8,2,,,,Unknown,
+R8-3,932.66,331.42,R8-3_20261123.webp,healthy,R8,3,Soap Nut,Sapindus mukorossi,20240909,Medium Tree,Natural Cleaning
+R8-4,960.94,397.76,R8-4_20261123.webp,healthy,R8,4,Bay Leaves,Cinnamomum tamala,20261019,Medium Tree,Aromatic
+R8-5,994.43,448.48,R8-5_20261123.webp,healthy,R8,5,Ramphal,Annona reticulata,20240909,Small Tree,Fruit
+R8-6,1023.44,495.64,R8-6_20261123.webp,healthy,R8,6,Lipstick Plant,Bixa orellana,20240909,Small Tree,
+R8-7,1050.72,547.66,R8-7_20261123.webp,healthy,R8,7,Mango Alphanso,Mangifera indica,20260809,Big Tree,Fruit
+R8-8,1154.46,584.51,R8-8_20261123.webp,healthy,R8,8,Unknown,Unknown,20240909,Unknown,
+R8-9,1124.83,639.34,R8-9_20260924.webp;R8-9_20261123.webp,healthy,R8,9,Pomelo,Citrus maxima,20260826,Small Tree,Fruit
+R8-10,1160.43,704.66,R8-10_20261123.webp,healthy,R8,10,Sandal Wood,Santalum album,20260809,Medium Tree,Sacred
+R8-11,1199.39,748.06,R8-11_20261123.webp,healthy,R8,11,Star Fruit,Averrhoa carambola,20240909,Medium Tree,Fruit
+R8-12,1233.22,801.42,R8-12_20260826.webp;R8-12_20261123.webp,healthy,R8,12,Black Currant,Antidesma ghaesembilla,20240909,Medium Tree,Fruit
+R8-13,1152.10,824.18,R8-13_20261123.webp,healthy,R8,13,Mahaneem,Melia azedarach,20240909,Big Tree,Timber
+R9-1,947.89,265.16,R9-1_20260826.webp;R9-1_20260924.webp;R9-1_20261123.webp,healthy,R9,1,Mahua,Madhuca longifolia,20260826,Big Tree,Sacred;Flower (Fragrant);Flower (Edible);Fruit
+R9-2,991.07,301.93,R9-2_20260826.webp;R9-2_20261123.webp,healthy,R9,2,Sandal Wood,Santalum album,20260809,Medium Tree,Sacred
+R9-3,1021.81,368.18,R9-3_20260826.webp;R9-3_20261123.webp,healthy,R9,3,Strawberry Guava,Psidium cattleyanum,20260809,Small Tree,Fruit
+R9-4,1059.88,431.04,R9-4_20261123.webp,empty,R9,4,,,,Unknown,
+R9-5,1093.73,480.33,R9-5_20261123.webp,healthy,R9,5,Mango Totapuri,Mangifera indica,20260809,Big Tree,Fruit
+R9-6,1140.04,518.41,R9-6_20261123.webp,healthy,R9,6,Custard Apple,Annona squamosa,20260809,Small Tree,Fruit
+R9-7,1182.87,632.01,R9-7_20260924.webp;R9-7_20261123.webp,healthy,R9,7,Water Apple,Syzygium aqueum,20260809,Small Tree,Fruit
+R9-8,1217.06,680.96,R9-8_20261123.webp,healthy,R9,8,Phalsa,Grewia asiatica,20261019,Medium Tree,Fruit
+R9-9,1252.41,741.38,R9-9_20260826.webp;R9-9_20261123.webp,healthy,R9,9,Unknown,Unknown,20240909,Unknown,
+R9-10,1289.17,800.18,R9-10_20260826.webp;R9-10_20261123.webp,healthy,R9,10,Teak,Tectona grandis,20240909,Big Tree,Timber
+R9-11,1268.22,867.97,R9-11_20261123.webp,healthy,R9,11,Sultan Chanpa,Calophyllum inophyllum,20261019,Medium Tree,Flower (Fragrant);Flower (Showy)
+R9-12,1324.82,880.20,R9-12_20261123.webp,healthy,R9,12,Guava,Psidium guajava,20240909,Small Tree,Fruit
+R10-1,1066.83,304.86,R10-1_20260826.webp;R10-1_20261123.webp,healthy,R10,1,Star Fruit,Averrhoa carambola,20260809,Medium Tree,Fruit
+R10-2,1108.76,358.03,R10-2_20260826.webp;R10-2_20260924.webp;R10-2_20261123.webp,healthy,R10,2,Coconut,Cocos nucifera,20260809,Palm,Fruit
+R10-3,1145.82,411.99,R10-3_20261123.webp,healthy,R10,3,Cashew,Anacardium occidentale,20261019,Medium Tree,Fruit;Biodiversity
+R10-4,1165.46,461.51,R10-4_20261123.webp,healthy,R10,4,Elephant Fig,Ficus auriculata,20261019,Big Tree,Biodiversity
+R10-5,1208.74,515.89,R10-5_20261123.webp,healthy,R10,5,Mango,Mangifera indica,20240909,Big Tree,Fruit
+R10-6,1232.35,564.23,R10-6_20260924.webp;R10-6_20261123.webp,empty,R10,6,,,,Unknown,
+R10-7,1263.46,618.05,R10-7_20261123.webp,healthy,R10,7,Mango Raspuri,Mangifera indica,20260809,Big Tree,Fruit
+R10-8,1291.68,667.56,R10-8_20261123.webp,healthy,R10,8,Sisham,Dalbergia sissoo,20260809,Big Tree,Timber
+R10-9,1328.74,720.56,R10-9_20260924.webp;R10-9_20261123.webp,healthy,R10,9,Rose Apple,Syzygium jambos,20260809,Small Tree,Fruit
+R10-10,1366.21,787.27,R10-10_20261123.webp,healthy,R10,10,Date Palm,Phoenix dactylifera,20240909,Palm,Fruit
+R11-1,1190.40,358.04,R11-1_20260826.webp;R11-1_20261123.webp,healthy,R11,1,Red Sandal Wood,Pterocarpus santalinus,20260809,Big Tree,Sacred
+R11-2,1231.21,451.29,R11-2_20260826.webp;R11-2_20260924.webp;R11-2_20261123.webp,healthy,R11,2,Coconut,Cocos nucifera,20260809,Palm,Fruit
+R11-3,1269.87,502.57,R11-3_20260826.webp;R11-3_20261123.webp,healthy,R11,3,Mango Banganapalli,Mangifera indica,20260809,Big Tree,Fruit
+R11-4,1305.09,561.41,R11-4_20261123.webp,healthy,R11,4,Star Gooseberry,Phyllanthus acidus,20260809,Medium Tree,Fruit
+R11-5,1334.63,607.36,R11-5_20261123.webp,healthy,R11,5,Soap Nut,Sapindus mukorossi,20240909,Medium Tree,Natural Cleaning
+R11-6,1362.54,653.89,R11-6_20261123.webp,healthy,R11,6,Strawberry Guava,Psidium cattleyanum,20260809,Small Tree,Fruit
+R12-1,1346.99,408.72,R12-1_20260826.webp;R12-1_20261123.webp,healthy,R12,1,Coconut,Cocos nucifera,20260809,Palm,Fruit
+R12-2,1397.42,472.49,R12-2_20261123.webp,healthy,R12,2,Camphor Laurel,Camphora officinarum,20261019,Big Tree,Aromatic;Biodiversity
+R12-3,1430.71,524.64,R12-3_20260924.webp;R12-3_20261123.webp,healthy,R12,3,Coconut,Cocos nucifera,20260809,Palm,Fruit
+R13-1,1460.41,477.01,R13-1_20260826.webp;R13-1_20261123.webp,healthy,R13,1,Mango Mallika,Mangifera indica,20260809,Big Tree,Fruit
+WILD1-1,1399.97,854.17,WILD1-1_20260826.webp;WILD1-1_20261123.webp,healthy,WILD1,1,Red Sandal Wood,Pterocarpus santalinus,20240909,Big Tree,Sacred
+WILD1-2,1424.24,788.32,WILD1-2_20261123.webp,healthy,WILD1,2,Buddha Bamboo,Bambusa ventricosa,20261019,Tall Grass,Biodiversity
+WILD1-3,1416.18,732.73,WILD1-3_20261123.webp,healthy,WILD1,3,Pink Tabebuia,Tabebuia rosea,20261019,Medium Tree,Flower (Showy)
+WILD1-4,1456.72,686.17,WILD1-4_20261123.webp,healthy,WILD1,4,Red Sandal Wood,Pterocarpus santalinus,20261019,Big Tree,Sacred
+WILD1-5,1450.03,627.59,WILD1-5_20260826.webp;WILD1-5_20261123.webp,healthy,WILD1,5,Unknown,Unknown,20240909,Unknown,
+WILD1-6,1488.43,570.43,,empty,WILD1,6,,,20240909,Unknown,
+WILD1-7,1503.15,516.14,WILD1-7_20261123.webp,healthy,WILD1,7,Sisham,Dalbergia sissoo,20261019,Big Tree,Timber
+WILD1-8,1525.44,462.64,WILD1-8_20261123.webp,healthy,WILD1,8,Silver Oak,Grevillea robusta,20240909,Big Tree,Biodiversity
+WILD2-1,1512.08,905.58,WILD2-1_20260826.webp;WILD2-1_20261123.webp,healthy,WILD2,1,Drooping Ashoka,Monoon longifolium,20240909,Medium Tree,Biodiversity
+WILD2-2,1528.21,836.20,WILD2-2_20260826.webp;WILD2-2_20261123.webp,healthy,WILD2,2,Jamun,Syzygium cumini,20240909,Big Tree,Fruit
+WILD2-3,1526.49,785.02,WILD2-3_20260826.webp;WILD2-3_20261123.webp,healthy,WILD2,3,Honge,Pongamia pinnata,20240909,Medium Tree,Flower (Showy)
+WILD2-4,1559.87,710.89,WILD2-4_20260826.webp;WILD2-4_20261123.webp,healthy,WILD2,4,Mulberry,Morus alba,20260809,Small Tree,Fruit;Biomass
+WILD2-5,1579.72,640.17,WILD2-5_20260826.webp;WILD2-5_20261123.webp,healthy,WILD2,5,Arjuna,Terminalia arjuna,20240909,Big Tree,Medicinal
+WILD2-6,1604.71,566.11,WILD2-6_20260826.webp;WILD2-6_20261123.webp,healthy,WILD2,6,Teak,Tectona grandis,20240909,Big Tree,Timber
+WILD2-7,1626.48,499.43,WILD2-7_20260826.webp;WILD2-7_20261123.webp,healthy,WILD2,7,Mahgony,Swietenia macrophylla,20240909,Big Tree,Timber

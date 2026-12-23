@@ -6,8 +6,9 @@ import { after, describe, it } from "node:test";
 
 import { readPitsCsv } from "../../../../scripts/data/read-pits-csv.mjs";
 import {
-  generateData,
-  generateDataFile,
+  generateObservations,
+  generatePits,
+  generateDataFiles,
 } from "../../../../scripts/data/generate-data.mjs";
 
 const temporaryDirectories = [];
@@ -20,70 +21,71 @@ after(async () => {
   );
 });
 
-async function createOutputPath() {
+async function createOutputPaths() {
   const directory = await mkdtemp(join(tmpdir(), "generate-data-"));
   temporaryDirectories.push(directory);
-  return join(directory, "data.js");
+  return {
+    pitsOutput: join(directory, "pits.js"),
+    observationsOutput: join(directory, "observations.js"),
+  };
 }
 
-describe("generateData", () => {
-  it("serializes pit records as JavaScript data", async () => {
-    const pits = [
-      {
-        id: "R1-1",
-        coordinates: { x: 12, y: 34 },
-        photos: ["plant.webp"],
-        status: "healthy",
-        location: { section: "R1", position: 1 },
-        name: { common: "Plant", scientific: "Plantus example" },
-        plantationDate: "2026-01-02",
-        observation: { height: "2m" },
-        type: "Small Tree",
-        purposes: ["Flower (Showy)", "Biodiversity"],
-        remark: {
-          title: "Example",
-          titleColor: "#ffffff",
-          text: "A nested remark",
-        },
-        overrides: { fill: "#123456", stroke: "#654321" },
-      },
+describe("generatePits and generateObservations", () => {
+  it("serializes both datasets as named JavaScript exports", () => {
+    const pits = [{ id: "P1" }];
+    const observations = [
+      { plantId: "P1", date: "20261223", type: "health", note: "" },
     ];
 
-    const source = generateData(pits);
-    const generated = await import(
-      `data:text/javascript;base64,${Buffer.from(source).toString("base64")}`
+    assert.match(generatePits(pits), /^export const pits = /);
+    assert.match(
+      generateObservations(observations),
+      /^export const observations = /,
     );
-
-    assert.deepEqual(generated.pits, pits);
-    assert.deepEqual(Object.keys(generated), ["pits"]);
-    assert.match(source, /"status": "healthy"/);
-    assert.match(source, /"type": "Small Tree"/);
-    assert.match(source, /"purposes": \[/);
-    assert.match(source, /"Flower \(Showy\)"/);
-    assert.doesNotMatch(source, /\b(?:STATUS|PLANT_TYPES|PLANT_PURPOSES)\b/);
   });
 });
 
-describe("generateDataFile", () => {
-  it("writes generated JavaScript from the CSV source", async () => {
-    const output = await createOutputPath();
+describe("generateDataFiles", () => {
+  it("writes both datasets from their CSV readers", async () => {
+    const output = await createOutputPaths();
+    const pits = await readPitsCsv();
+    const observations = [
+      { plantId: "P1", date: "20261223", type: "health", note: "" },
+    ];
 
-    await generateDataFile({ output });
+    await generateDataFiles({
+      readPits: async () => pits,
+      readObservations: async () => observations,
+      ...output,
+    });
 
-    const generatedSource = await readFile(output, "utf8");
-    const sourcePits = await readPitsCsv();
-
-    assert.equal(generatedSource, generateData(sourcePits));
+    assert.equal(await readFile(output.pitsOutput, "utf8"), generatePits(pits));
+    assert.equal(
+      await readFile(output.observationsOutput, "utf8"),
+      generateObservations(observations),
+    );
   });
 
-  it("does not write a file when the source data fails validation", async () => {
-    const output = await createOutputPath();
+  it("does not write either file when observations fail validation", async () => {
+    const output = await createOutputPaths();
+    const pits = await readPitsCsv();
 
     await assert.rejects(
-      generateDataFile({ readPits: async () => [], output }),
+      generateDataFiles({
+        readPits: async () => pits,
+        readObservations: async () => [
+          { plantId: "P1", date: "20261223", type: "invalid", note: "" },
+        ],
+        ...output,
+      }),
       /Cannot generate data from invalid CSV/,
     );
 
-    await assert.rejects(readFile(output, "utf8"), { code: "ENOENT" });
+    await assert.rejects(readFile(output.pitsOutput, "utf8"), {
+      code: "ENOENT",
+    });
+    await assert.rejects(readFile(output.observationsOutput, "utf8"), {
+      code: "ENOENT",
+    });
   });
 });

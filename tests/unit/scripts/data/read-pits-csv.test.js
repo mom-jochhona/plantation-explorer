@@ -15,7 +15,6 @@ describe("readPitsCsv", () => {
       status: "healthy",
       location: { section: "AVENUE", position: 1 },
       plantationDate: "20251225",
-      observation: {},
       type: "Small Tree",
       purposes: ["Flower (Showy)"],
       name: { common: "Kanchan", scientific: "Bauhinia variegata" },
