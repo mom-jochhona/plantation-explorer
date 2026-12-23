@@ -45,6 +45,16 @@ describe("validatePits", () => {
     assert.ok(errors.includes("P1: duplicate id"));
   });
 
+  it("rejects malformed records without throwing or stopping validation", () => {
+    const errors = validatePits([null, "not a pit", [], validPit]);
+
+    assert.deepEqual(errors, [
+      "(unknown id): expected an object",
+      "(unknown id): expected an object",
+      "(unknown id): expected an object",
+    ]);
+  });
+
   it("rejects missing required fields", () => {
     delete validPit.photos;
 
