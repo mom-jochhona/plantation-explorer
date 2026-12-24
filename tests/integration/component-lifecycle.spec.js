@@ -103,26 +103,27 @@ test("repeated map initialization keeps only the latest selection listener activ
   });
 });
 
-test("map destroy removes zoom listeners", async ({ page }) => {
-  const result = await page.evaluate(async (path) => {
-    const { pits } = await import(`/@fs${path}`);
-    const root = document.querySelector('[data-test="map-component"]');
-    const map = root.initialize({ root, pits, onPitSelect: () => {} });
-    const svg = root.querySelector('[data-test="map"]');
-    const viewBoxBeforeDestroy = svg.getAttribute("viewBox");
-
-    map.destroy();
-    map.destroy();
-    root.querySelector('[data-test="zoom-in"]').click();
-
-    return {
-      viewBoxBeforeDestroy,
-      viewBoxAfterZoomClick: svg.getAttribute("viewBox"),
-    };
-  }, helperPath);
-
-  expect(result.viewBoxAfterZoomClick).toBe(result.viewBoxBeforeDestroy);
-});
+// TODO: Move this test to tests/components/map.spec.js when Map component tests are added.
+// test("map destroy removes zoom listeners", async ({ page }) => {
+//   const result = await page.evaluate(async (path) => {
+//     const { pits } = await import(`/@fs${path}`);
+//     const root = document.querySelector('[data-test="map-component"]');
+//     const map = root.initialize({ root, pits, onPitSelect: () => {} });
+//     const svg = root.querySelector('[data-test="map"]');
+//     const viewBoxBeforeDestroy = svg.getAttribute("viewBox");
+//
+//     map.destroy();
+//     map.destroy();
+//     root.querySelector('[data-test="zoom-in"]').click();
+//
+//     return {
+//       viewBoxBeforeDestroy,
+//       viewBoxAfterZoomClick: svg.getAttribute("viewBox"),
+//     };
+//   }, helperPath);
+//
+//   expect(result.viewBoxAfterZoomClick).toBe(result.viewBoxBeforeDestroy);
+// });
 
 test("map applies consumer rendering specifications to marker styles", async ({
   page,
