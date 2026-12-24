@@ -5,7 +5,6 @@
   position: absolute;
   z-index: 25;
   top: var(--pe-size-0);
-  bottom: 0;
   left: 0;
   right: 0;
   pointer-events: none;
@@ -50,16 +49,16 @@
 
 .filters-panel {
   position: absolute;
-  inset: 0;
   right: auto;
   width: min(80%, 360px);
   padding: calc(
       var(--pe-size-5) + var(--filters-toggle-size) + var(--pe-size-3)
     )
     var(--pe-size-3) var(--pe-size-4);
-  background: #ffffffc9;
+  background: var(--pe-filters-panel-background-color);
   box-shadow: var(--pe-default-shadow);
   backdrop-filter: blur(var(--pe-blur-md));
+  border-radius: var(--pe-radius-lg);
   transform: translateX(-100%);
   visibility: hidden;
   pointer-events: none;

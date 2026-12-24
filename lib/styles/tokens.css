@@ -3,6 +3,7 @@
 :root {
   /* Public semantic customization tokens. Override these on plantation-explorer. */
   --pe-modal-background-color: #192725;
+  --pe-filters-panel-background-color: #11111166;
   --pe-text-color: #263238;
   --pe-focus-color: #1677ff;
   --pe-surface-glass-color: #ffffffd9;
@@ -43,7 +44,7 @@
 
   --pe-radius-sm: 4px;
   --pe-radius-md: 8px;
-  --pe-radius-lg: 18px;
+  --pe-radius-lg: 16px;
   --pe-radius-pill: 999px;
   --pe-default-shadow: 0 var(--pe-size-0) var(--pe-size-2) #0002;
   --pe-modal-shadow: 0 12px 50px #0006;
