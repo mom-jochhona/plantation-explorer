@@ -25,6 +25,38 @@ describe("ZoomControl", () => {
     ).toThrow("Zoom control must be connected before initialization.");
   });
 
+  it("resets accessible labels when disconnected and reconnected", () => {
+    zoomControl.initialize({
+      onZoomIn: vi.fn(),
+      onZoomOut: vi.fn(),
+      onReset: vi.fn(),
+      config: {
+        groupLabel: "Custom map controls",
+        zoomInLabel: "Enlarge map",
+        zoomOutLabel: "Shrink map",
+        resetLabel: "Restore map view",
+      },
+    });
+
+    const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
+    const zoomOutButton = zoomControl.querySelector('[data-test="zoom-out"]');
+    const resetButton = zoomControl.querySelector('[data-test="zoom-reset"]');
+
+    zoomControl.remove();
+
+    expect(zoomControl.getAttribute("aria-label")).toBe("Map zoom controls");
+    expect(zoomInButton.getAttribute("aria-label")).toBe("Zoom in");
+    expect(zoomOutButton.getAttribute("aria-label")).toBe("Zoom out");
+    expect(resetButton.getAttribute("aria-label")).toBe("Reset zoom");
+
+    document.body.appendChild(zoomControl);
+
+    expect(zoomControl.getAttribute("aria-label")).toBe("Map zoom controls");
+    expect(zoomInButton.getAttribute("aria-label")).toBe("Zoom in");
+    expect(zoomOutButton.getAttribute("aria-label")).toBe("Zoom out");
+    expect(resetButton.getAttribute("aria-label")).toBe("Reset zoom");
+  });
+
   it("requires explicit initialization after reconnection", () => {
     const onZoomIn = vi.fn();
     const onZoomOut = vi.fn();
@@ -90,6 +122,29 @@ describe("ZoomControl", () => {
 
     expect(firstOnZoomIn).not.toHaveBeenCalled();
     expect(secondOnZoomIn).toHaveBeenCalledOnce();
+  });
+
+  it("preserves the current initialization when config is invalid", () => {
+    const onZoomIn = vi.fn();
+
+    zoomControl.initialize({
+      onZoomIn,
+      onZoomOut: vi.fn(),
+      onReset: vi.fn(),
+    });
+
+    expect(() =>
+      zoomControl.initialize({
+        onZoomIn: vi.fn(),
+        onZoomOut: vi.fn(),
+        onReset: vi.fn(),
+        config: { zoomInLabel: " " },
+      }),
+    ).toThrow(TypeError);
+
+    zoomControl.querySelector('[data-test="zoom-in"]').click();
+
+    expect(onZoomIn).toHaveBeenCalledOnce();
   });
 
   it("preserves the current initialization when new callbacks are invalid", () => {
