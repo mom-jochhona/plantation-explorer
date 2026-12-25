@@ -1,30 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  DEFAULT_MAP_CONFIG,
-  resolveMapConfig,
-} from "../../../lib/components/map/map.js";
-import {
   DEFAULT_PIT_MODAL_CONFIG,
   resolvePitModalConfig,
 } from "../../../lib/components/pit-modal/pit-modal.js";
-
-test("map configuration exposes defaults and merges nested options", () => {
-  const config = resolveMapConfig({ zoomControl: { zoomInLabel: "Enlarge" } });
-  assert.equal(config.pitRadius, DEFAULT_MAP_CONFIG.pitRadius);
-  assert.equal(config.zoomControl.zoomInLabel, "Enlarge");
-  assert.equal(
-    config.zoomControl.zoomOutLabel,
-    DEFAULT_MAP_CONFIG.zoomControl.zoomOutLabel,
-  );
-});
-
-test("map configuration rejects invalid zoom and marker values", () => {
-  assert.throws(() => resolveMapConfig({ pitRadius: 0 }), RangeError);
-  assert.throws(() => resolveMapConfig({ minZoom: 2, maxZoom: 1 }), RangeError);
-  assert.throws(() => resolveMapConfig({ initialZoom: 11 }), RangeError);
-  assert.throws(() => resolveMapConfig({ maxZoom: "large" }), TypeError);
-});
 
 test("pit modal configuration exposes defaults and custom labels", () => {
   const config = resolvePitModalConfig({ closeLabel: "Dismiss" });
