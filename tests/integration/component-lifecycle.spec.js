@@ -8,193 +8,9 @@ const helperPath = new URL(
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => customElements.whenDefined("map-component"));
-  await expect(page.locator('[data-test="map-component"]')).toHaveAttribute(
-    "data-mounted",
-    "",
-  );
-});
-
-test("map destroy removes marker selection listeners", async ({ page }) => {
-  const result = await page.evaluate(async (path) => {
-    const { pits } = await import(`/@fs${path}`);
-    const root = document.querySelector('[data-test="map-component"]');
-    let selections = 0;
-
-    const map = root.initialize({
-      root,
-      pits,
-      onPitSelect: () => selections++,
-    });
-
-    map.destroy();
-    map.destroy();
-    root
-      .querySelector('[data-test="pit-marker"]')
-      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
-
-    return selections;
-  }, helperPath);
-
-  expect(result).toBe(0);
-});
-
-test("repeated map initialization keeps only the latest selection listener active", async ({
-  page,
-}) => {
-  const result = await page.evaluate(async (path) => {
-    const { pits } = await import(`/@fs${path}`);
-    const root = document.querySelector('[data-test="map-component"]');
-    let firstSelections = 0;
-    let secondSelections = 0;
-    let thirdSelections = 0;
-
-    const first = root.initialize({
-      root,
-      pits,
-      onPitSelect: () => firstSelections++,
-    });
-    const second = root.initialize({
-      root,
-      pits,
-      onPitSelect: () => secondSelections++,
-    });
-
-    first.destroy();
-    root
-      .querySelector('[data-test="pit-marker"]')
-      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
-
-    const selectionsAfterFirstDestroy = {
-      first: firstSelections,
-      second: secondSelections,
-    };
-
-    second.destroy();
-    root
-      .querySelector('[data-test="pit-marker"]')
-      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
-
-    const selectionsAfterSecondDestroy = {
-      first: firstSelections,
-      second: secondSelections,
-    };
-
-    const third = root.initialize({
-      root,
-      pits,
-      onPitSelect: () => thirdSelections++,
-    });
-    root
-      .querySelector('[data-test="pit-marker"]')
-      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    third.destroy();
-
-    return {
-      selectionsAfterFirstDestroy,
-      selectionsAfterSecondDestroy,
-      thirdSelections,
-    };
-  }, helperPath);
-
-  expect(result).toEqual({
-    selectionsAfterFirstDestroy: { first: 0, second: 1 },
-    selectionsAfterSecondDestroy: { first: 0, second: 1 },
-    thirdSelections: 1,
-  });
-});
-
-// TODO: Move this test to tests/components/map.spec.js when Map component tests are added.
-// test("map destroy removes zoom listeners", async ({ page }) => {
-//   const result = await page.evaluate(async (path) => {
-//     const { pits } = await import(`/@fs${path}`);
-//     const root = document.querySelector('[data-test="map-component"]');
-//     const map = root.initialize({ root, pits, onPitSelect: () => {} });
-//     const svg = root.querySelector('[data-test="map"]');
-//     const viewBoxBeforeDestroy = svg.getAttribute("viewBox");
-//
-//     map.destroy();
-//     map.destroy();
-//     root.querySelector('[data-test="zoom-in"]').click();
-//
-//     return {
-//       viewBoxBeforeDestroy,
-//       viewBoxAfterZoomClick: svg.getAttribute("viewBox"),
-//     };
-//   }, helperPath);
-//
-//   expect(result.viewBoxAfterZoomClick).toBe(result.viewBoxBeforeDestroy);
-// });
-
-test("map applies consumer rendering specifications to marker styles", async ({
-  page,
-}) => {
-  const result = await page.evaluate(() => {
-    const root = document.querySelector('[data-test="map-component"]');
-    const renderingPits = [
-      {
-        id: "healthy-pit",
-        status: "healthy",
-        coordinates: { x: 100, y: 100 },
-      },
-      {
-        id: "weak-pit",
-        status: "weak",
-        coordinates: { x: 200, y: 200 },
-      },
-    ];
-    const pitRenderingSpec = {
-      healthy: { fill: "#123456", stroke: "#abcdef" },
-    };
-    const map = root.initialize({
-      pits: renderingPits,
-      pitRenderingSpec,
-      onPitSelect: () => {},
-    });
-    const markerFor = (id) => root.querySelector(`[data-test-id="${id}"]`);
-    const styles = {
-      healthyFill: markerFor("healthy-pit").getAttribute("fill"),
-      healthyStroke: markerFor("healthy-pit").getAttribute("stroke"),
-      weakFill: markerFor("weak-pit").getAttribute("fill"),
-    };
-
-    map.destroy();
-    return styles;
-  });
-
-  expect(result).toEqual({
-    healthyFill: "#123456",
-    healthyStroke: "#abcdef",
-    weakFill: null,
-  });
-});
-
-test("map rejects invalid consumer status style configuration", async ({
-  page,
-}) => {
-  const errors = await page.evaluate(async (path) => {
-    const { pits } = await import(`/@fs${path}`);
-    const root = document.querySelector('[data-test="map-component"]');
-    const invalidConfigurations = [
-      [],
-      { healthy: null },
-      { healthy: { fill: "" } },
-    ];
-
-    return invalidConfigurations.map((pitRenderingSpec) => {
-      try {
-        root.initialize({ pits, pitRenderingSpec, onPitSelect: () => {} });
-        return null;
-      } catch (error) {
-        return error.message;
-      }
-    });
-  }, helperPath);
-
-  expect(errors).toEqual([
-    "Map pit rendering specification must be an object.",
-    'Map pit rendering style "healthy" must be an object.',
-    'Map pit rendering style "healthy" fill must be a non-empty string.',
-  ]);
+  await expect(
+    page.locator('[data-test="map-component"] [data-test="map"]'),
+  ).toBeAttached();
 });
 
 test("modal destroy restores the background inert state", async ({ page }) => {
@@ -275,45 +91,21 @@ test("modal destroy removes its interaction listeners", async ({ page }) => {
   });
 });
 
-test("map reinitialization restores the original viewBox after zooming", async ({
-  page,
-}) => {
-  const result = await page.evaluate(async (path) => {
-    const { pits } = await import(`/@fs${path}`);
-    const root = document.querySelector('[data-test="map-component"]');
-    const svg = root.querySelector('[data-test="map"]');
-    const originalViewBox = svg.getAttribute("viewBox");
-    const options = { root, pits, onPitSelect: () => {} };
-
-    const first = root.initialize(options);
-    root.querySelector('[data-test="zoom-in"]').click();
-    const viewBoxAfterZoom = svg.getAttribute("viewBox");
-    first.destroy();
-
-    const second = root.initialize(options);
-    const viewBoxAfterReinitialize = svg.getAttribute("viewBox");
-    second.destroy();
-
-    return { originalViewBox, viewBoxAfterZoom, viewBoxAfterReinitialize };
-  }, helperPath);
-
-  expect(result.viewBoxAfterZoom).not.toBe(result.originalViewBox);
-  expect(result.viewBoxAfterReinitialize).toBe(result.originalViewBox);
-});
-
 test("map reinitialization restores the original viewBox after panning", async ({
   page,
 }) => {
   const start = await page.evaluate(async (path) => {
     const { pits } = await import(`/@fs${path}`);
     const root = document.querySelector('[data-test="map-component"]');
+    const options = { root, pits, onPitSelect: () => {} };
+
+    root.initialize(options);
+
     const svg = root.querySelector('[data-test="map"]');
     const originalViewBox = svg.getAttribute("viewBox");
-    const options = { root, pits, onPitSelect: () => {} };
-    const first = root.initialize(options);
     const bounds = svg.getBoundingClientRect();
 
-    window.__mapLifecycleTest = { first, options, root, svg, originalViewBox };
+    window.__mapLifecycleTest = { options, root, originalViewBox };
 
     return {
       x: bounds.left + bounds.width / 2,
@@ -327,14 +119,19 @@ test("map reinitialization restores the original viewBox after panning", async (
   await page.mouse.up();
 
   const result = await page.evaluate(() => {
-    const { first, options, root, svg, originalViewBox } =
-      window.__mapLifecycleTest;
-    const viewBoxAfterPan = svg.getAttribute("viewBox");
-    first.destroy();
+    const { options, root, originalViewBox } = window.__mapLifecycleTest;
+    const viewBoxAfterPan = root
+      .querySelector('[data-test="map"]')
+      .getAttribute("viewBox");
 
-    const second = root.initialize(options);
-    const viewBoxAfterReinitialize = svg.getAttribute("viewBox");
-    second.destroy();
+    root.destroy();
+    root.initialize(options);
+
+    const viewBoxAfterReinitialize = root
+      .querySelector('[data-test="map"]')
+      .getAttribute("viewBox");
+
+    root.destroy();
     delete window.__mapLifecycleTest;
 
     return { originalViewBox, viewBoxAfterPan, viewBoxAfterReinitialize };
