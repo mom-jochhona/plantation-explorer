@@ -15,11 +15,11 @@ test.beforeEach(async ({ page }) => {
 
 test("modal destroy restores the background inert state", async ({ page }) => {
   const result = await page.evaluate(async (path) => {
-    const { pits, initPitModal } = await import(`/@fs${path}`);
+    const { pits } = await import(`/@fs${path}`);
     const background = document.querySelector('[data-test="map-component"]');
     background.inert = true;
 
-    const modal = initPitModal({
+    const modal = document.querySelector("pit-modal").initialize({
       root: document,
       pits,
       backgroundElements: [background],
@@ -53,13 +53,13 @@ test("modal destroy restores the background inert state", async ({ page }) => {
 
 test("modal destroy removes its interaction listeners", async ({ page }) => {
   const result = await page.evaluate(async (path) => {
-    const { pits, initPitModal } = await import(`/@fs${path}`);
+    const { pits } = await import(`/@fs${path}`);
     const modalElement = document.querySelector('[data-test="pit-modal"]');
     const background = document.querySelector('[data-test="map-component"]');
     let closeCalls = 0;
     let navigationCalls = 0;
 
-    const modal = initPitModal({
+    const modal = document.querySelector("pit-modal").initialize({
       root: document,
       pits,
       backgroundElements: [background],
