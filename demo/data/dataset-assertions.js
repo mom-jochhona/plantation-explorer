@@ -1,7 +1,7 @@
 export const DATASET_ASSERTIONS = {
-  pitCount: 152,
+  pitCount: 153,
   statusCounts: {
-    empty: 10,
+    empty: 9,
     weak: 1,
   },
 };

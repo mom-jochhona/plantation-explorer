@@ -445,7 +445,7 @@ export const pits = [
       x: 431.49,
       y: 393.02,
     },
-    photos: ["R3-2_20261123.webp"],
+    photos: ["R3-2_20261123.webp", "R3-2_20261222.webp"],
     status: "healthy",
     location: {
       section: "R3",
@@ -465,7 +465,7 @@ export const pits = [
       x: 485.37,
       y: 412.28,
     },
-    photos: ["R3-3_20260826.webp", "R3-3_20261123.webp"],
+    photos: ["R3-3_20260826.webp", "R3-3_20261123.webp", "R3-3_20261222.webp"],
     status: "healthy",
     location: {
       section: "R3",
@@ -901,7 +901,7 @@ export const pits = [
       x: 506.48,
       y: 285.04,
     },
-    photos: ["R5-3_20261123.webp"],
+    photos: ["R5-3_20261123.webp", "R5-3_20261222.webp"],
     status: "healthy",
     location: {
       section: "R5",
@@ -1113,7 +1113,7 @@ export const pits = [
       x: 939.76,
       y: 741.36,
     },
-    photos: ["R5-14_20261123.webp"],
+    photos: ["R5-14_20261123.webp", "R5-14_20261222.webp"],
     status: "healthy",
     location: {
       section: "R5",
@@ -1789,7 +1789,7 @@ export const pits = [
       x: 1120.53,
       y: 766.97,
     },
-    photos: ["R7-18_20261123.webp"],
+    photos: ["R7-18_20261123.webp", "R7-18_20261222.webp"],
     status: "healthy",
     location: {
       section: "R7",
@@ -2045,7 +2045,11 @@ export const pits = [
       x: 1233.22,
       y: 801.42,
     },
-    photos: ["R8-12_20260826.webp", "R8-12_20261123.webp"],
+    photos: [
+      "R8-12_20260826.webp",
+      "R8-12_20261123.webp",
+      "R8-12_20261222.webp",
+    ],
     status: "healthy",
     location: {
       section: "R8",
@@ -2385,7 +2389,7 @@ export const pits = [
       x: 1165.46,
       y: 461.51,
     },
-    photos: ["R10-4_20261123.webp"],
+    photos: ["R10-4_20261123.webp", "R10-4_20261222.webp"],
     status: "healthy",
     location: {
       section: "R10",
@@ -2441,7 +2445,7 @@ export const pits = [
       x: 1263.46,
       y: 618.05,
     },
-    photos: ["R10-7_20261123.webp"],
+    photos: ["R10-7_20261123.webp", "R10-7_20261222.webp"],
     status: "healthy",
     location: {
       section: "R10",
@@ -2722,6 +2726,26 @@ export const pits = [
   {
     id: "WILD1-1",
     coordinates: {
+      x: 1380.97,
+      y: 900.17,
+    },
+    photos: ["WILD1-1_20261222.webp"],
+    status: "healthy",
+    location: {
+      section: "WILD1",
+      position: 1,
+    },
+    plantationDate: "20261222",
+    type: "",
+    purposes: [],
+    name: {
+      common: "Java Fig",
+      scientific: "Ficus benjamina",
+    },
+  },
+  {
+    id: "WILD1-2",
+    coordinates: {
       x: 1399.97,
       y: 854.17,
     },
@@ -2729,7 +2753,7 @@ export const pits = [
     status: "healthy",
     location: {
       section: "WILD1",
-      position: 1,
+      position: 2,
     },
     plantationDate: "20240909",
     type: "Big Tree",
@@ -2740,7 +2764,7 @@ export const pits = [
     },
   },
   {
-    id: "WILD1-2",
+    id: "WILD1-3",
     coordinates: {
       x: 1424.24,
       y: 788.32,
@@ -2749,7 +2773,7 @@ export const pits = [
     status: "healthy",
     location: {
       section: "WILD1",
-      position: 2,
+      position: 3,
     },
     plantationDate: "20261019",
     type: "Tall Grass",
@@ -2760,7 +2784,7 @@ export const pits = [
     },
   },
   {
-    id: "WILD1-3",
+    id: "WILD1-4",
     coordinates: {
       x: 1416.18,
       y: 732.73,
@@ -2769,7 +2793,7 @@ export const pits = [
     status: "healthy",
     location: {
       section: "WILD1",
-      position: 3,
+      position: 4,
     },
     plantationDate: "20261019",
     type: "Medium Tree",
@@ -2780,7 +2804,7 @@ export const pits = [
     },
   },
   {
-    id: "WILD1-4",
+    id: "WILD1-5",
     coordinates: {
       x: 1456.72,
       y: 686.17,
@@ -2789,7 +2813,7 @@ export const pits = [
     status: "healthy",
     location: {
       section: "WILD1",
-      position: 4,
+      position: 5,
     },
     plantationDate: "20261019",
     type: "Big Tree",
@@ -2800,7 +2824,7 @@ export const pits = [
     },
   },
   {
-    id: "WILD1-5",
+    id: "WILD1-6",
     coordinates: {
       x: 1450.03,
       y: 627.59,
@@ -2809,7 +2833,7 @@ export const pits = [
     status: "healthy",
     location: {
       section: "WILD1",
-      position: 5,
+      position: 6,
     },
     plantationDate: "20240909",
     type: "Unknown",
@@ -2820,23 +2844,27 @@ export const pits = [
     },
   },
   {
-    id: "WILD1-6",
+    id: "WILD1-7",
     coordinates: {
       x: 1488.43,
       y: 570.43,
     },
-    photos: [],
-    status: "empty",
+    photos: ["WILD1-7_20261222.webp"],
+    status: "healthy",
     location: {
       section: "WILD1",
-      position: 6,
+      position: 7,
     },
-    plantationDate: "20240909",
+    plantationDate: "20261222",
     type: "Unknown",
     purposes: [],
+    name: {
+      common: "Palash",
+      scientific: "Butea monosperma",
+    },
   },
   {
-    id: "WILD1-7",
+    id: "WILD1-8",
     coordinates: {
       x: 1503.15,
       y: 516.14,
@@ -2845,7 +2873,7 @@ export const pits = [
     status: "healthy",
     location: {
       section: "WILD1",
-      position: 7,
+      position: 8,
     },
     plantationDate: "20261019",
     type: "Big Tree",
@@ -2856,23 +2884,23 @@ export const pits = [
     },
   },
   {
-    id: "WILD1-8",
+    id: "WILD1-9",
     coordinates: {
       x: 1525.44,
       y: 462.64,
     },
-    photos: ["WILD1-8_20261123.webp"],
+    photos: ["WILD1-9_20261222.webp"],
     status: "healthy",
     location: {
       section: "WILD1",
-      position: 8,
+      position: 9,
     },
-    plantationDate: "20240909",
+    plantationDate: "20261222",
     type: "Big Tree",
     purposes: ["Biodiversity"],
     name: {
-      common: "Silver Oak",
-      scientific: "Grevillea robusta",
+      common: "Fiddleleaf Fig",
+      scientific: "Ficus lyrata",
     },
   },
   {
@@ -2881,18 +2909,18 @@ export const pits = [
       x: 1512.08,
       y: 905.58,
     },
-    photos: ["WILD2-1_20260826.webp", "WILD2-1_20261123.webp"],
+    photos: ["WILD2-1_20261222.webp"],
     status: "healthy",
     location: {
       section: "WILD2",
       position: 1,
     },
-    plantationDate: "20240909",
+    plantationDate: "20261222",
     type: "Medium Tree",
     purposes: ["Biodiversity"],
     name: {
-      common: "Drooping Ashoka",
-      scientific: "Monoon longifolium",
+      common: "Nile Trumpet",
+      scientific: "Markhamia lutea",
     },
   },
   {
@@ -2941,18 +2969,18 @@ export const pits = [
       x: 1559.87,
       y: 710.89,
     },
-    photos: ["WILD2-4_20260826.webp", "WILD2-4_20261123.webp"],
+    photos: ["WILD2-4_20261222.webp"],
     status: "healthy",
     location: {
       section: "WILD2",
       position: 4,
     },
-    plantationDate: "20260809",
+    plantationDate: "20261222",
     type: "Small Tree",
     purposes: ["Fruit", "Biomass"],
     name: {
-      common: "Mulberry",
-      scientific: "Morus alba",
+      common: "Indian Almond",
+      scientific: "Terminalia catappa",
     },
   },
   {
