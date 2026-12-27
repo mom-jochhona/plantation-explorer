@@ -117,7 +117,11 @@ test("map reinitialization restores the original viewBox after panning", async (
   const start = await page.evaluate(async (path) => {
     const { pits } = await import(`/@fs${path}`);
     const root = document.querySelector('[data-test="map-component"]');
-    const options = { root, pits, onPitSelect: () => {} };
+    const options = {
+      root,
+      pits,
+      onPitSelect: () => {},
+    };
 
     root.initialize(options);
 

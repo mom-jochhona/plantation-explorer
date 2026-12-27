@@ -158,7 +158,7 @@ These values describe observation categories, not pit statuses such as `healthy`
 - `true`: include the pit in map rendering and pit navigation.
 - `false`: omit it from the map and skip it during previous/next pit navigation.
 
-The library's `isPitVisible(pit)` helper treats a pit as visible unless `isVisibleOnMap === false`. The data validator rejects this runtime property in source records because it is deliberately outside the persisted schema.
+The library treats a pit as visible unless `isVisibleOnMap === false` when rendering map markers and navigating between pits. The data validator rejects this runtime property in source records because it is deliberately outside the persisted schema.
 
 ## Data-source independence
 
