@@ -1,17 +1,17 @@
 import { expect, test } from "@playwright/test";
 
-async function loadApplication(page) {
-  await page.goto("/");
-  await page.evaluate(() => customElements.whenDefined("plantation-explorer"));
-}
-
-test("mounts the explorer root and initializes its child components", async ({
+test("renders the consumer-composed explorer with the modal as a sibling", async ({
   page,
 }) => {
-  await loadApplication(page);
+  await page.goto("/");
 
-  await expect(page.locator('[data-test="plantation-explorer"]')).toBeVisible();
-  await expect(page.locator('[data-test="map-component"]')).toBeVisible();
+  const explorer = page.locator('[data-test="plantation-explorer"]');
+
+  await expect(explorer).toBeVisible();
+  await expect(explorer.locator("filter-panel")).toHaveCount(1);
+  await expect(explorer.locator("map-component")).toHaveCount(1);
+  await expect(explorer.locator("pit-modal")).toHaveCount(0); // TODO: To be removed
+  await expect(page.locator("body > pit-modal")).toHaveCount(1);
   await expect(page.locator('[data-test="map"]')).toBeVisible();
   await expect(
     page.locator('[data-test="original-map-geometry"]'),
@@ -19,125 +19,105 @@ test("mounts the explorer root and initializes its child components", async ({
   await expect(
     page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
   ).toBeVisible();
-  await expect(page.locator('[data-test="filters-panel"]')).toBeAttached();
-  await expect(page.locator('[data-test="pit-modal"]')).toBeAttached();
 });
 
-test("tears down and reinitializes the explorer when disconnected and reconnected", async ({
-  page,
-}) => {
-  await loadApplication(page);
-
-  const initialViewBox = await page
-    .locator('[data-test="map"]')
-    .getAttribute("viewBox");
-
-  await page.locator('[data-test="plantation-explorer"]').evaluate((root) => {
-    root.remove();
-    document.querySelector('[data-test="app-body"]').append(root);
+test("delegates map initialization and cleanup", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await customElements.whenDefined("plantation-explorer");
+    await customElements.whenDefined("map-component");
   });
-
-  await expect(page.locator('[data-test="map"]')).toBeVisible();
-  await expect(
-    page.locator('[data-test="pit-marker"][data-test-id="AVENUE-1"]'),
-  ).toBeVisible();
-
-  await page.locator('[data-test="zoom-in"]').click();
-
-  await expect
-    .poll(() => page.locator('[data-test="map"]').getAttribute("viewBox"))
-    .not.toBe(initialViewBox);
-});
-
-test("configuring a disconnected explorer does not initialize it", async ({
-  page,
-}) => {
-  await loadApplication(page);
-
-  const initializeCalls = await page.evaluate(() => {
-    const element = document.createElement("plantation-explorer");
-    let calls = 0;
-
-    element.initialize = () => {
-      calls += 1;
-    };
-
-    element.configure({ pits: [] });
-
-    return calls;
-  });
-
-  expect(initializeCalls).toBe(0);
-});
-
-test("connecting a configured explorer initializes it", async ({ page }) => {
-  await loadApplication(page);
-
-  const initializeCalls = await page.evaluate(() => {
-    const element = document.createElement("plantation-explorer");
-    let calls = 0;
-
-    element.initialize = () => {
-      calls += 1;
-    };
-
-    element.configure({ pits: [] });
-    document.body.append(element);
-    element.remove();
-
-    return calls;
-  });
-
-  expect(initializeCalls).toBe(1);
-});
-
-test("disconnecting an explorer destroys its application", async ({ page }) => {
-  await loadApplication(page);
-
-  const destroyCalls = await page.evaluate(() => {
-    const element = document.createElement("plantation-explorer");
-    let calls = 0;
-
-    element.initialize = () => {
-      element.application = {
-        destroy() {
-          calls += 1;
-        },
-      };
-    };
-
-    element.configure({ pits: [] });
-    document.body.append(element);
-    element.remove();
-
-    return calls;
-  });
-
-  expect(destroyCalls).toBe(1);
-});
-
-test("reconnecting an explorer initializes it again", async ({ page }) => {
-  await loadApplication(page);
 
   const lifecycle = await page.evaluate(() => {
-    const element = document.createElement("plantation-explorer");
-    let initializeCalls = 0;
-
-    element.initialize = () => {
-      initializeCalls += 1;
-      element.application = {
-        destroy() {},
-      };
+    const explorer = document.createElement("plantation-explorer");
+    const map = document.createElement("map-component");
+    const calls = { initialize: 0, destroy: 0 };
+    const options = {
+      config: {},
+      pits: [],
+      pitRenderingSpec: {},
+      onPitSelect: () => {},
     };
 
-    element.configure({ pits: [] });
-    document.body.append(element);
-    element.remove();
-    document.body.append(element);
-    element.remove();
+    map.innerHTML = '<svg viewBox="0 0 10 10"></svg>';
+    map.initialize = (receivedOptions) => {
+      calls.initialize += 1;
+      calls.receivedOptions = receivedOptions;
+    };
+    map.destroy = () => {
+      calls.destroy += 1;
+    };
 
-    return initializeCalls;
+    explorer.append(map);
+    document.body.append(explorer);
+    explorer.initialize(options);
+    explorer.destroy();
+
+    return {
+      initialize: calls.initialize,
+      destroy: calls.destroy,
+      receivedOptions: {
+        config: calls.receivedOptions.config,
+        pits: calls.receivedOptions.pits,
+        pitRenderingSpec: calls.receivedOptions.pitRenderingSpec,
+        onPitSelect: typeof calls.receivedOptions.onPitSelect,
+      },
+    };
   });
 
-  expect(lifecycle).toBe(2);
+  expect(lifecycle).toEqual({
+    initialize: 1,
+    destroy: 1,
+    receivedOptions: {
+      config: {},
+      pits: [],
+      pitRenderingSpec: {},
+      onPitSelect: "function",
+    },
+  });
+});
+
+test("destroys the initialized map and restores its original SVG", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    await customElements.whenDefined("plantation-explorer");
+    await customElements.whenDefined("map-component");
+  });
+
+  const cleanup = await page.evaluate(() => {
+    const explorer = document.createElement("plantation-explorer");
+    const map = document.createElement("map-component");
+    const originalSVG = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg",
+    );
+    originalSVG.setAttribute("viewBox", "0 0 10 10");
+    map.append(originalSVG);
+    explorer.append(map);
+    document.body.append(explorer);
+
+    explorer.initialize({
+      pits: [],
+      onPitSelect: () => {},
+    });
+    const listenerController = map.eventListenerController;
+
+    explorer.destroy();
+
+    return {
+      listenerAborted: listenerController.signal.aborted,
+      controllerReleased: map.eventListenerController === null,
+      originalSVGRestored: map.firstElementChild === originalSVG,
+      renderedMapRemoved: map.querySelector('[data-test="map"]') === null,
+    };
+  });
+
+  expect(cleanup).toEqual({
+    listenerAborted: true,
+    controllerReleased: true,
+    originalSVGRestored: true,
+    renderedMapRemoved: true,
+  });
 });

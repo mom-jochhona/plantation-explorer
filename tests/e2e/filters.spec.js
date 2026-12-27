@@ -4,17 +4,19 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("creates its internal UI and preserves the consumer-provided map", async ({
+test("composes the filter panel and map inside the explorer with the modal as a sibling", async ({
   page,
 }) => {
   const explorer = page.locator('[data-test="plantation-explorer"]');
 
+  await expect(explorer.locator("filter-panel")).toHaveCount(1);
   await expect(explorer.locator('[data-test="filters-container"]')).toHaveCount(
     1,
   );
-  await expect(explorer.locator('[data-test="pit-modal"]')).toHaveCount(1);
   await expect(explorer.locator('[data-test="map-component"]')).toHaveCount(1);
   await expect(explorer.locator('[data-test="map"]')).toHaveCount(1);
+  await expect(explorer.locator("pit-modal")).toHaveCount(0); // TODO: To be removed
+  await expect(page.locator("body > pit-modal")).toHaveCount(1);
 });
 
 test("initializes the filter controls and displays the total pit count", async ({
@@ -128,7 +130,6 @@ test("clicking outside the filter panel closes it", async ({ page }) => {
 
   expect(outsidePoint).toBeDefined();
   await page.mouse.click(outsidePoint.x, outsidePoint.y);
-
   await expect(filterToggle).toHaveAttribute("aria-expanded", "false");
 });
 
@@ -139,9 +140,7 @@ test("clicking outside the plantation explorer closes the filter panel", async (
 
   await filterToggle.click();
   await expect(filterToggle).toHaveAttribute("aria-expanded", "true");
-
   await page.locator('[data-test="site-header"]').click();
-
   await expect(filterToggle).toHaveAttribute("aria-expanded", "false");
 });
 
