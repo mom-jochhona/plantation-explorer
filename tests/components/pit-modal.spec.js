@@ -148,8 +148,6 @@ describe("PitModal", () => {
         closeLabel: "Close",
         previousPitLabel: "Previous pit",
         nextPitLabel: "Next pit",
-        previousPhotoLabel: "Previous photograph",
-        nextPhotoLabel: "Next photograph",
       });
       expect(config.imageBaseUrl).toBe("");
       expect("purposeSearchParam" in config).toBe(false);
@@ -641,50 +639,8 @@ describe("PitModal", () => {
     });
   });
 
-  describe("photo viewer", () => {
-    it("shows the most recent photo first and displays its metadata", () => {
-      initialize();
-      modal.open(0);
-
-      expect(element("pit-photo").getAttribute("src")).toContain(
-        "pit-1_20240201.jpg",
-      );
-      expect(element("pit-photo").alt).toBe(
-        "Photograph of Pit 1, pit pit-1, image 2 of 2.",
-      );
-      expect(element("photo-count").textContent).toBe("Photo 2 of 2");
-      expect(element("photo-date").textContent).toBe("Feb 01, 2024");
-      expect(element("photo-age").textContent).toBe("1 month");
-      expect(element("photo-loader").hidden).toBe(false);
-      expect(element("photo-controls").hidden).toBe(false);
-    });
-
-    it("navigates to the previous and next photos with the controls", () => {
-      initialize();
-      modal.open(0);
-
-      element("previous-photo").click();
-      expect(element("photo-count").textContent).toBe("Photo 1 of 2");
-      expect(element("pit-photo").getAttribute("src")).toContain(
-        "pit-1_20240101.jpg",
-      );
-
-      element("next-photo").click();
-      expect(element("photo-count").textContent).toBe("Photo 2 of 2");
-    });
-
-    it("wraps photo navigation at both ends", () => {
-      initialize();
-      modal.open(0);
-
-      element("next-photo").click();
-      expect(element("photo-count").textContent).toBe("Photo 1 of 2");
-
-      element("previous-photo").click();
-      expect(element("photo-count").textContent).toBe("Photo 2 of 2");
-    });
-
-    it("navigates photos with Shift+Arrow keys", () => {
+  describe("photo viewer integration", () => {
+    it("forwards Shift+Arrow keys to photo navigation", () => {
       initialize();
       modal.open(0);
 
@@ -707,78 +663,6 @@ describe("PitModal", () => {
         }),
       );
       expect(element("photo-count").textContent).toBe("Photo 2 of 2");
-    });
-
-    it("disables photo navigation when only one photo is available", () => {
-      initialize();
-      modal.open(2);
-
-      expect(element("previous-photo").disabled).toBe(true);
-      expect(element("next-photo").disabled).toBe(true);
-      expect(element("photo-controls").hidden).toBe(true);
-      expect(element("photo-count").textContent).toBe("Photo 1 of 1");
-    });
-
-    it("shows the empty-photo message when the pit has no photos", () => {
-      initialize();
-      modal.open(2);
-      modal.open(1);
-
-      expect(element("no-photo-message").hidden).toBe(false);
-      expect(element("no-photo-message").textContent).toBe(
-        "No photographs are linked to this pit yet.",
-      );
-      expect(element("pit-photo").hasAttribute("src")).toBe(false);
-      expect(element("photo-controls").hidden).toBe(true);
-      expect(element("photo-count").hidden).toBe(true);
-      expect(element("photo-loader").hidden).toBe(true);
-    });
-
-    it("uses configured messages for empty and failed photos", () => {
-      initialize({
-        config: {
-          noPhotosMessage: "No images for this pit",
-          photoLoadErrorMessage: "Unable to display image",
-        },
-      });
-      modal.open(1);
-
-      expect(element("no-photo-message").textContent).toBe(
-        "No images for this pit",
-      );
-
-      modal.open(0);
-      element("pit-photo").dispatchEvent(new Event("error"));
-
-      expect(element("no-photo-message").textContent).toBe(
-        "Unable to display image",
-      );
-      expect(element("no-photo-message").hidden).toBe(false);
-      expect(element("pit-photo").hidden).toBe(true);
-    });
-
-    it("shows the image and hides the loader after the active image loads", () => {
-      initialize();
-      modal.open(0);
-      const image = element("pit-photo");
-
-      image.dispatchEvent(new Event("load"));
-
-      expect(image.hidden).toBe(false);
-      expect(element("photo-loader").hidden).toBe(true);
-      expect(element("no-photo-message").hidden).toBe(true);
-    });
-
-    it("ignores load and error events from an image that is no longer active", () => {
-      initialize();
-      modal.open(0);
-      const image = element("pit-photo");
-
-      image.src = "/stale-image.jpg";
-      image.dispatchEvent(new Event("error"));
-
-      expect(element("no-photo-message").hidden).toBe(true);
-      expect(element("photo-loader").hidden).toBe(false);
     });
 
     it("updates the photo viewer when navigating to another pit", () => {
