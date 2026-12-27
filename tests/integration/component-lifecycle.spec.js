@@ -24,6 +24,11 @@ test("modal destroy restores the background inert state", async ({ page }) => {
       pits,
       backgroundElements: [background],
       resetUrl: (path) => new URL(path, location.href),
+      getPurposeUrl: (purpose) => {
+        const url = new URL(location.href);
+        url.searchParams.set("purpose", purpose);
+        return url;
+      },
       navigateTo: () => {},
       onClose: () => {},
       onPitNavigate: () => {},
@@ -64,6 +69,11 @@ test("modal destroy removes its interaction listeners", async ({ page }) => {
       pits,
       backgroundElements: [background],
       resetUrl: (path) => new URL(path, location.href),
+      getPurposeUrl: (purpose) => {
+        const url = new URL(location.href);
+        url.searchParams.set("purpose", purpose);
+        return url;
+      },
       navigateTo: () => {},
       onClose: () => closeCalls++,
       onPitNavigate: () => navigationCalls++,

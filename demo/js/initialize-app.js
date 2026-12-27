@@ -2,7 +2,7 @@ import { isPitVisible } from "../../lib/utils/pit-visibility.js";
 import { createUrlState } from "./utils/url-state.js";
 import { createRouter } from "./utils/router.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
-import { SEARCH_PARAM_NAMES } from "../../lib/constants/search-params.js";
+import { SEARCH_PARAM_NAMES } from "./constants/search-params.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
 
@@ -141,6 +141,11 @@ export function initializeApp({
       return false;
     },
     resetUrl: (path) => urlState.resetUrl(path),
+    getPurposeUrl: (purpose) => {
+      const url = urlState.resetUrl(windowRef.location.pathname);
+      url.searchParams.set(SEARCH_PARAM_NAMES.PURPOSE, purpose);
+      return url;
+    },
     navigateTo,
   });
 
