@@ -35,6 +35,7 @@ describe("PitModal", () => {
   let navigateTo;
   let resetUrl;
   let getPurposeUrl;
+  let getPurposeNavigationUrl;
 
   function initialize(options = {}) {
     return modal.initialize({
@@ -43,6 +44,7 @@ describe("PitModal", () => {
       backgroundElements: [background],
       resetUrl,
       getPurposeUrl,
+      getPurposeNavigationUrl,
       navigateTo,
       onClose,
       onPitNavigate,
@@ -70,6 +72,11 @@ describe("PitModal", () => {
     onPitNavigate = vi.fn();
     navigateTo = vi.fn();
     resetUrl = (path) => new URL(path, window.location.href);
+    getPurposeNavigationUrl = (event, { root, location }) => {
+      const link = event.target?.closest?.("a[data-router-link]");
+      if (!link || !root.contains(link)) return null;
+      return new URL(link.getAttribute("href"), location.href);
+    };
     getPurposeUrl = (purpose) => {
       const url = resetUrl(window.location.pathname);
       url.searchParams.set("purpose", purpose);
