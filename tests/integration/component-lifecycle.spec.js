@@ -29,6 +29,11 @@ test("modal destroy restores the background inert state", async ({ page }) => {
         url.searchParams.set("purpose", purpose);
         return url;
       },
+      getPurposeNavigationUrl: (event, { root, location }) => {
+        const link = event.target?.closest?.("a[data-router-link]");
+        if (!link || !root.contains(link)) return null;
+        return new URL(link.getAttribute("href"), location.href);
+      },
       navigateTo: () => {},
       onClose: () => {},
       onPitNavigate: () => {},
@@ -73,6 +78,11 @@ test("modal destroy removes its interaction listeners", async ({ page }) => {
         const url = new URL(location.href);
         url.searchParams.set("purpose", purpose);
         return url;
+      },
+      getPurposeNavigationUrl: (event, { root, location }) => {
+        const link = event.target?.closest?.("a[data-router-link]");
+        if (!link || !root.contains(link)) return null;
+        return new URL(link.getAttribute("href"), location.href);
       },
       navigateTo: () => {},
       onClose: () => closeCalls++,
