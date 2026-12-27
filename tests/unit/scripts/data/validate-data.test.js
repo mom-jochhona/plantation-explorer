@@ -108,8 +108,8 @@ describe("validateData", () => {
   it("reports dataset-level count mismatches", () => {
     const errors = validateData([]);
 
-    assert.ok(errors.includes("Expected 152 pits, found 0"));
-    assert.ok(errors.includes("Expected 10 empty pits, found 0"));
+    assert.ok(errors.includes("Expected 153 pits, found 0"));
+    assert.ok(errors.includes("Expected 9 empty pits, found 0"));
     assert.ok(errors.includes("Expected 1 weak pits, found 0"));
   });
 });

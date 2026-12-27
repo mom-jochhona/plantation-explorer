@@ -91,10 +91,10 @@ describe("FilterPanel", () => {
 
   it("updates the result count through its public API", () => {
     panel.initialize();
-    panel.setResultCount(12, 152);
+    panel.setResultCount(12, 153);
 
     expect(panel.querySelector("#filter-results").textContent).toBe(
-      "12 of 152 pits",
+      "12 of 153 pits",
     );
   });
 

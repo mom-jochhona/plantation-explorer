@@ -39,7 +39,7 @@ test("ignores an unknown pit ID in the initial URL", async ({ page }) => {
   await page.goto("/?pitId=not-a-real-pit");
 
   await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(152);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(153);
 });
 
 test("clearing the opened pit URL parameter closes the dialog", async ({

@@ -7,7 +7,7 @@ describe("readPitsCsv", () => {
   it("reads the pit records from the CSV source", async () => {
     const pits = await readPitsCsv();
 
-    assert.equal(pits.length, 152);
+    assert.equal(pits.length, 153);
     assert.deepEqual(pits[0], {
       id: "AVENUE-1",
       coordinates: { x: 262.53, y: 521.9 },

@@ -26,10 +26,10 @@ test("initializes the filter controls and displays the total pit count", async (
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "152 of 152 pits",
+    "153 of 153 pits",
   );
   await expect(page.locator('[data-test="filter-results"]')).toHaveCount(1);
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(152);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(153);
 });
 
 test("filtering updates the result count and visible map markers", async ({
@@ -41,7 +41,7 @@ test("filtering updates the result count and visible map markers", async ({
     .selectOption("weak");
 
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "1 of 152 pits",
+    "1 of 153 pits",
   );
   await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(1);
   await expect(
@@ -65,9 +65,9 @@ test("clears active filters and restores all map markers", async ({ page }) => {
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "152 of 152 pits",
+    "153 of 153 pits",
   );
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(152);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(153);
   await expect(page.locator('[data-test="clear-filters"]')).toBeHidden();
 });
 
@@ -170,7 +170,7 @@ test("restores valid filters from the initial URL", async ({ page }) => {
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("weak");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "1 of 152 pits",
+    "1 of 153 pits",
   );
   await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(1);
 });
@@ -185,7 +185,7 @@ test("ignores invalid filter values in the initial URL", async ({ page }) => {
     page.locator('[data-test="filter-species"] [data-test="filter-select"]'),
   ).toHaveValue("");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "152 of 152 pits",
+    "153 of 153 pits",
   );
 });
 
