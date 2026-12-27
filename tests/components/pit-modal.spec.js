@@ -34,6 +34,7 @@ describe("PitModal", () => {
   let onPitNavigate;
   let navigateTo;
   let resetUrl;
+  let getPurposeUrl;
 
   function initialize(options = {}) {
     return modal.initialize({
@@ -41,6 +42,7 @@ describe("PitModal", () => {
       pits,
       backgroundElements: [background],
       resetUrl,
+      getPurposeUrl,
       navigateTo,
       onClose,
       onPitNavigate,
@@ -68,6 +70,11 @@ describe("PitModal", () => {
     onPitNavigate = vi.fn();
     navigateTo = vi.fn();
     resetUrl = (path) => new URL(path, window.location.href);
+    getPurposeUrl = (purpose) => {
+      const url = resetUrl(window.location.pathname);
+      url.searchParams.set("purpose", purpose);
+      return url;
+    };
   });
 
   afterEach(() => {
@@ -115,6 +122,9 @@ describe("PitModal", () => {
       );
       expect(() => initialize({ resetUrl: null })).toThrow(
         "Pit modal initialization requires resetUrl and navigateTo functions.",
+      );
+      expect(() => initialize({ getPurposeUrl: null })).toThrow(
+        "Pit modal initialization requires a getPurposeUrl function.",
       );
       expect(() => initialize({ backgroundElements: {} })).toThrow(
         "Pit modal backgroundElements must be an array.",
