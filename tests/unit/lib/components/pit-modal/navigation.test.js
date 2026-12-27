@@ -6,7 +6,10 @@ import { createPitNavigation } from "../../../../../lib/components/pit-modal/nav
 const pits = [{ id: "R1-1" }, { id: "R1-2" }, { id: "R1-3" }];
 
 test("starts without a selected pit", () => {
-  const navigation = createPitNavigation({ pits, onChange() {} });
+  const navigation = createPitNavigation({
+    pits,
+    onChange() {},
+  });
 
   assert.equal(navigation.getIndex(), -1);
   assert.equal(navigation.getCurrentPit(), null);
@@ -41,7 +44,10 @@ test("moves to the previous and next pit", () => {
 });
 
 test("does not move beyond either end of the pit list", () => {
-  const navigation = createPitNavigation({ pits, onChange() {} });
+  const navigation = createPitNavigation({
+    pits,
+    onChange() {},
+  });
 
   assert.equal(navigation.setIndex(0), true);
   assert.equal(navigation.previous(), false);
@@ -53,7 +59,10 @@ test("does not move beyond either end of the pit list", () => {
 });
 
 test("rejects invalid indexes without changing the current selection", () => {
-  const navigation = createPitNavigation({ pits, onChange() {} });
+  const navigation = createPitNavigation({
+    pits,
+    onChange() {},
+  });
 
   assert.equal(navigation.setIndex(1), true);
 
@@ -65,7 +74,10 @@ test("rejects invalid indexes without changing the current selection", () => {
 });
 
 test("handles an empty pit list", () => {
-  const navigation = createPitNavigation({ pits: [], onChange() {} });
+  const navigation = createPitNavigation({
+    pits: [],
+    onChange() {},
+  });
 
   assert.equal(navigation.setIndex(0), false);
   assert.equal(navigation.next(), false);
@@ -145,7 +157,10 @@ test("does not navigate when the current pit is hidden", () => {
 });
 
 test("canGoPrevious and canGoNext reflect navigation boundaries", () => {
-  const navigation = createPitNavigation({ pits, onChange() {} });
+  const navigation = createPitNavigation({
+    pits,
+    onChange() {},
+  });
 
   assert.equal(navigation.canGoPrevious(), false);
   assert.equal(navigation.canGoNext(), false);

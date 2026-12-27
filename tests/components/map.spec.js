@@ -35,7 +35,10 @@ describe("MapComponent", () => {
     const root = createMap();
     const onPitSelect = vi.fn();
 
-    root.initialize({ pits, onPitSelect });
+    root.initialize({
+      pits,
+      onPitSelect,
+    });
     const marker = root.querySelector('[data-test="pit-marker"]');
 
     root.destroy();
@@ -54,7 +57,10 @@ describe("MapComponent", () => {
     root.zoomIn = onZoomIn;
     root.zoomOut = onZoomOut;
     root.resetView = onReset;
-    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+    });
 
     const zoomInButton = root.querySelector('[data-test="zoom-in"]');
     const zoomOutButton = root.querySelector('[data-test="zoom-out"]');
@@ -76,8 +82,14 @@ describe("MapComponent", () => {
     const firstOnPitSelect = vi.fn();
     const secondOnPitSelect = vi.fn();
 
-    root.initialize({ pits, onPitSelect: firstOnPitSelect });
-    root.initialize({ pits, onPitSelect: secondOnPitSelect });
+    root.initialize({
+      pits,
+      onPitSelect: firstOnPitSelect,
+    });
+    root.initialize({
+      pits,
+      onPitSelect: secondOnPitSelect,
+    });
 
     root
       .querySelector('[data-test="pit-marker"]')
@@ -85,6 +97,24 @@ describe("MapComponent", () => {
 
     expect(firstOnPitSelect).not.toHaveBeenCalled();
     expect(secondOnPitSelect).toHaveBeenCalledOnce();
+  });
+
+  it("does not render pits marked as hidden by the data contract", () => {
+    const root = createMap();
+    const filteredPits = [
+      ...pits,
+      {
+        id: "hidden-pit",
+        status: "healthy",
+        coordinates: { x: 300, y: 300 },
+        isVisibleOnMap: false,
+      },
+    ];
+
+    root.initialize({ pits: filteredPits, onPitSelect: vi.fn() });
+
+    expect(root.querySelector('[data-test-id="hidden-pit"]')).toBeNull();
+    expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
   });
 
   it("applies consumer rendering specifications to marker styles", () => {
@@ -138,7 +168,10 @@ describe("MapComponent", () => {
   it("resets transform and pointer state when destroyed", () => {
     const root = createMap();
 
-    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+    });
     root.zoom = 3;
     root.panX = 120;
     root.panY = 80;
@@ -183,13 +216,13 @@ describe("MapComponent", () => {
     const root = createMap();
     const options = { pits, onPitSelect: vi.fn() };
 
-    root.initialize(options);
+    root.initialize({ ...options });
     root.querySelector('[data-test="zoom-in"]').click();
     const viewBoxAfterZoom = root
       .querySelector('[data-test="map"]')
       .getAttribute("viewBox");
 
-    root.initialize(options);
+    root.initialize({ ...options });
     const viewBoxAfterReinitialize = root
       .querySelector('[data-test="map"]')
       .getAttribute("viewBox");
@@ -203,7 +236,7 @@ describe("MapComponent", () => {
     const onPitSelect = vi.fn();
     const options = { pits, onPitSelect };
 
-    root.initialize(options);
+    root.initialize({ ...options });
     root.remove();
 
     expect(root.querySelector('[data-test="map"]')).toBeNull();
@@ -213,7 +246,7 @@ describe("MapComponent", () => {
     expect(root.querySelector('[data-test="map"]')).not.toBeNull();
     expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
 
-    root.initialize(options);
+    root.initialize({ ...options });
 
     const marker = root.querySelector('[data-test="pit-marker"]');
     expect(marker).not.toBeNull();
@@ -225,7 +258,10 @@ describe("MapComponent", () => {
   it("does not restore initialization after an explicit destroy", () => {
     const root = createMap();
 
-    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+    });
     root.destroy();
     root.remove();
     document.body.append(root);
@@ -237,7 +273,10 @@ describe("MapComponent", () => {
   it("updates the map viewBox during a two-pointer pinch interaction", () => {
     const root = createMap();
 
-    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+    });
     root.map.getBoundingClientRect = () => ({
       width: 500,
       height: 400,
@@ -282,7 +321,10 @@ describe("MapComponent", () => {
   it("anchors pinch movement at the previous midpoint", () => {
     const root = createMap();
 
-    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+    });
     root.map.getBoundingClientRect = () => ({
       width: 500,
       height: 400,

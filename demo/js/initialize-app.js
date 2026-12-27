@@ -1,4 +1,3 @@
-import { isPitVisible } from "../../lib/utils/pit-visibility.js";
 import { createUrlState } from "./utils/url-state.js";
 import { createRouter } from "./utils/router.js";
 import { getInternalNavigationUrl } from "./utils/internal-navigation.js";
@@ -90,7 +89,7 @@ export function initializeApp({
   }
 
   function updateVisiblePitCount() {
-    const filteredPits = pitData.filter(isPitVisible);
+    const filteredPits = pitData.filter((pit) => pit.isVisibleOnMap !== false);
     filterPanel.setResultCount(filteredPits.length, pitData.length);
   }
 
@@ -163,7 +162,7 @@ export function initializeApp({
   function openPitFromUrl() {
     const pitId = urlState.getParam(SEARCH_PARAM_NAMES.PIT_ID);
     const index = pitData.findIndex(
-      (pit) => pit.id === pitId && isPitVisible(pit),
+      (pit) => pit.id === pitId && pit.isVisibleOnMap !== false,
     );
 
     if (index !== -1) pitModal.open(index);
@@ -225,7 +224,7 @@ export function initializeApp({
     }
 
     const index = pitData.findIndex(
-      (pit) => pit.id === pitId && isPitVisible(pit),
+      (pit) => pit.id === pitId && pit.isVisibleOnMap !== false,
     );
 
     if (index !== -1) {
