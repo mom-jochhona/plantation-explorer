@@ -1,6 +1,6 @@
 import { isPitVisible } from "../../lib/utils/pit-visibility.js";
-import { createUrlState } from "../../lib/components/plantation-explorer/utils/url-state.js";
-import { createRouter } from "../../lib/components/plantation-explorer/utils/router.js";
+import { createUrlState } from "./utils/url-state.js";
+import { createRouter } from "./utils/router.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { SEARCH_PARAM_NAMES } from "../../lib/constants/search-params.js";
 
