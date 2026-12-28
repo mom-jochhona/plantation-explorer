@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
 
 test("initializes filter controls from the URL", async ({ page }) => {
   await page.goto("/?status=healthy&name=Kanchan&type=Small+Tree");
@@ -29,7 +30,9 @@ test("does not open a pit hidden by the initial URL filters", async ({
   await page.goto("/?status=weak&pitId=AVENUE-1");
 
   await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(1);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(
+    DATASET_ASSERTIONS.statusCounts.weak,
+  );
   await expect(
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("weak");
@@ -39,7 +42,9 @@ test("ignores an unknown pit ID in the initial URL", async ({ page }) => {
   await page.goto("/?pitId=not-a-real-pit");
 
   await expect(page.locator('[data-test="pit-dialog"]')).toBeHidden();
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(153);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(
+    DATASET_ASSERTIONS.pitCount,
+  );
 });
 
 test("clearing the opened pit URL parameter closes the dialog", async ({

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import "../../lib/components/filter-data/filter-data.js";
 import "../../demo/js/components/filter-panel/filter-panel.js";
+import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
 
 describe("FilterPanel", () => {
   let panel;
@@ -119,10 +120,10 @@ describe("FilterPanel", () => {
 
   it("updates the result count through its public API", () => {
     panel.initialize();
-    panel.setResultCount(12, 153);
+    panel.setResultCount(12, DATASET_ASSERTIONS.pitCount);
 
     expect(panel.querySelector("#filter-results").textContent).toBe(
-      "12 of 153 pits",
+      `12 of ${DATASET_ASSERTIONS.pitCount} pits`,
     );
   });
 
