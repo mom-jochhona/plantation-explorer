@@ -1,6 +1,7 @@
-import { createUrlState } from "./utils/url-state.js";
-import { createRouter } from "./utils/router.js";
-import { getInternalNavigationUrl } from "./utils/internal-navigation.js";
+import {
+  createNavigation,
+  NAVIGATION_EVENT,
+} from "./utils/navigation/navigation.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { SEARCH_PARAM_NAMES } from "./constants/search-params.js";
 
@@ -16,7 +17,6 @@ export function initializeApp({
   pitModalConfig = {},
   initializePitFilteringFn = initializePitFiltering,
   getFiltersFn = getFilters,
-  createUrlStateFn = createUrlState,
 } = {}) {
   if (!root?.ownerDocument) {
     throw new TypeError("initializeApp requires a root element.");
@@ -25,9 +25,9 @@ export function initializeApp({
   const documentRef = root.ownerDocument;
   const applyFilters = initializePitFilteringFn(pitData);
   const allFilters = getFiltersFn(pitData);
-  const urlState = createUrlStateFn({
-    location: windowRef.location,
-    history: windowRef.history,
+  const navigation = createNavigation({
+    root: documentRef,
+    windowRef,
   });
 
   const filterPanel = root.querySelector("filter-panel");
@@ -99,19 +99,6 @@ export function initializeApp({
     updateVisiblePitCount();
   }
 
-  function navigateTo(path, searchParams = {}) {
-    const url = new URL(path, windowRef.location.href);
-
-    for (const [name, value] of Object.entries(searchParams)) {
-      if (value !== "" && value != null) url.searchParams.set(name, value);
-    }
-
-    const historyState = { ...windowRef.history.state };
-    delete historyState[MODAL_HISTORY_KEY];
-    windowRef.history.pushState(historyState, "", url);
-    handleFilterChange(getFiltersFromUrl(url), { updateUrl: false });
-  }
-
   const pitModalElement = documentRef.querySelector("pit-modal");
   const backgroundElements = [
     ...[...documentRef.body.children].filter(
@@ -129,38 +116,34 @@ export function initializeApp({
       imageBaseUrl: pitModalConfig.imageBaseUrl ?? imageBaseUrl,
     },
     onPitNavigate: (pit) => {
-      urlState.setParam(SEARCH_PARAM_NAMES.PIT_ID, pit.id);
+      navigation.updateSearchParams(
+        { [SEARCH_PARAM_NAMES.PIT_ID]: pit.id },
+        { history: "replace" },
+      );
     },
     onClose: () => {
       if (windowRef.history.state?.[MODAL_HISTORY_KEY]) {
-        windowRef.history.back();
+        navigation.back();
         return true;
       }
 
-      urlState.setParam(SEARCH_PARAM_NAMES.PIT_ID, "");
+      navigation.updateSearchParams(
+        { [SEARCH_PARAM_NAMES.PIT_ID]: null },
+        { history: "replace" },
+      );
       return false;
     },
-    resetUrl: (path) => urlState.resetUrl(path),
     getPurposeUrl: (purpose) => {
-      const url = urlState.resetUrl(windowRef.location.pathname);
+      const url = new URL(windowRef.location.pathname, windowRef.location.href);
       url.searchParams.set(SEARCH_PARAM_NAMES.PURPOSE, purpose);
       return url;
-    },
-    getPurposeNavigationUrl: (event, context) =>
-      getInternalNavigationUrl(event, context),
-    navigateTo,
-  });
-
-  const router = createRouter({
-    root: documentRef,
-    location: windowRef.location,
-    onNavigate: (url) => {
-      navigateTo(url.pathname, Object.fromEntries(url.searchParams));
     },
   });
 
   function openPitFromUrl() {
-    const pitId = urlState.getParam(SEARCH_PARAM_NAMES.PIT_ID);
+    const pitId = navigation
+      .getUrl()
+      .searchParams.get(SEARCH_PARAM_NAMES.PIT_ID);
     const index = pitData.findIndex(
       (pit) => pit.id === pitId && pit.isVisibleOnMap !== false,
     );
@@ -178,71 +161,80 @@ export function initializeApp({
       const pit = pitData[index];
       if (!pit) return;
 
-      urlState.setParam(SEARCH_PARAM_NAMES.PIT_ID, pit.id, {
-        method: "pushState",
-        state: {
-          ...windowRef.history.state,
-          [MODAL_HISTORY_KEY]: true,
+      navigation.updateSearchParams(
+        { [SEARCH_PARAM_NAMES.PIT_ID]: pit.id },
+        {
+          history: "push",
+          state: { ...windowRef.history.state, [MODAL_HISTORY_KEY]: true },
         },
-      });
-      pitModal.open(index);
+      );
     },
   });
 
   function handleFilterChange(nextFilters, { updateUrl = true } = {}) {
     filters = { ...filters, ...nextFilters };
-    refreshFilterState();
 
     if (updateUrl) {
-      urlState.replaceParams(
+      navigation.updateSearchParams(
         Object.fromEntries(
           Object.entries(filters).map(([key, value]) => [
             SEARCH_PARAM_NAMES[key.toUpperCase()],
-            value,
+            value || null,
           ]),
         ),
+        { history: "replace" },
       );
     }
 
-    root.updatePits(pitData);
+    if (!updateUrl) {
+      refreshFilterState();
+      root.updatePits(pitData);
+    }
   }
 
   function handleClearFilters() {
     handleFilterChange({ status: "", name: "", type: "", purpose: "" });
   }
 
-  function handlePopState() {
-    filters = getFiltersFromUrl(new URL(windowRef.location.href));
+  function handleNavigation(event) {
+    const { url } = event.detail;
+    filters = getFiltersFromUrl(url);
     refreshFilterState();
-    root.updatePits(pitData);
 
-    const pitId = urlState.getParam(SEARCH_PARAM_NAMES.PIT_ID);
+    const pitId = url.searchParams.get(SEARCH_PARAM_NAMES.PIT_ID);
+    let restoreFocus = false;
+
     if (!pitId) {
       pitModal.close();
-      pitModal.restoreFocus();
-      return;
+      restoreFocus = true;
+    } else {
+      const index = pitData.findIndex(
+        (pit) => pit.id === pitId && pit.isVisibleOnMap !== false,
+      );
+
+      if (index !== -1) {
+        pitModal.open(index);
+      } else {
+        pitModal.close();
+        restoreFocus = true;
+      }
     }
 
-    const index = pitData.findIndex(
-      (pit) => pit.id === pitId && pit.isVisibleOnMap !== false,
-    );
+    root.updatePits(pitData);
 
-    if (index !== -1) {
-      pitModal.open(index);
-    } else {
-      pitModal.close();
+    if (restoreFocus) {
       pitModal.restoreFocus();
     }
   }
 
-  windowRef.addEventListener("popstate", handlePopState);
+  windowRef.addEventListener(NAVIGATION_EVENT, handleNavigation);
 
   openPitFromUrl();
 
   return {
     destroy() {
-      windowRef.removeEventListener("popstate", handlePopState);
-      router.destroy();
+      windowRef.removeEventListener(NAVIGATION_EVENT, handleNavigation);
+      navigation.destroy();
       filterPanel.destroy();
       root.destroy();
       pitModal.destroy();

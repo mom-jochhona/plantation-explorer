@@ -32,20 +32,14 @@ describe("PitModal", () => {
   let background;
   let onClose;
   let onPitNavigate;
-  let navigateTo;
-  let resetUrl;
   let getPurposeUrl;
-  let getPurposeNavigationUrl;
 
   function initialize(options = {}) {
     return modal.initialize({
       root: document,
       pits,
       backgroundElements: [background],
-      resetUrl,
       getPurposeUrl,
-      getPurposeNavigationUrl,
-      navigateTo,
       onClose,
       onPitNavigate,
       ...options,
@@ -70,15 +64,8 @@ describe("PitModal", () => {
 
     onClose = vi.fn();
     onPitNavigate = vi.fn();
-    navigateTo = vi.fn();
-    resetUrl = (path) => new URL(path, window.location.href);
-    getPurposeNavigationUrl = (event, { root, location }) => {
-      const link = event.target?.closest?.("a[data-router-link]");
-      if (!link || !root.contains(link)) return null;
-      return new URL(link.getAttribute("href"), location.href);
-    };
     getPurposeUrl = (purpose) => {
-      const url = resetUrl(window.location.pathname);
+      const url = new URL(window.location.pathname, window.location.href);
       url.searchParams.set("purpose", purpose);
       return url;
     };
@@ -121,14 +108,11 @@ describe("PitModal", () => {
       );
     });
 
-    it("requires a pits array and navigation callbacks", () => {
+    it("requires a pits array and purpose URL callback", () => {
       // initialize() supplies root: document; these options only override
       // the specific fields being validated below.
       expect(() => initialize({ pits: null })).toThrow(
         "Pit modal initialization requires a pits array.",
-      );
-      expect(() => initialize({ resetUrl: null })).toThrow(
-        "Pit modal initialization requires resetUrl and navigateTo functions.",
       );
       expect(() => initialize({ getPurposeUrl: null })).toThrow(
         "Pit modal initialization requires a getPurposeUrl function.",
@@ -541,19 +525,9 @@ describe("PitModal", () => {
       expect(links).toHaveLength(2);
       expect(links[0].textContent).toBe("Shade");
       expect(links[0].dataset.purpose).toBe("Shade");
+      expect(links[0].hasAttribute("data-internal-navigation")).toBe(true);
       expect(new URL(links[0].href).searchParams.get("purpose")).toBe("Shade");
       expect(links[1].textContent).toBe("Timber");
-    });
-
-    it("closes and navigates when a purpose link is clicked", () => {
-      initialize();
-      modal.open(0);
-
-      element("pit-purposes").querySelector("a").click();
-
-      expect(modal.classList.contains("is-open")).toBe(false);
-      expect(onClose).not.toHaveBeenCalled();
-      expect(navigateTo).toHaveBeenCalledWith("/", { purpose: "Shade" });
     });
 
     it("hides the purpose list when the selected pit has no purposes", () => {
