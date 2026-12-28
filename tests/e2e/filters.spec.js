@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -26,10 +27,12 @@ test("initializes the filter controls and displays the total pit count", async (
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "153 of 153 pits",
+    `${DATASET_ASSERTIONS.pitCount} of ${DATASET_ASSERTIONS.pitCount} pits`,
   );
   await expect(page.locator('[data-test="filter-results"]')).toHaveCount(1);
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(153);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(
+    DATASET_ASSERTIONS.pitCount,
+  );
 });
 
 test("filtering updates the result count and visible map markers", async ({
@@ -41,9 +44,11 @@ test("filtering updates the result count and visible map markers", async ({
     .selectOption("weak");
 
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "1 of 153 pits",
+    `${DATASET_ASSERTIONS.statusCounts.weak} of ${DATASET_ASSERTIONS.pitCount} pits`,
   );
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(1);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(
+    DATASET_ASSERTIONS.statusCounts.weak,
+  );
   await expect(
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("weak");
@@ -74,7 +79,7 @@ test("filters pits by plantation date and restores the filter from the URL", asy
   await expect(page).toHaveURL(/plantationDate=20251225/);
   await expect(plantationDateFilter).toHaveValue("20251225");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    /\d+ of 153 pits/,
+    new RegExp(`\\d+ of ${DATASET_ASSERTIONS.pitCount} pits`),
   );
 
   await page.goto("/?plantationDate=20251225");
@@ -97,9 +102,11 @@ test("clears active filters and restores all map markers", async ({ page }) => {
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "153 of 153 pits",
+    `${DATASET_ASSERTIONS.pitCount} of ${DATASET_ASSERTIONS.pitCount} pits`,
   );
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(153);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(
+    DATASET_ASSERTIONS.pitCount,
+  );
   await expect(page.locator('[data-test="clear-filters"]')).toBeHidden();
 });
 
@@ -202,9 +209,11 @@ test("restores valid filters from the initial URL", async ({ page }) => {
     page.locator('[data-test="filter-status"] [data-test="filter-select"]'),
   ).toHaveValue("weak");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "1 of 153 pits",
+    `${DATASET_ASSERTIONS.statusCounts.weak} of ${DATASET_ASSERTIONS.pitCount} pits`,
   );
-  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(1);
+  await expect(page.locator('[data-test="pit-marker"]')).toHaveCount(
+    DATASET_ASSERTIONS.statusCounts.weak,
+  );
 });
 
 test("ignores invalid filter values in the initial URL", async ({ page }) => {
@@ -217,7 +226,7 @@ test("ignores invalid filter values in the initial URL", async ({ page }) => {
     page.locator('[data-test="filter-species"] [data-test="filter-select"]'),
   ).toHaveValue("");
   await expect(page.locator('[data-test="filter-results"]')).toHaveText(
-    "153 of 153 pits",
+    `${DATASET_ASSERTIONS.pitCount} of ${DATASET_ASSERTIONS.pitCount} pits`,
   );
 });
 
