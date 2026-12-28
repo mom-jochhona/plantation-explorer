@@ -21,6 +21,7 @@ function createPits() {
       name: { common: "Mango" },
       type: TYPE.BIG_TREE,
       purposes: ["Fruit", "Shade"],
+      plantationDate: "20240909",
     },
     {
       id: "PIT-2",
@@ -28,6 +29,7 @@ function createPits() {
       name: { common: "Mango" },
       type: TYPE.SMALL_TREE,
       purposes: ["Fruit"],
+      plantationDate: "20251225",
     },
     {
       id: "PIT-3",
@@ -35,15 +37,49 @@ function createPits() {
       name: { common: "Guava" },
       type: TYPE.BIG_TREE,
       purposes: ["Ornamental"],
+      plantationDate: "20260826",
     },
     {
       id: "PIT-4",
       status: STATUS.EMPTY,
       type: TYPE.GROUND_COVER,
       purposes: [],
+      plantationDate: "20260826",
     },
   ];
 }
+
+function getLegacyFilters(pits, filters = {}) {
+  const { statuses, names, types, purposes } = getFilters(pits, filters);
+  return { statuses, names, types, purposes };
+}
+
+test("returns unique plantation dates in chronological order", () => {
+  assert.deepEqual(getFilters(createPits()).plantationDates, [
+    "20240909",
+    "20251225",
+    "20260826",
+  ]);
+});
+
+test("derives plantation date options from other active filters", () => {
+  assert.deepEqual(
+    getFilters(createPits(), { status: STATUS.WEAK }).plantationDates,
+    ["20251225"],
+  );
+});
+
+test("filters pits by plantation date", () => {
+  const pits = createPits();
+  const applyFilters = initializePitFiltering(pits);
+
+  applyFilters({ plantationDate: "20251225" });
+
+  assert.deepEqual(
+    pits.filter((pit) => pit.isVisibleOnMap).map((pit) => pit.id),
+    ["PIT-2"],
+  );
+});
 
 test("initializes all pits as visible on the map", () => {
   const pits = createPits();
@@ -54,7 +90,7 @@ test("initializes all pits as visible on the map", () => {
 });
 
 test("returns all unique filter options without active filters", () => {
-  assert.deepEqual(getFilters(createPits()), {
+  assert.deepEqual(getLegacyFilters(createPits()), {
     statuses: ["empty", "healthy", "weak"],
     names: ["Guava", "Mango"],
     types: ["Big Tree", "Ground Cover", "Small Tree"],
@@ -64,7 +100,7 @@ test("returns all unique filter options without active filters", () => {
 
 test("derives status options from active name and type filters", () => {
   assert.deepEqual(
-    getFilters(createPits(), { name: "Mango", type: TYPE.BIG_TREE }),
+    getLegacyFilters(createPits(), { name: "Mango", type: TYPE.BIG_TREE }),
     {
       statuses: [STATUS.HEALTHY],
       names: ["Guava", "Mango"],
@@ -76,7 +112,7 @@ test("derives status options from active name and type filters", () => {
 
 test("derives name options from active status and type filters", () => {
   assert.deepEqual(
-    getFilters(createPits(), {
+    getLegacyFilters(createPits(), {
       status: STATUS.HEALTHY,
       type: TYPE.BIG_TREE,
     }),
@@ -91,7 +127,7 @@ test("derives name options from active status and type filters", () => {
 
 test("derives type options from active status and name filters", () => {
   assert.deepEqual(
-    getFilters(createPits(), { status: STATUS.WEAK, name: "Mango" }),
+    getLegacyFilters(createPits(), { status: STATUS.WEAK, name: "Mango" }),
     {
       statuses: [STATUS.HEALTHY, STATUS.WEAK],
       names: ["Mango"],
@@ -103,7 +139,7 @@ test("derives type options from active status and name filters", () => {
 
 test("derives each filter's options using all other active filters", () => {
   assert.deepEqual(
-    getFilters(createPits(), {
+    getLegacyFilters(createPits(), {
       status: STATUS.HEALTHY,
       name: "Mango",
       type: TYPE.BIG_TREE,
@@ -159,7 +195,7 @@ test("filters pits by purpose", () => {
 
 test("derives purpose options from the other active filters", () => {
   assert.deepEqual(
-    getFilters(createPits(), {
+    getLegacyFilters(createPits(), {
       status: STATUS.HEALTHY,
       name: "Mango",
       type: TYPE.BIG_TREE,
@@ -171,7 +207,7 @@ test("derives purpose options from the other active filters", () => {
 
 test("keeps each filter's options independent of its active value", () => {
   assert.deepEqual(
-    getFilters(createPits(), {
+    getLegacyFilters(createPits(), {
       status: STATUS.HEALTHY,
       name: "Mango",
       type: TYPE.BIG_TREE,

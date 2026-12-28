@@ -54,6 +54,38 @@ test("filtering updates the result count and visible map markers", async ({
   await expect(page.locator('[data-test="clear-filters"]')).toBeVisible();
 });
 
+test("filters pits by plantation date and restores the filter from the URL", async ({
+  page,
+}) => {
+  await page.locator('[data-test="filters-toggle"]').click();
+
+  const plantationDateFilter = page.locator(
+    '[data-test="filter-plantation-date"] [data-test="filter-select"]',
+  );
+
+  await expect(
+    plantationDateFilter.locator(
+      '[data-test="filter-option"][value="20251225"]',
+    ),
+  ).toHaveText("Dec 25, 2025");
+
+  await plantationDateFilter.selectOption("20251225");
+
+  await expect(page).toHaveURL(/plantationDate=20251225/);
+  await expect(plantationDateFilter).toHaveValue("20251225");
+  await expect(page.locator('[data-test="filter-results"]')).toHaveText(
+    /\d+ of 153 pits/,
+  );
+
+  await page.goto("/?plantationDate=20251225");
+
+  await expect(
+    page.locator(
+      '[data-test="filter-plantation-date"] [data-test="filter-select"]',
+    ),
+  ).toHaveValue("20251225");
+});
+
 test("clears active filters and restores all map markers", async ({ page }) => {
   await page.locator('[data-test="filters-toggle"]').click();
   await page

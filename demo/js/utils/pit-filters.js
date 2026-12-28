@@ -23,6 +23,12 @@ const FILTER_DEFINITIONS = [
     matches: (pit, value) => pit.purposes?.includes(value),
     getValues: (pit) => pit.purposes ?? [],
   },
+  {
+    key: "plantationDate",
+    optionsKey: "plantationDates",
+    matches: (pit, value) => pit.plantationDate === value,
+    getValues: (pit) => [pit.plantationDate],
+  },
 ];
 
 function matchesFilters(pit, filters, excludedFilter = null) {

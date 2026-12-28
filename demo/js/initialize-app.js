@@ -4,6 +4,7 @@ import {
 } from "./utils/navigation/navigation.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { SEARCH_PARAM_NAMES } from "./constants/search-params.js";
+import { getDate } from "../../lib/utils/utils.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
 
@@ -46,6 +47,11 @@ export function initializeApp({
       purpose: allFilters.purposes.includes(filters.purpose)
         ? filters.purpose
         : "",
+      plantationDate: allFilters.plantationDates.includes(
+        filters.plantationDate,
+      )
+        ? filters.plantationDate
+        : "",
     };
   }
 
@@ -55,13 +61,18 @@ export function initializeApp({
       name: url.searchParams.get(SEARCH_PARAM_NAMES.NAME) ?? "",
       type: url.searchParams.get(SEARCH_PARAM_NAMES.TYPE) ?? "",
       purpose: url.searchParams.get(SEARCH_PARAM_NAMES.PURPOSE) ?? "",
+      plantationDate:
+        url.searchParams.get(SEARCH_PARAM_NAMES.PLANTATION_DATE) ?? "",
     });
   }
 
   let filters = getFiltersFromUrl(new URL(windowRef.location.href));
 
   function updateFilterOptions() {
-    const { statuses, names, types, purposes } = getFiltersFn(pitData, filters);
+    const { statuses, names, types, purposes, plantationDates } = getFiltersFn(
+      pitData,
+      filters,
+    );
 
     filterPanel.setFilterOptions({
       status: [
@@ -82,6 +93,13 @@ export function initializeApp({
       purpose: [
         { value: "", label: "All purposes" },
         ...purposes.map((value) => ({ value, label: value })),
+      ],
+      plantationDate: [
+        { value: "", label: "All plantation dates" },
+        ...plantationDates.map((value) => ({
+          value,
+          label: getDate(value),
+        })),
       ],
     });
 
@@ -178,7 +196,9 @@ export function initializeApp({
       navigation.updateSearchParams(
         Object.fromEntries(
           Object.entries(filters).map(([key, value]) => [
-            SEARCH_PARAM_NAMES[key.toUpperCase()],
+            SEARCH_PARAM_NAMES[
+              key.replace(/[A-Z]/g, (letter) => `_${letter}`).toUpperCase()
+            ],
             value || null,
           ]),
         ),
@@ -193,7 +213,13 @@ export function initializeApp({
   }
 
   function handleClearFilters() {
-    handleFilterChange({ status: "", name: "", type: "", purpose: "" });
+    handleFilterChange({
+      status: "",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "",
+    });
   }
 
   function handleNavigation(event) {
