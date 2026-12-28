@@ -1,36 +1,35 @@
 # Plantation data contract
 
-This document defines the source-independent pit record consumed by the reusable map and pit-modal components. It describes the canonical data shape, field requirements, supported values, and photograph conventions.
+This document defines the source-independent pit record consumed by the reusable plantation map components. It describes the canonical data shape, field requirements, validation boundary, and photograph conventions.
 
-The plantation model is intentional: consumers supply plantation pits using this shape, regardless of where their data originates. It is not a generic map-marker API.
+The model represents plantation pits, not generic map markers. A consumer can obtain records from any source, normalize them to this shape, and pass them to the library.
 
 ## Contents
 
-- [Sources of truth](#sources-of-truth)
+- [Ownership and sources of truth](#ownership-and-sources-of-truth)
 - [Pit record](#pit-record)
-  - [Field reference](#field-reference)
-- [Allowed values](#allowed-values)
-  - [Status](#status)
-  - [Plant types](#plant-types)
-  - [Purposes](#purposes)
-- [Historical observations](#historical-observations)
+- [Field reference](#field-reference)
+- [Values and application-specific rules](#values-and-application-specific-rules)
+- [Plantation dates](#plantation-dates)
 - [Photograph contract](#photograph-contract)
 - [Runtime-only visibility](#runtime-only-visibility)
+- [Historical observations](#historical-observations)
 - [Data-source independence](#data-source-independence)
-- [Validation and dataset-specific assertions](#validation-and-dataset-specific-assertions)
+- [Validation](#validation)
 
-## Sources of truth
+## Ownership and sources of truth
 
-- `lib/data/schema.js` defines the canonical pit record fields and structural validation rules.
-- `lib/data/validate-pits.js` validates records against the shared structural schema.
-- The demo owns its source data, source-specific transformation, and dataset-specific assertions.
-- `demo/js/pits.js` and `demo/js/observations.js` are generated runtime data modules. Do not edit them directly.
+- `lib/data/schema.js` defines the shared pit record structure.
+- `lib/data/validate-pits.js` implements structural validation.
+- `lib/data/index.js` exports `schema` and `validatePits()` from the data-only entry point.
+- The demo owns its CSV files, parsing/normalization adapters, dataset assertions, and additional validation rules.
+- `demo/js/pits.js` and `demo/js/observations.js` are generated runtime modules. Do not edit them directly.
 
-The schema defines only the shared record structure. Status, type, and purpose values belong to each consuming application; the values documented here describe this demo. The demo owns its dataset-specific assertions under `demo/data/` and its marker colours in `demo/js/config.js`.
+The shared schema intentionally does not prescribe a consumer's status, type, or purpose vocabulary. Values described below are the current demo's values and conventions.
 
 ## Pit record
 
-A pit is a single planting location. The map and modal receive an array of pit records.
+A pit is one planting location. The map receives an array of records:
 
 ```js
 const pit = {
@@ -55,47 +54,49 @@ const pit = {
 };
 ```
 
-### Field reference
+The `coordinates` values are positions in the plantation SVG's coordinate system, not geographic latitude and longitude.
 
-| Field               | Type          | Requirement                                                                   | Meaning and use                                                                                          |
-| ------------------- | ------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `id`                | string        | Required; unique within the collection                                        | Stable pit identifier. Used in marker labels, modal details, URLs, and photograph naming.                |
-| `coordinates`       | object        | Required                                                                      | Position in the plantation SVG's coordinate system, not latitude/longitude.                              |
-| `coordinates.x`     | finite number | Required                                                                      | Horizontal SVG coordinate.                                                                               |
-| `coordinates.y`     | finite number | Required                                                                      | Vertical SVG coordinate.                                                                                 |
-| `status`            | string        | Required                                                                      | Plant/pit status. Drives the marker's base style and is used by the status filter.                       |
-| `location`          | object        | Required                                                                      | Human-readable plantation location.                                                                      |
-| `location.section`  | string        | Required                                                                      | Section or row label, such as `R1` or `AVENUE`.                                                          |
-| `location.position` | integer       | Required                                                                      | Position within the section. Displayed with the section in the modal.                                    |
-| `photos`            | string array  | Required; may be empty                                                        | Photograph filenames/relative paths, in display order. The modal uses them to build image URLs.          |
-| `plantationDate`    | string        | Required by the current schema; may be empty                                  | Planting date in `YYYYMMDD` form. Used with the date encoded in a photo filename to calculate plant age. |
-| `name`              | object        | Optional in the shared schema; the demo requires it except for `empty` status | Plant identity.                                                                                          |
-| `name.common`       | string        | Required when `name` is present                                               | Common/display name; used by map labels, name filtering, and modal/photo alternative text.               |
-| `name.scientific`   | string        | Required when `name` is present                                               | Scientific name.                                                                                         |
-| `type`              | string        | Required                                                                      | Plant growth/form category; used by the type filter.                                                     |
-| `purposes`          | string array  | Required; may be empty                                                        | One or more planting purposes; used by the purpose filter and shown as links in the modal.               |
+## Field reference
 
-The structural validator rejects unknown pit fields and unknown nested properties in `coordinates`, `location`, and `name`. Treat additions or renames as schema changes: update the schema, any affected data-source adapters, consumers, tests, and this document together.
+| Field | Type | Requirement | Meaning |
+| --- | --- | --- | --- |
+| `id` | string | Required, non-empty, unique within the array | Stable pit identifier used by markers, modal details, and application URLs. |
+| `coordinates` | object | Required | Position in the SVG coordinate system. |
+| `coordinates.x` | finite number | Required | Horizontal SVG coordinate. |
+| `coordinates.y` | finite number | Required | Vertical SVG coordinate. |
+| `photos` | string array | Required; may be empty | Photograph filenames or relative paths, in display/navigation order. |
+| `status` | string | Required | Consumer-defined pit status; used by the demo's status filter and marker styling. |
+| `location` | object | Required | Human-readable plantation location. |
+| `location.section` | string | Required | Section or row label, e.g. `R1` or `AVENUE`. |
+| `location.position` | integer | Required | Position within the section. |
+| `plantationDate` | string | Required; empty string is allowed by the schema | Planting date. The demo convention is `YYYYMMDD`; used for the date filter and plant-age calculation. |
+| `type` | string | Required | Consumer-defined plant growth/form category. |
+| `purposes` | string array | Required; may be empty | Planting purposes. |
+| `name` | object | Optional in the shared schema | Plant identity. The demo requires it for non-empty pits. |
+| `name.common` | string | Required when `name` is present | Common/display name. |
+| `name.scientific` | string | Required when `name` is present | Scientific name. |
 
-## Allowed values
+The schema rejects unknown top-level pit fields and unknown nested properties in `coordinates`, `location`, and `name`. The `name` object is optional, but if present it must contain both string fields.
 
-### Status
+## Values and application-specific rules
 
-The demo currently uses these values:
+The shared schema validates types and structure. It does not constrain the values of `status`, `type`, or `purposes` to the demo's lists.
 
-| Value     | Meaning                                      |
-| --------- | -------------------------------------------- |
-| `healthy` | Healthy plant.                               |
-| `weak`    | Plant requiring attention.                   |
-| `empty`   | Planting location currently without a plant. |
+### Demo statuses
 
-Applications may pass an optional `pitRenderingSpec` object to map initialization to define SVG `fill` and `stroke` values for the statuses they use. The library does not provide default status colours; statuses without a supplied style use the SVG presentation defaults.
+The demo currently uses:
 
-An `empty` pit must not have a `name` property. The demo validator requires `type`, `purposes`, and `plantationDate` for empty pits; it uses `Unknown`, an empty array, and an empty string respectively when there is no applicable value. The reusable library schema does not impose this status-dependent rule.
+| Value | Meaning |
+| --- | --- |
+| `healthy` | Healthy plant. |
+| `weak` | Plant requiring attention. |
+| `empty` | Planting location currently without a plant. |
 
-### Plant types
+The demo requires a name for `healthy` and `weak` pits and prohibits the `name` property on `empty` pits. These are demo validation rules, not shared schema rules.
 
-The demo currently uses these values:
+The consumer supplies marker styling through `pitRenderingSpec` when initializing the map. Each status style may specify SVG `fill` and `stroke` values. The library does not assign semantic colors to status strings.
+
+### Demo plant types
 
 - `Big Tree`
 - `Medium Tree`
@@ -105,9 +106,7 @@ The demo currently uses these values:
 - `Palm`
 - `Unknown`
 
-### Purposes
-
-The demo currently uses these values:
+### Demo purposes
 
 - `Flower (Showy)`
 - `Flower (Fragrant)`
@@ -121,13 +120,57 @@ The demo currently uses these values:
 - `Biodiversity`
 - `Medicinal`
 
-These are demo-specific, exact, case-sensitive values. Other applications may supply their own strings; the library treats them as data and does not validate them against this list.
+These values are exact and case-sensitive in the demo. Other consumers may use their own values; the library treats them as data.
+
+## Plantation dates
+
+The shared schema represents `plantationDate` as a string and allows an empty string. The demo uses the eight-digit `YYYYMMDD` convention, for example `20240909`.
+
+The demo currently:
+
+- Offers distinct non-empty planting dates as filter options.
+- Sorts the fixed-width date strings chronologically.
+- Displays date filter labels using the shared `getDate()` formatter while retaining the raw string as the filter/URL value.
+- Uses `plantationDate` with the date encoded in a photograph filename to calculate plant age.
+
+The shared `validatePits()` validator checks only that `plantationDate` is a string. The demo's pit validator does not currently enforce its format or calendar validity. Producers should therefore supply valid `YYYYMMDD` dates or an empty string when no date is available.
+
+## Photograph contract
+
+- `photos` contains filenames or relative paths, not complete URLs.
+- The photo viewer joins each value to the configured `imageBaseUrl`.
+- The demo filename convention is `<pit-id>_<YYYYMMDD>.<extension>`, e.g. `R1-1_20261123.webp`.
+- The photo viewer extracts the date segment to display the photograph date and calculate plant age from `plantationDate`.
+- The viewer preserves the array order; it does not sort photographs. Supply the desired navigation order in the array.
+- Use an empty array when a pit has no photographs.
+
+The shared schema validates that `photos` is an array of strings. It does not validate filename structure, file existence, or URL reachability.
+
+## Runtime-only visibility
+
+`isVisibleOnMap` is not part of the persisted pit record. Do not include it in source data or generated records.
+
+The demo's filtering layer adds this boolean at runtime:
+
+- `true`: the pit is included in map rendering and eligible pit navigation.
+- `false`: the pit is excluded from map rendering and previous/next pit navigation.
+
+The library treats a pit as visible unless `isVisibleOnMap === false`. The shared validator rejects this property in source records because it is outside the persisted schema.
 
 ## Historical observations
 
-The demo stores historical observations separately from pit records in `demo/data/observations.csv`. Each record contains `plantId`, `date`, `type`, and `note`. The generator exports these records from `demo/js/observations.js` and passes them alongside `pits` to the demo component configuration. The library retains the array in its resolved configuration but does not consume observations yet; this is a data-generation and pass-through change only.
+Historical observations are a separate demo dataset, not part of the pit record or the library's current public data contract.
 
-The demo accepts these exact, case-sensitive observation `type` values:
+The demo stores them in `demo/data/observations.csv`, with these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `plantId` | Non-empty pit ID that must reference an existing pit. |
+| `date` | Valid calendar date in `YYYYMMDD` format. |
+| `type` | Observation category from the demo vocabulary. |
+| `note` | String note; an empty string is allowed. |
+
+The demo's exact, case-sensitive observation types are maintained in `scripts/data/observation-types.js`:
 
 - `health` — General plant health assessment.
 - `water` — Watering activity or water-related issue.
@@ -138,45 +181,36 @@ The demo accepts these exact, case-sensitive observation `type` values:
 - `flower` — Flowering observation.
 - `fruit` — Fruit development or harvest.
 - `damage` — Physical or environmental damage.
-- `other` — Observation that does not fit another category.
+- `other` — Observation outside the other categories.
 
-These values describe observation categories, not pit statuses such as `healthy`, `weak`, or `empty`. The vocabulary is maintained in `scripts/data/observation-types.js` and validated during generation. It is demo-specific and is not part of the reusable library schema.
-
-## Photograph contract
-
-- `photos` contains filenames or relative paths, not full URLs.
-- The modal joins each value to the configured `imageBaseUrl`.
-- The demo's current filename convention is `<pit-id>_<YYYYMMDD>.<extension>`, for example `R1-1_20261123.webp`.
-- The modal extracts the date from the filename's second underscore-separated segment and uses it to display the photograph date and calculate plant age from `plantationDate`.
-- Keep photographs in chronological order if that is the desired navigation order; the modal preserves the array order and does not sort it.
-- A pit with no photographs uses an empty array. A missing or empty photo list is also tolerated by the modal at runtime, but the persisted schema requires the array.
-
-## Runtime-only visibility
-
-`isVisibleOnMap` is not part of the persisted pit record and must not be included in persisted source records or generated data. The demo's filtering layer adds this boolean to each pit at runtime:
-
-- `true`: include the pit in map rendering and pit navigation.
-- `false`: omit it from the map and skip it during previous/next pit navigation.
-
-The library treats a pit as visible unless `isVisibleOnMap === false` when rendering map markers and navigating between pits. The data validator rejects this runtime property in source records because it is deliberately outside the persisted schema.
+The demo generator exports observations to `demo/js/observations.js` and the demo entry point passes them to its application initialization. The reusable library does not currently consume or expose an observations API.
 
 ## Data-source independence
 
-The pit record is the library's data contract, not a description of any particular storage format or provider.
+The pit record is independent of any storage provider or file format.
 
-- A consumer may obtain plantation data from a file, database, API, spreadsheet, or another system.
-- A source-specific adapter is responsible for reading that source and mapping its records into the pit shape defined in this document.
-- Pass the normalized pit objects to the library. The library does not fetch, parse, or interpret a consumer's original data source.
-- Keep source-specific fields and metadata outside the canonical record unless they are deliberately added to the shared schema.
+- A consumer may obtain data from a database, API, spreadsheet, file, or another system.
+- A source-specific adapter is responsible for reading and mapping that source into the pit record defined here.
+- Pass normalized pit objects to the library; the library does not fetch, parse, authenticate against, or persist the consumer's source.
+- Keep source-only fields and metadata outside the canonical record unless they are deliberately added to the shared schema.
 
-This boundary allows the same library components and validation rules to work with different data sources without coupling the library to a particular provider or format.
+This keeps the rendering components independent of a particular backend and allows multiple applications to reuse the same library.
 
-## Validation and dataset-specific assertions
+## Validation
 
-Run the demo's data validation and generation commands after changing its source dataset. The demo validator applies the library structural schema, then adds demo-specific status/name rules and dataset assertions. The source-to-runtime generation steps are documented in the [developer guide](developer-guide.md).
+Use the public data-only entry point:
 
-The demo validator additionally checks that the demo dataset contains exactly 152 pits, including 10 empty pits and 1 weak pit. These assertions live in `demo/data/dataset-assertions.js`; they are not part of the reusable schema and do not constrain consumer datasets. The demo supplies its marker colours through application-level `pitRenderingSpec` configuration in `demo/js/config.js`.
+```js
+import { validatePits } from "plantation-explorer/data";
 
-The demo validator checks the shared field structure and demo-specific status/name rules, but it does not enforce a fixed list of plant types or purposes, a date format for `plantationDate`, or verify that photo filenames contain a valid date. The date format and filename convention above are therefore producer/consumer expectations; malformed dates simply cannot produce a calculated plant age.
+const errors = validatePits(pits);
+if (errors.length) {
+  throw new Error(errors.join("\\n"));
+}
+```
 
-Observation validation also checks that each `plantId` is non-empty and references an existing pit, `date` is a real calendar date in `YYYYMMDD` format, `type` belongs to the supported vocabulary, and `note` is a string (an empty note is allowed). Missing required fields and unexpected fields are rejected. Multiple observations may reference the same pit because the records represent its history.
+`validatePits()` returns an array of error messages. An empty array means the records satisfy the shared structural schema. It checks required fields, value types, finite numeric coordinates, integer location positions, nested object properties, array item types, and missing/duplicate IDs. It rejects unexpected fields.
+
+The demo adds stricter rules in `scripts/data/validate-data.mjs`. These include its status vocabulary, name requirements for non-empty pits, fixed dataset assertions, and observation validation. The demo's fixed record counts and other dataset assertions do not constrain library consumers.
+
+For the demo CSV workflow and commands, see the [developer guide](developer-guide.md#demo-data-workflow).
