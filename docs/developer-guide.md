@@ -1,297 +1,269 @@
 # Developer guide
 
-This document describes how to set up the project, work with its code, run checks, and update the demo data.
-
-## Contents
-
-- [Getting started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Get the source](#get-the-source)
-  - [Install dependencies](#install-dependencies)
-  - [Start the development server](#start-the-development-server)
-- [Repository structure](#repository-structure)
-  - [Library and demo boundaries](#library-and-demo-boundaries)
-  - [Public entry points](#public-entry-points)
-- [Code conventions](#code-conventions)
-  - [CSS](#css)
-  - [JavaScript and components](#javascript-and-components)
-- [Navigation utility](navigation-utility.md)
-- [Tests and checks](#tests-and-checks)
-- [Plantation data workflow](#plantation-data-workflow)
-  - [CSV-to-runtime-data generation](#csv-to-runtime-data-generation)
-  - [Validation commands](#validation-commands)
-- [Photograph workflow](#photograph-workflow)
-- [Continuous integration and deployment](#continuous-integration-and-deployment)
+This guide covers local setup, repository boundaries, component conventions, tests, demo data generation, photograph preparation, and deployment.
 
 ## Getting started
 
 ### Prerequisites
 
-For normal development, install:
+- Git.
+- Node.js `^20.19.0 || >=22.12.0` (as declared in `package.json`).
+- npm.
+- Python 3 and Pillow only if you need the optional photograph optimization script.
 
-- **Git** — to clone the repository and manage branches.
-- **Node.js 20.19+ or 22.12+** — the supported versions are declared in `package.json`.
-- **npm** — included with the Node.js installation.
+### Clone and install
 
-Python 3 and Pillow are optional. They are only needed for the local photograph-optimization workflow described below.
-
-### Get the source
-
-If you plan to contribute changes, fork this repository on GitHub first. Then clone your fork:
+For contributions, fork the repository and clone your fork:
 
 ```bash
 git clone https://github.com/<your-github-username>/plantation-explorer.git
 cd plantation-explorer
 git remote add upstream https://github.com/mom-jochhona/plantation-explorer.git
-```
-
-Replace `<your-github-username>` with your GitHub username. The `origin` remote points to your fork; `upstream` points to the original repository.
-
-If you only want to explore or run the project locally, you can clone the original repository directly instead:
-
-```bash
-git clone https://github.com/mom-jochhona/plantation-explorer.git
-cd plantation-explorer
-```
-
-### Install dependencies
-
-From the repository root, install the exact dependencies recorded in the lockfile:
-
-```bash
 npm ci
 ```
 
-Install the Playwright Chromium browser used by the end-to-end tests:
+To work directly from the upstream repository, clone its URL instead and omit the `upstream` remote step.
+
+Install Chromium for Playwright:
 
 ```bash
 npx playwright install chromium
 ```
 
-### Start the development server
+### Run the demo
 
 ```bash
 npm run dev
 ```
 
-Vite starts the demo development server with hot module replacement. Open the local URL printed in the terminal.
-
-Build and preview the production version with:
+Vite prints the local development URL. Build and preview the production output with:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The production build is written to `dist/`; preview serves it locally (by default at [http://localhost:4173](http://localhost:4173)).
+The build runs the demo data generation and validation pipeline before creating `dist/`.
 
 ## Repository structure
 
-The repository keeps the reusable library, demo application, data tooling, and tests separate.
+The main areas are:
 
 ```text
 .
 ├── demo/
 │   ├── assets/                  # Plantation SVG artwork
-│   ├── css/                     # Demo page styles and demo-only tokens
-│   ├── data/
-│   │   ├── pits.csv             # Editable source of plantation pit records
-│   │   ├── observations.csv      # Editable source of historical observations
-│   │   └── dataset-assertions.js
-│   ├── images/                  # Logos and favicon assets
-│   ├── js/
-│   │   ├── app.js               # Demo application entry point
-│   │   ├── config.js            # Photograph URL and marker styles
-│   │   ├── pits.js              # Generated pit records; do not edit
-│   │   └── observations.js      # Generated observations; do not edit
-│   └── index.html               # Vite application entry point
+│   ├── css/                     # Demo page and layout styles
+│   ├── data/                    # Editable CSV source data and assertions
+│   ├── images/                  # Demo logos and favicon
+│   └── js/
+│       ├── app.js               # Demo entry point
+│       ├── components/          # Demo-owned components, e.g. filter panel
+│       ├── constants/           # Demo URL parameter names
+│       ├── config.js            # Demo image URL and marker styles
+│       ├── initialize-app.js    # Demo orchestration
+│       ├── pits.js              # Generated pit records; do not edit
+│       ├── observations.js      # Generated observations; do not edit
+│       └── utils/               # Demo data filtering and navigation
 ├── docs/
 │   ├── developer-guide.md
 │   ├── navigation-utility.md
 │   └── plantation-data-contract.md
 ├── lib/
-│   ├── assets/                  # Library-owned assets
 │   ├── components/              # Reusable Custom Elements
-│   ├── constants/
-│   ├── data/                    # Public pit schema and validation
-│   ├── styles/                  # Baseline library control styles
+│   ├── data/                    # Public pit schema and validator
+│   ├── styles/
 │   ├── utils/
 │   ├── index.js                 # Public JavaScript entry point
 │   └── style.css                # Public stylesheet entry point
-├── scripts/
-│   ├── data/                    # CSV reading, generation, and validation
-│   └── optimize_images.py       # Optional local photograph optimization
+├── scripts/data/                # Demo CSV parsing, generation, validation
+├── scripts/optimize_images.py   # Optional local photograph optimization
 ├── tests/
+│   ├── components/              # Component behavior tests
 │   ├── e2e/                     # Playwright browser tests
-│   └── integration/             # Component lifecycle tests
-├── .github/workflows/
-│   └── build-deploy.yml
+│   └── unit/                    # Focused unit tests
+├── .github/workflows/           # CI and GitHub Pages deployment
 ├── package.json
 ├── playwright.config.js
-├── vite.config.js
-└── README.md
+├── vitest.config.js
+└── vite.config.js
 ```
 
-### Library and demo boundaries
+## Architecture and ownership
 
-- `lib/` contains reusable components, the plantation data schema, and application-independent utilities.
-- Components are native Custom Elements and use the light DOM, so consumers can style their markup.
-- Component-specific implementation and styles live together.
-- The library must not depend on demo markup, demo data, or page-level layout.
-- The demo consumes the library; the dependency direction is **demo → library**.
-- The consuming page determines available space and page-level placement. The library owns its components' internal arrangement and behaviour.
+### Reusable library (`lib/`)
 
-### Public entry points
+The library provides native Custom Elements and shared data validation. Its public entry points are:
 
-The package entry points are declared in `package.json`:
+- `plantation-explorer` — a wrapper that delegates initialization and pit updates to its direct child `map-component`.
+- `map-component` — renders the supplied SVG and pit markers; handles map interaction and zoom.
+- `filter-data` — a reusable single-select filter control.
+- `pit-modal` — displays pit details and hosts the photo viewer.
+- `photo-viewer` — handles a pit's photograph navigation and loading states.
+- `zoom-control` — reusable zoom buttons.
+- `plantation-explorer/data` — exports the canonical `schema` and `validatePits()`.
+- `plantation-explorer/style.css` — library component and baseline styles.
 
-- `lib/index.js` registers the custom elements and exports the `PlantationExplorer` element, lower-level component APIs, the pit schema, and `validatePits`.
-- `lib/data/index.js` is exposed as the `./data` subpath.
-- `lib/style.css` is exposed as `./style.css` and includes library tokens, utilities, baseline control styles, and component styles.
+The package exports are declared in `package.json`. The package is currently private and is not published to npm.
 
-The demo stylesheet imports the library stylesheet and then adds demo-specific tokens and page styles. Library components must render correctly without the demo stylesheets.
+The library does not fetch or persist consumer data, perform authentication, or implement a consumer's routing. Keep source adapters and application workflows outside `lib/`.
 
-The demo's browser-history and internal-link handling lives in `demo/js/utils/navigation/`. It is application-agnostic and documented separately in the [navigation utility guide](navigation-utility.md). Keep route interpretation and application-specific history state in the demo, not in the utility.
+### Demo application (`demo/`)
+
+The demo owns the page layout, filter panel, source CSV files, CSV-to-runtime adapters, demo-specific validation, URL parameters, browser history, and application orchestration. Its dependency direction is **demo → library**.
+
+The `<plantation-explorer>` wrapper does not create a filter panel or pit modal. The demo places its `<pit-modal>` at body level, outside the explorer wrapper, and initializes it separately. See `demo/js/initialize-app.js` for the complete application integration.
+
+### Component lifecycle
+
+Custom Elements mount their internal structure when connected, but components that need consumer data or callbacks require explicit `initialize(...)` calls after insertion into the document. Do not rely on connection alone to initialize application-specific behavior.
+
+Initialization should validate options, clean up any previous initialized state, and attach listeners with an `AbortController`. The component's `destroy()` method must abort its listeners and clear initialized references/state. Keep component behavior and state inside the component; application code should provide data and callbacks rather than reaching into component internals.
+
+Use `[data-test]` hooks in tests. Keep the library independent of demo selectors, markup, and styles.
 
 ## Code conventions
 
 ### CSS
 
-- Utility classes are wrappers over individual CSS properties and shared values. Avoid component CSS declarations that merely duplicate utility declarations.
-- Retain descriptive component/container classes (for example, `.map-container` or `.filters-container`) as stable hooks for contextual styling and consumer overrides.
-- Use the `--pe-*` namespace for public library customization tokens and `--demo-*` for demo-only tokens.
-- Keep internal sizing and typography scales as implementation details rather than expanding the public customization API without a clear need.
-- Use traditional CSS media queries for responsive changes; do not introduce responsive utility prefixes.
-- Prefer applying responsive changes to the layout-owning container rather than individual descendants.
+- Use `--pe-*` for library customization tokens and `--demo-*` for demo-only tokens.
+- Keep page layout and site branding in demo styles.
+- Components should work without demo stylesheets.
+- Prefer responsive changes on the layout-owning container.
+- Avoid introducing utility-class variants or public customization tokens without a concrete need.
 
-### JavaScript and components
+### JavaScript and data
 
-- Keep the library independent of the demo application.
-- Treat `lib/index.js`, the package exports, and `lib/style.css` as public entry points. Changes to them should be deliberate and reflected in documentation.
-- Keep data structure validation in the shared library schema; keep demo-specific dataset rules in the demo.
-- When changing the data contract, update the schema, CSV reader/generator where applicable, consumers, tests, and [the data contract document](plantation-data-contract.md).
+- Keep the shared record structure in `lib/data/schema.js`.
+- Keep source-specific parsing and demo-only business rules in `scripts/data/` and `demo/data/`.
+- When changing the pit contract, update the schema, adapters, consumers, tests, and [data contract documentation](plantation-data-contract.md).
+- Do not hand-edit generated files `demo/js/pits.js` or `demo/js/observations.js`.
+- Keep navigation generic: the utility manages eligible internal-link clicks and History API operations; the application interprets URLs and application-specific history state. See [navigation utility](navigation-utility.md).
 
 ## Tests and checks
 
-Run the complete automated check suite:
+Run the complete suite:
 
 ```bash
 npm test
 ```
 
-This runs ESLint, Prettier formatting checks, Node.js unit tests, and Playwright browser tests. It does **not** generate or validate plantation data.
+The script runs, in order:
 
-Run either test level independently:
+1. ESLint.
+2. Prettier formatting check.
+3. Node.js unit tests (`node --test`).
+4. Vitest component tests.
+5. Playwright end-to-end tests.
+
+Run an individual test level:
 
 ```bash
 npm run test:unit
+npm run test:component
 npm run test:e2e
 ```
 
-Open the Playwright UI while developing browser tests:
+Run the Playwright UI:
 
 ```bash
 npm run test:e2e:ui
 ```
 
-Run individual checks when needed:
+Run lint and formatting checks independently:
 
 ```bash
 npm run lint
 npm run format:check
 ```
 
-Format supported source files:
+Format supported files with:
 
 ```bash
 npm run format
 ```
 
-Generate the unit-test coverage report:
+Generate unit-test coverage with:
 
 ```bash
-npm run test:coverage
+npm run test:unit:coverage
 ```
 
-Coverage reports are written to `coverage/`.
+The `test:coverage` script is an alias for the unit coverage command. Coverage output is written to `coverage/`.
 
-## Plantation data workflow
+## Demo data workflow
 
-The demo's editable source datasets are `demo/data/pits.csv` and `demo/data/observations.csv`. The browser application does not consume these files directly. A build-time data pipeline parses and validates both files, then writes separate JavaScript modules that the demo imports.
+The editable source files are:
 
-### CSV-to-runtime-data generation
+- `demo/data/pits.csv`
+- `demo/data/observations.csv`
 
-The generation path is:
+The browser app imports generated JavaScript modules rather than reading CSV files. The pipeline reads and parses the CSVs, normalizes pit rows to the shared pit record, validates both datasets, and writes:
 
-```text
-demo/data/pits.csv ───────────────┐
-                                  ├─ readers and CSV parsers
-demo/data/observations.csv ───────┘
-                                  ▼
-                         scripts/data/generate-data.mjs
-                                  │ validates both datasets
-                                  ▼
-                 demo/js/pits.js + demo/js/observations.js
-                                  │ imported by
-                                  ▼
-                           demo/js/app.js
-```
+- `demo/js/pits.js`
+- `demo/js/observations.js`
 
-The responsibilities are separated:
+The generated modules are committed and must not be edited manually.
 
-1. **Read** — `readPitsCsv()` and `readObservationsCsv()` read their respective source files.
-2. **Parse and normalize** — `parsePitsCsv()` maps the dotted pit CSV columns into the shared pit record. `parseObservationsCsv()` preserves the `plantId`, `date`, `type`, and `note` fields.
-3. **Validate before writing** — the generator applies the shared pit validator, demo-specific pit rules and dataset assertions, and the observation type vocabulary. If validation fails, generation stops before writing either output.
-4. **Generate** — valid records are serialized as named exports in `demo/js/pits.js` and `demo/js/observations.js`.
-5. **Pass through** — `demo/js/app.js` imports both arrays and passes them to `<plantation-explorer>` through `configure()`. The library retains the observations array in its resolved configuration but does not consume it yet.
+### Generate and validate
 
-The shared [plantation data contract](plantation-data-contract.md) defines the normalized pit object independently of the source format. The CSV parsers are demo-specific adapters; they are not part of the library's public data API. The observation type vocabulary is demo-specific and is maintained in `scripts/data/observation-types.js`.
-
-### Validation commands
-
-Run the full data generation and validation sequence after editing `demo/data/pits.csv`:
+After editing either CSV, run:
 
 ```bash
 npm run data
 ```
 
-The command runs `data:generate`, then `data:validate`, then formats `demo/js/pits.js` and `demo/js/observations.js`. The generator itself validates the normalized records before writing; the subsequent validation command independently rereads and validates the source dataset. The generated modules are committed because the browser build consumes them directly. Do not edit them by hand.
+This runs `data:generate`, then `data:validate`, and formats the generated modules.
 
-Validate the source dataset without generating or formatting the runtime module:
+Other commands:
 
 ```bash
+npm run data:generate
 npm run data:validate
 ```
 
-The data generation step can also be run on its own with `npm run data:generate`, but the normal workflow is `npm run data` so the generated output and validation remain in sync.
+The generator validates both datasets before writing outputs. The validation command independently rereads the source CSV files and checks them again.
 
-When changing the shared pit record, update `lib/data/schema.js`, affected data-source adapters, consumers, tests, and the data contract together. Update `demo/data/dataset-assertions.js` when demo-specific dataset integrity expectations change.
+### Data responsibilities
+
+- `scripts/data/parse-pits-csv.js` maps the demo's dotted CSV columns to the canonical nested pit record.
+- `scripts/data/parse-observations-csv.js` parses observation rows.
+- `lib/data/schema.js` and `lib/data/validate-pits.js` define and validate the shared pit structure.
+- `scripts/data/validate-data.mjs` adds demo-specific pit rules, fixed dataset assertions, and observation validation.
+- `scripts/data/observation-types.js` defines the demo observation type vocabulary.
+- `demo/js/app.js` imports generated records and passes the pit data into demo initialization.
+
+The library's public pit validator checks record structure, field types, required fields, nested properties, and duplicate/missing IDs. It does not enforce the demo's status vocabulary, fixed record counts, plant types, purposes, or observation rules.
 
 ## Photograph workflow
 
-Photographs are hosted externally through ImageKit; they are not stored in the repository. The base URL is configured in `demo/js/config.js`.
+The demo serves photographs from ImageKit. Its base URL is configured in `demo/js/config.js`. Pit records contain filenames or relative paths in `photos`, not complete URLs.
 
-The optional optimization script processes JPEG files from `photos-original/` and writes WebP versions to `photos/`, preserving the directory structure. These are local working directories, not committed application source. The script applies EXIF orientation, resizes images to a maximum dimension of 1600 pixels, and converts them to WebP at quality 82. Original files are left untouched.
+The optional optimizer reads JPEGs from `photos-original/` and writes WebP files to `photos/`, preserving subdirectories. These are local working directories and are not application source committed to the repository. It applies EXIF orientation, resizes to a maximum dimension of 1600 pixels, and saves WebP at quality 82 without modifying originals.
 
-Install the Python dependency:
+Install Pillow:
 
 ```bash
 python3 -m pip install Pillow
 ```
 
-Run the script from the `scripts/` directory:
+Run the script from `scripts/`:
 
 ```bash
 cd scripts
 python3 optimize_images.py
 ```
 
-The script prepares optimized local files; it does not upload them to ImageKit.
+The script prepares local optimized files; it does not upload them to ImageKit.
+
+The demo currently expects photo filenames in the form `<pit-id>_<YYYYMMDD>.<extension>`, for example `R1-1_20261123.webp`. The photo viewer uses the date segment for the displayed photograph date and plant-age calculation. See the [data contract](plantation-data-contract.md).
 
 ## Continuous integration and deployment
 
-GitHub Actions is configured in `.github/workflows/build-deploy.yml`.
+The workflow is `.github/workflows/build-deploy.yml`.
 
-For pull requests targeting `main`, the workflow installs Node.js 26 and Playwright Chromium, runs `npm test`, and builds the demo with `npm run build`. Pull requests are validated and built, but are not deployed.
+- Pull requests targeting `main` run dependency installation, Playwright Chromium installation, `npm test`, and `npm run build`. They do not deploy.
+- Pushes to `main` run the same checks and build, then deploy the generated `dist/` artifact to GitHub Pages.
+- The workflow can also be triggered manually.
 
-When changes are pushed to `main`, the workflow runs the same checks and build, uploads `dist/` as a Pages artifact, and deploys it to GitHub Pages. The workflow can also be started manually.
+The workflow currently uses Node.js 26 in CI. Local development should use a Node.js version supported by the `engines` field in `package.json`.
