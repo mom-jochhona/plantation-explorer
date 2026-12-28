@@ -18,7 +18,7 @@ describe("FilterPanel", () => {
     expect(
       panel.querySelector('[data-test="filters-container"]'),
     ).not.toBeNull();
-    expect(panel.querySelectorAll("filter-data")).toHaveLength(4);
+    expect(panel.querySelectorAll("filter-data")).toHaveLength(5);
     expect(panel.querySelector('[data-test="filters-toggle"]')).not.toBeNull();
   });
 
@@ -49,6 +49,7 @@ describe("FilterPanel", () => {
       ],
       type: [{ value: "", label: "All" }],
       purpose: [{ value: "", label: "All" }],
+      plantationDate: [{ value: "", label: "All dates" }],
     });
 
     panel.setFilterValues({ status: "", name: "", type: "", purpose: "" });
@@ -67,6 +68,32 @@ describe("FilterPanel", () => {
     expect(panel.querySelector("#active-filter-count").textContent).toBe("2");
   });
 
+  it("reports plantation date changes through its public API", () => {
+    const changes = [];
+    panel.initialize({ onChange: (filters) => changes.push(filters) });
+    panel.setFilterOptions({
+      status: [{ value: "", label: "All" }],
+      name: [{ value: "", label: "All" }],
+      type: [{ value: "", label: "All" }],
+      purpose: [{ value: "", label: "All" }],
+      plantationDate: [
+        { value: "", label: "All dates" },
+        { value: "20251225", label: "Dec 25, 2025" },
+      ],
+    });
+
+    const dateFilter = panel.querySelector(
+      '[data-test="filter-plantation-date"] [data-test="filter-select"]',
+    );
+    dateFilter.value = "20251225";
+    dateFilter.dispatchEvent(new Event("change", { bubbles: true }));
+
+    expect(changes).toEqual([{ plantationDate: "20251225" }]);
+    expect(
+      panel.querySelector('[data-test="active-filter-count"]').textContent,
+    ).toBe("1");
+  });
+
   it("updates filter values through its public API and updates active count accordingly", () => {
     panel.initialize();
     panel.setFilterOptions({
@@ -77,6 +104,7 @@ describe("FilterPanel", () => {
       name: [{ value: "", label: "All" }],
       type: [{ value: "", label: "All" }],
       purpose: [{ value: "", label: "All" }],
+      plantationDate: [{ value: "", label: "All dates" }],
     });
 
     panel.setFilterValues({
@@ -118,7 +146,7 @@ describe("FilterPanel", () => {
     panel.destroy();
 
     expect(panel.isConnected).toBe(true);
-    expect(controllers).toHaveLength(4);
+    expect(controllers).toHaveLength(5);
     controllers.forEach((controller) => {
       expect(controller.signal.aborted).toBe(true);
     });

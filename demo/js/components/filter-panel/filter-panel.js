@@ -47,6 +47,10 @@ const template = `
       <filter-data data-test="filter-species" label="Species"></filter-data>
       <filter-data data-test="filter-type" label="Types"></filter-data>
       <filter-data data-test="filter-purpose" label="Purpose"></filter-data>
+      <filter-data
+        data-test="filter-plantation-date"
+        label="Plantation date"
+      ></filter-data>
     </div>
   </div>
 `;
@@ -109,7 +113,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.onChange = onChange;
     this.onClear = onClear;
 
-    const filterNames = ["status", "name", "type", "purpose"];
+    const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
     this.filterControls.forEach((filter, index) => {
       filter.initialize({
         options: [],
@@ -198,7 +202,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   }
 
   setFilterOptions(options) {
-    const filterNames = ["status", "name", "type", "purpose"];
+    const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
 
     filterNames.forEach((name, index) => {
       this.filterControls[index].setOptions(options[name]);
@@ -206,7 +210,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   }
 
   setFilterValues(values) {
-    const filterNames = ["status", "name", "type", "purpose"];
+    const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
 
     filterNames.forEach((name, index) => {
       this.filterControls[index].value = values[name];
