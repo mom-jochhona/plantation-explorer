@@ -13,6 +13,7 @@ This document describes how to set up the project, work with its code, run check
   - [Library and demo boundaries](#library-and-demo-boundaries)
   - [Public entry points](#public-entry-points)
 - [Code conventions](#code-conventions)
+- [Navigation utility](navigation-utility.md)
   - [CSS](#css)
   - [JavaScript and components](#javascript-and-components)
 - [Tests and checks](#tests-and-checks)
@@ -106,6 +107,7 @@ The repository keeps the reusable library, demo application, data tooling, and t
 │   └── index.html               # Vite application entry point
 ├── docs/
 │   ├── developer-guide.md
+│   ├── navigation-utility.md
 │   └── plantation-data-contract.md
 ├── lib/
 │   ├── assets/                  # Library-owned assets
@@ -148,6 +150,8 @@ The package entry points are declared in `package.json`:
 - `lib/style.css` is exposed as `./style.css` and includes library tokens, utilities, baseline control styles, and component styles.
 
 The demo stylesheet imports the library stylesheet and then adds demo-specific tokens and page styles. Library components must render correctly without the demo stylesheets.
+
+The demo's browser-history and internal-link handling lives in `demo/js/utils/navigation/`. It is application-agnostic and documented separately in the [navigation utility guide](navigation-utility.md). Keep route interpretation and application-specific history state in the demo, not in the utility.
 
 ## Code conventions
 
