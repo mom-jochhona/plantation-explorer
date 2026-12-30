@@ -25,17 +25,52 @@ describe("ZoomControl", () => {
     ).toThrow("Zoom control must be connected before initialization.");
   });
 
-  it("resets accessible labels when disconnected and reconnected", () => {
+  it("applies accessible labels from attributes", () => {
+    zoomControl.setAttribute("group-aria-label", "Custom map controls");
+    zoomControl.setAttribute("zoom-in-label", "Enlarge map");
+    zoomControl.setAttribute("zoom-out-label", "Shrink map");
+    zoomControl.setAttribute("reset-label", "Restore map view");
+
+    zoomControl.remove();
+    document.body.appendChild(zoomControl);
+
     zoomControl.initialize({
       onZoomIn: vi.fn(),
       onZoomOut: vi.fn(),
       onReset: vi.fn(),
-      config: {
-        groupLabel: "Custom map controls",
-        zoomInLabel: "Enlarge map",
-        zoomOutLabel: "Shrink map",
-        resetLabel: "Restore map view",
-      },
+    });
+
+    const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
+    const zoomOutButton = zoomControl.querySelector('[data-test="zoom-out"]');
+    const resetButton = zoomControl.querySelector('[data-test="zoom-reset"]');
+
+    expect(zoomControl.getAttribute("aria-label")).toBe("Custom map controls");
+    expect(zoomInButton.getAttribute("aria-label")).toBe("Enlarge map");
+    expect(zoomOutButton.getAttribute("aria-label")).toBe("Shrink map");
+    expect(resetButton.getAttribute("aria-label")).toBe("Restore map view");
+  });
+
+  it("uses default accessible labels when attributes are not provided", () => {
+    const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
+    const zoomOutButton = zoomControl.querySelector('[data-test="zoom-out"]');
+    const resetButton = zoomControl.querySelector('[data-test="zoom-reset"]');
+
+    expect(zoomControl.getAttribute("aria-label")).toBe("Map zoom controls");
+    expect(zoomInButton.getAttribute("aria-label")).toBe("Zoom in");
+    expect(zoomOutButton.getAttribute("aria-label")).toBe("Zoom out");
+    expect(resetButton.getAttribute("aria-label")).toBe("Reset zoom");
+  });
+
+  it("preserves accessible labels when disconnected and reconnected", () => {
+    zoomControl.setAttribute("group-aria-label", "Custom map controls");
+    zoomControl.setAttribute("zoom-in-label", "Enlarge map");
+    zoomControl.setAttribute("zoom-out-label", "Shrink map");
+    zoomControl.setAttribute("reset-label", "Restore map view");
+
+    zoomControl.initialize({
+      onZoomIn: vi.fn(),
+      onZoomOut: vi.fn(),
+      onReset: vi.fn(),
     });
 
     const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
@@ -43,18 +78,12 @@ describe("ZoomControl", () => {
     const resetButton = zoomControl.querySelector('[data-test="zoom-reset"]');
 
     zoomControl.remove();
-
-    expect(zoomControl.getAttribute("aria-label")).toBe("Map zoom controls");
-    expect(zoomInButton.getAttribute("aria-label")).toBe("Zoom in");
-    expect(zoomOutButton.getAttribute("aria-label")).toBe("Zoom out");
-    expect(resetButton.getAttribute("aria-label")).toBe("Reset zoom");
-
     document.body.appendChild(zoomControl);
 
-    expect(zoomControl.getAttribute("aria-label")).toBe("Map zoom controls");
-    expect(zoomInButton.getAttribute("aria-label")).toBe("Zoom in");
-    expect(zoomOutButton.getAttribute("aria-label")).toBe("Zoom out");
-    expect(resetButton.getAttribute("aria-label")).toBe("Reset zoom");
+    expect(zoomControl.getAttribute("aria-label")).toBe("Custom map controls");
+    expect(zoomInButton.getAttribute("aria-label")).toBe("Enlarge map");
+    expect(zoomOutButton.getAttribute("aria-label")).toBe("Shrink map");
+    expect(resetButton.getAttribute("aria-label")).toBe("Restore map view");
   });
 
   it("requires explicit initialization after reconnection", () => {
@@ -95,6 +124,7 @@ describe("ZoomControl", () => {
     });
 
     const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
+
     zoomControl.remove();
     zoomInButton.click();
 
@@ -113,6 +143,7 @@ describe("ZoomControl", () => {
       onZoomIn: firstOnZoomIn,
       ...callbacks,
     });
+
     zoomControl.initialize({
       onZoomIn: secondOnZoomIn,
       ...callbacks,
@@ -122,29 +153,6 @@ describe("ZoomControl", () => {
 
     expect(firstOnZoomIn).not.toHaveBeenCalled();
     expect(secondOnZoomIn).toHaveBeenCalledOnce();
-  });
-
-  it("preserves the current initialization when config is invalid", () => {
-    const onZoomIn = vi.fn();
-
-    zoomControl.initialize({
-      onZoomIn,
-      onZoomOut: vi.fn(),
-      onReset: vi.fn(),
-    });
-
-    expect(() =>
-      zoomControl.initialize({
-        onZoomIn: vi.fn(),
-        onZoomOut: vi.fn(),
-        onReset: vi.fn(),
-        config: { zoomInLabel: " " },
-      }),
-    ).toThrow(TypeError);
-
-    zoomControl.querySelector('[data-test="zoom-in"]').click();
-
-    expect(onZoomIn).toHaveBeenCalledOnce();
   });
 
   it("preserves the current initialization when new callbacks are invalid", () => {

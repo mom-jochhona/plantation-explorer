@@ -117,15 +117,15 @@ export function initializeApp({
     updateVisiblePitCount();
   }
 
-  const pitModalElement = documentRef.querySelector("pit-modal");
+  const pitModal = documentRef.querySelector("pit-modal");
   const backgroundElements = [
     ...[...documentRef.body.children].filter(
-      (element) => element !== root && element !== pitModalElement,
+      (element) => element !== root && element !== pitModal,
     ),
     ...root.children,
   ];
 
-  const pitModal = pitModalElement.initialize({
+  pitModal.initialize({
     root: documentRef,
     backgroundElements,
     pits: pitData,
