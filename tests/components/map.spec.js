@@ -31,6 +31,48 @@ describe("MapComponent", () => {
     document.body.replaceChildren();
   });
 
+  it("mounts the map when connected", () => {
+    const root = createMap();
+
+    expect(root.querySelector('[data-test="map"]')).not.toBeNull();
+    expect(root.querySelector('[data-test="map-viewport"]')).not.toBeNull();
+    expect(root.map).not.toBeNull();
+    expect(root.pitsLayer).not.toBeNull();
+  });
+
+  it("requires the component to be connected before initialization", () => {
+    const root = document.createElement("map-component");
+    root.innerHTML =
+      '<svg viewBox="0 0 1000 800"><rect width="1000" height="800" /></svg>';
+
+    expect(() =>
+      root.initialize({
+        pits,
+        onPitSelect: vi.fn(),
+      }),
+    ).toThrow("Map component must be connected before initialization.");
+  });
+
+  it("preserves the current initialization when new parameters are invalid", () => {
+    const root = createMap();
+    const onPitSelect = vi.fn();
+
+    root.initialize({ pits, onPitSelect });
+
+    expect(() =>
+      root.initialize({
+        pits,
+        onPitSelect: null,
+      }),
+    ).toThrow("Map initialization requires an onPitSelect callback.");
+
+    root
+      .querySelector('[data-test="pit-marker"]')
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+    expect(onPitSelect).toHaveBeenCalledOnce();
+  });
+
   it("removes marker selection listeners when destroyed", () => {
     const root = createMap();
     const onPitSelect = vi.fn();
@@ -39,10 +81,12 @@ describe("MapComponent", () => {
       pits,
       onPitSelect,
     });
+    const pitsLayer = root.pitsLayer;
     const marker = root.querySelector('[data-test="pit-marker"]');
 
     root.destroy();
     root.destroy();
+    pitsLayer.append(marker);
     marker.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
     expect(onPitSelect).not.toHaveBeenCalled();
@@ -77,7 +121,7 @@ describe("MapComponent", () => {
     expect(onReset).not.toHaveBeenCalled();
   });
 
-  it("keeps only the latest selection listener active after repeated initialization", () => {
+  it("uses only the latest onPitSelect callback after repeated initialization", () => {
     const root = createMap();
     const firstOnPitSelect = vi.fn();
     const secondOnPitSelect = vi.fn();
@@ -165,50 +209,76 @@ describe("MapComponent", () => {
     );
   });
 
-  it("resets transform and pointer state when destroyed", () => {
+  it("resets passed map labels when destroyed", () => {
+    const root = createMap();
+
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+      config: {
+        title: "Custom map title",
+        description: "Custom map description",
+        northIndicator: {
+          label: "Custom north label",
+          imageSrc: "/custom-north.webp",
+        },
+      },
+    });
+
+    root.destroy();
+
+    expect(root.querySelector('[data-test="map-title"]').textContent).toBe(
+      "Interactive map",
+    );
+    expect(
+      root.querySelector('[data-test="map-description"]').textContent,
+    ).toBe(
+      "An interactive map with selectable markers. Use the map controls to zoom and drag to pan.",
+    );
+    expect(
+      root
+        .querySelector('[data-test="north-indicator"]')
+        .getAttribute("aria-label"),
+    ).toBe("North");
+    expect(
+      root
+        .querySelector('[data-test="north-indicator"] img')
+        .getAttribute("src"),
+    ).not.toBe("/custom-north.webp");
+  });
+
+  it("resets the map view and clears markers when destroyed", () => {
     const root = createMap();
 
     root.initialize({
       pits,
       onPitSelect: vi.fn(),
     });
-    root.zoom = 3;
-    root.panX = 120;
-    root.panY = 80;
-    root.viewBoxX = 10;
-    root.viewBoxY = 20;
-    root.viewBoxWidth = 900;
-    root.viewBoxHeight = 700;
-    root.activePointers.set(1, { x: 50, y: 60 });
-    root.dragging = true;
-    root.pointerMoved = true;
-    root.startX = 50;
-    root.startY = 60;
-    root.startPanX = 120;
-    root.startPanY = 80;
-    root.pinchStartDistance = 100;
-    root.pinchStartZoom = 2;
-    root.lastPinchMidpoint = { x: 50, y: 60 };
+
+    const map = root.querySelector('[data-test="map"]');
+    const originalViewBox = map.getAttribute("viewBox");
+
+    root.zoomIn();
+
+    expect(map.getAttribute("viewBox")).not.toBe(originalViewBox);
 
     root.destroy();
 
-    expect(root.zoom).toBe(1);
-    expect(root.panX).toBe(0);
-    expect(root.panY).toBe(0);
-    expect(root.viewBoxX).toBe(0);
-    expect(root.viewBoxY).toBe(0);
-    expect(root.viewBoxWidth).toBe(0);
-    expect(root.viewBoxHeight).toBe(0);
-    expect(root.activePointers.size).toBe(0);
-    expect(root.dragging).toBe(false);
-    expect(root.pointerMoved).toBe(false);
-    expect(root.startX).toBe(0);
-    expect(root.startY).toBe(0);
-    expect(root.startPanX).toBe(0);
-    expect(root.startPanY).toBe(0);
-    expect(root.pinchStartDistance).toBe(0);
-    expect(root.pinchStartZoom).toBe(1);
-    expect(root.lastPinchMidpoint).toBeNull();
+    expect(map.getAttribute("viewBox")).toBe(originalViewBox);
+    expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
+
+    map.dispatchEvent(
+      new WheelEvent("wheel", {
+        bubbles: true,
+        cancelable: true,
+        ctrlKey: true,
+        deltaY: -100,
+        clientX: 100,
+        clientY: 100,
+      }),
+    );
+
+    expect(map.getAttribute("viewBox")).toBe(originalViewBox);
   });
 
   it("restores the original viewBox after zooming and reinitializing", () => {
@@ -239,7 +309,8 @@ describe("MapComponent", () => {
     root.initialize({ ...options });
     root.remove();
 
-    expect(root.querySelector('[data-test="map"]')).toBeNull();
+    expect(root.querySelector('[data-test="map"]')).not.toBeNull();
+    expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
 
     document.body.append(root);
 
@@ -253,6 +324,26 @@ describe("MapComponent", () => {
 
     marker.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(onPitSelect).toHaveBeenCalledOnce();
+  });
+
+  it("requires mounting again before initialization after destroy", () => {
+    const root = createMap();
+    const options = { pits, onPitSelect: vi.fn() };
+
+    root.initialize(options);
+    root.destroy();
+
+    expect(root.querySelector('[data-test="map"]')).not.toBeNull();
+    expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
+
+    expect(() => root.initialize(options)).toThrow(
+      "Map component must be mounted before initialization.",
+    );
+
+    root.mount();
+    root.initialize(options);
+
+    expect(root.querySelector('[data-test="pit-marker"]')).not.toBeNull();
   });
 
   it("does not restore initialization after an explicit destroy", () => {

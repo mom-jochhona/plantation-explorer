@@ -77,7 +77,7 @@ test("delegates map initialization and cleanup", async ({ page }) => {
   });
 });
 
-test("destroys the initialized map and restores its original SVG", async ({
+test("destroys the initialized map and resets its runtime state", async ({
   page,
 }) => {
   await page.goto("/");
@@ -103,21 +103,31 @@ test("destroys the initialized map and restores its original SVG", async ({
       onPitSelect: () => {},
     });
     const listenerController = map.eventListenerController;
+    const renderedMap = map.querySelector('[data-test="map"]');
+    const originalViewBox = renderedMap.getAttribute("viewBox");
 
+    map.zoomIn();
     explorer.destroy();
 
     return {
       listenerAborted: listenerController.signal.aborted,
       controllerReleased: map.eventListenerController === null,
-      originalSVGRestored: map.firstElementChild === originalSVG,
-      renderedMapRemoved: map.querySelector('[data-test="map"]') === null,
+      renderedMapPreserved:
+        map.querySelector('[data-test="map"]') === renderedMap,
+      mapArtworkPreserved:
+        map.querySelector('[data-test="map-artwork"]') !== null,
+      pitsLayerCleared:
+        map.querySelector('[data-test="map-pits"]').childElementCount === 0,
+      viewBoxReset: renderedMap.getAttribute("viewBox") === originalViewBox,
     };
   });
 
   expect(cleanup).toEqual({
     listenerAborted: true,
     controllerReleased: true,
-    originalSVGRestored: true,
-    renderedMapRemoved: true,
+    renderedMapPreserved: true,
+    mapArtworkPreserved: true,
+    pitsLayerCleared: true,
+    viewBoxReset: true,
   });
 });
