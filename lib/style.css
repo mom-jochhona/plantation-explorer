@@ -7,3 +7,8 @@
 @import url("./components/map/map.css");
 @import url("./components/photo-viewer/photo-viewer.css");
 @import url("./components/pit-modal/pit-modal.css");
+
+pit-modal [hidden],
+plantation-explorer [hidden] {
+  display: none !important;
+}
