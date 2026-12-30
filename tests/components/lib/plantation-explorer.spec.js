@@ -66,21 +66,96 @@ describe("PlantationExplorer", () => {
     expect(root.querySelector('[data-test-id="new-pit"]')).not.toBeNull();
   });
 
+  it("destroys its map component and clears the reference", () => {
+    const root = createPlantationExplorer();
+    const mapComponent = root.mapComponent;
+    const destroy = vi.spyOn(mapComponent, "destroy");
+
+    root.destroy();
+
+    expect(destroy).toHaveBeenCalledOnce();
+    expect(root.mapComponent).toBeNull();
+    expect(() => root.destroy()).not.toThrow();
+  });
+
+  it("supports reinitialization after explicit destruction while connected", () => {
+    const root = createPlantationExplorer();
+    const onPitSelect = vi.fn();
+    const options = { pits, onPitSelect };
+
+    root.initialize(options);
+    root.destroy();
+
+    expect(() => root.initialize(options)).not.toThrow();
+    expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
+
+    root
+      .querySelector('[data-test-id="healthy-pit"]')
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+    expect(onPitSelect).toHaveBeenCalledOnce();
+    expect(onPitSelect).toHaveBeenCalledWith(0);
+  });
+
+  it("reinitializes without retaining the previous callback or duplicating markers", () => {
+    const root = createPlantationExplorer();
+    const previousOnPitSelect = vi.fn();
+    const nextOnPitSelect = vi.fn();
+
+    root.initialize({ pits, onPitSelect: previousOnPitSelect });
+    root.initialize({ pits, onPitSelect: nextOnPitSelect });
+
+    expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
+
+    root
+      .querySelector('[data-test-id="healthy-pit"]')
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+    expect(previousOnPitSelect).not.toHaveBeenCalled();
+    expect(nextOnPitSelect).toHaveBeenCalledOnce();
+    expect(nextOnPitSelect).toHaveBeenCalledWith(0);
+  });
+
   it("requires explicit initialization after reconnection", () => {
     const root = createPlantationExplorer();
+    const mapComponent = root.querySelector("map-component");
     const options = { pits, onPitSelect: vi.fn() };
 
     root.initialize(options);
     root.remove();
 
+    expect(root.mapComponent).toBeNull();
     expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
 
     document.body.append(root);
 
+    expect(root.mapComponent).toBe(mapComponent);
     expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
 
     root.initialize(options);
 
     expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
+  });
+
+  it("rejects initialization while disconnected", () => {
+    const root = createPlantationExplorer();
+    const options = { pits, onPitSelect: vi.fn() };
+
+    root.remove();
+
+    expect(() => root.initialize(options)).toThrow(
+      "Plantation explorer must be connected before initialization.",
+    );
+  });
+
+  it("rejects pit updates after destruction", () => {
+    const root = createPlantationExplorer();
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.destroy();
+
+    expect(() => root.updatePits([])).toThrow(
+      "Plantation explorer must be initialized before updating pits.",
+    );
   });
 });
