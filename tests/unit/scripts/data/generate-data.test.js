@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { after, describe, it } from "node:test";
+import { afterAll, describe, it } from "vitest";
 
 import { readPitsCsv } from "../../../../scripts/data/read-pits-csv.mjs";
 import {
@@ -13,7 +13,7 @@ import {
 
 const temporaryDirectories = [];
 
-after(async () => {
+afterAll(async () => {
   await Promise.all(
     temporaryDirectories.map((directory) =>
       rm(directory, { recursive: true, force: true }),

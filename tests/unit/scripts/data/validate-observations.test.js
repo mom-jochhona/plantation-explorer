@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 
 import { pits } from "../../../../demo/js/pits.js";
 import { validateObservations } from "../../../../scripts/data/validate-data.mjs";
