@@ -28,22 +28,21 @@ The package is currently private and is not published to npm. The following illu
 
 ### HTML
 
-Provide the components in your page. The SVG artwork must be a direct child of `<map-component>` and include a `viewBox`.
+Place the filter panel and map component inside `<plantation-explorer>`. The pit modal is a separate, body-level component.
 
 ```html
-<head>
-  <link rel="stylesheet" href="plantation-explorer/style.css" />
-  <script type="module" src="./app.js"></script>
-</head>
 <body>
-  <plantation-explorer>
-    <map-component>
-      <!-- Inline plantation SVG artwork with a viewBox attribute -->
-    </map-component>
+  <plantation-explorer
+    data-test="plantation-explorer"
+    class="relative flex flex-1 min-w-0 min-h-0 overflow-hidden"
+  >
+    <filter-panel></filter-panel>
+    <map-component
+      data-test="map-component"
+      class="flex-1 min-w-0 min-h-0"
+    ></map-component>
   </plantation-explorer>
-
-  <!-- The pit modal is a separate, body-level component. -->
-  <pit-modal></pit-modal>
+  <pit-modal data-test="pit-modal"></pit-modal>
 </body>
 ```
 
@@ -102,7 +101,7 @@ Pass an array of normalized pit records. See the [plantation data contract](docs
 
 ## Development
 
-See the [developer guide](docs/developer-guide.md) for setup, repository boundaries, tests, data generation, photograph preparation, and deployment.
+See the [developer guide](docs/developer-guide.md) for setup, repository boundaries, test organization, data generation, photograph preparation, and deployment.
 
 ## Technology
 
