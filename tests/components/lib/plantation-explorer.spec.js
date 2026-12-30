@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import "../../lib/components/map/map.js";
-import "../../lib/components/plantation-explorer/plantation-explorer.js";
+import "../../../lib/components/map/map.js";
+import "../../../lib/components/plantation-explorer/plantation-explorer.js";
 
 function createPlantationExplorer() {
   const root = document.createElement("plantation-explorer");

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import "../../lib/components/zoom-control/zoom-control.js";
+import "../../../lib/components/zoom-control/zoom-control.js";
 
 describe("ZoomControl", () => {
   let zoomControl;

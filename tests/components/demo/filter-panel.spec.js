@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import "../../lib/components/filter-data/filter-data.js";
-import "../../demo/js/components/filter-panel/filter-panel.js";
+import "../../../lib/components/filter-data/filter-data.js";
+import "../../../demo/js/components/filter-panel/filter-panel.js";
 
 describe("FilterPanel", () => {
   let panel;
