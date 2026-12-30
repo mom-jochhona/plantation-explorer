@@ -152,7 +152,7 @@ The utility's unit tests use Node.js's built-in test runner and lightweight brow
 Run the focused test file with:
 
 ```bash
-node --test tests/unit/demo/js/utils/navigation/navigation.test.js
+node --test tests/unit/demo/js/utils/navigation.test.js
 ```
 
 The implementation and test are kept free of demo-specific application behavior so they can move together to a separate utility repository.

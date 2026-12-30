@@ -54,11 +54,15 @@ The main areas are:
 ├── demo/
 │   ├── assets/                  # Plantation SVG artwork
 │   ├── css/                     # Demo page and layout styles
-│   ├── data/                    # Editable CSV source data and assertions
+│   ├── data/
+│   │   ├── dataset-assertions.js # Shared dataset counts for validation and E2E tests
+│   │   ├── observations.csv     # Editable observation source data
+│   │   └── pits.csv             # Editable pit source data
 │   ├── images/                  # Demo logos and favicon
 │   └── js/
 │       ├── app.js               # Demo entry point
-│       ├── components/          # Demo-owned components, e.g. filter panel
+│       ├── components/
+│       │   └── filter-panel/    # Demo-owned filter panel component and styles
 │       ├── constants/           # Demo URL parameter names
 │       ├── config.js            # Demo image URL and marker styles
 │       ├── initialize-app.js    # Demo orchestration
@@ -70,18 +74,31 @@ The main areas are:
 │   ├── navigation-utility.md
 │   └── plantation-data-contract.md
 ├── lib/
-│   ├── components/              # Reusable Custom Elements
+│   ├── components/
+│   │   ├── filter-data/
+│   │   ├── map/
+│   │   ├── photo-viewer/
+│   │   ├── pit-modal/
+│   │   ├── plantation-explorer/
+│   │   └── zoom-control/
 │   ├── data/                    # Public pit schema and validator
 │   ├── styles/
 │   ├── utils/
 │   ├── index.js                 # Public JavaScript entry point
 │   └── style.css                # Public stylesheet entry point
-├── scripts/data/                # Demo CSV parsing, generation, validation
-├── scripts/optimize_images.py   # Optional local photograph optimization
+├── scripts/
+│   ├── data/                    # CSV parsing, generation, and validation
+│   └── optimize_images.py       # Optional local photograph optimization
 ├── tests/
-│   ├── components/              # Component behavior tests
-│   ├── e2e/                     # Playwright browser tests
-│   └── unit/                    # Focused unit tests
+│   ├── components/
+│   │   ├── demo/                # Demo component tests
+│   │   └── lib/                 # Library component tests
+│   ├── e2e/
+│   │   └── demo.spec.js         # Browser-level demo workflows
+│   └── unit/
+│       ├── demo/
+│       ├── lib/
+│       └── scripts/
 ├── .github/workflows/           # CI and GitHub Pages deployment
 ├── package.json
 ├── playwright.config.js
@@ -141,6 +158,39 @@ Use `[data-test]` hooks in tests. Keep the library independent of demo selectors
 - Keep navigation generic: the utility manages eligible internal-link clicks and History API operations; the application interprets URLs and application-specific history state. See [navigation utility](navigation-utility.md).
 
 ## Tests and checks
+
+Tests are organized by the level of behavior they verify:
+
+- `tests/unit/` contains focused tests for utility functions and other logic that can be tested independently.
+- `tests/components/` contains component tests for Custom Element behavior, including lifecycle, accessibility, and interactions owned by each component.
+- `tests/e2e/` contains Playwright tests for critical user workflows in the running demo. The demo's browser-level coverage is consolidated in `tests/e2e/demo.spec.js`.
+
+Keep each test at the narrowest level that can verify the behavior reliably. Use unit tests for isolated logic, component tests for a component's own behavior, and E2E tests when behavior crosses application components or depends on the browser.
+
+### End-to-end test scope
+
+The demo E2E suite verifies observable browser behavior rather than component implementation details. It covers:
+
+- Initial demo state and URL-driven filter and pit selection.
+- Filter interactions, dependent options, result counts, and visible map markers.
+- Map zoom controls and accessible pit-marker activation.
+- Pit modal opening, closing, focus restoration, and navigation between visible pits.
+- Photograph loading, metadata, and photograph navigation.
+- Browser-history behavior and synchronization between visible UI and accessibility semantics.
+- Map attribution.
+
+Keep E2E tests black-box:
+
+- Locate elements through their `data-test` attributes or user-facing roles and accessible names.
+- Interact through Playwright's browser APIs and assert user-visible outcomes.
+- Do not inspect component properties or internal state, call component methods through `page.evaluate()`, or mock component methods.
+- Avoid assertions about internal component composition or lifecycle delegation.
+
+Use component tests for detailed keyboard, ARIA, and screen-reader-related behavior. Use E2E tests to verify that the demo's rendered interface and accessibility tree remain synchronized across application workflows.
+
+Expected dataset-wide counts belong in `demo/data/dataset-assertions.js`. Import those assertions into E2E tests instead of duplicating the total pit count or other shared dataset counts. For filtered results, assert the relevant shared count where one is defined, or derive consistency from the visible markers and displayed result count.
+
+### Run tests
 
 Run the complete suite:
 
