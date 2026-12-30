@@ -120,7 +120,15 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.destroy();
   }
 
+  assertSingleInstance() {
+    if (this.ownerDocument.querySelectorAll(this.localName).length > 1) {
+      throw new Error(`Only one <${this.localName}> may exist in the DOM.`);
+    }
+  }
+
   initialize(params = {}) {
+    this.assertSingleInstance();
+
     const normalizedParams = this.normalizeParams(params);
 
     this.onChange = normalizedParams.onChange;
@@ -171,6 +179,8 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   }
 
   mount() {
+    this.assertSingleInstance();
+
     if (!this.querySelector(":scope > #pe-filters-container")) {
       this.innerHTML = template;
     }

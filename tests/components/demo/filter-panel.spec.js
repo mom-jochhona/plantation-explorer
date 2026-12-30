@@ -295,4 +295,16 @@ describe("FilterPanel", () => {
 
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
   });
+  it("rejects a second filter panel in the document", () => {
+    const duplicate = document.createElement("filter-panel");
+    duplicate.mount = () => {};
+    document.body.append(duplicate);
+
+    expect(() => panel.mount()).toThrow(
+      "Only one <filter-panel> may exist in the DOM.",
+    );
+    expect(() => panel.initialize()).toThrow(
+      "Only one <filter-panel> may exist in the DOM.",
+    );
+  });
 });

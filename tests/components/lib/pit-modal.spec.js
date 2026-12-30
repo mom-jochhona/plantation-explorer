@@ -841,4 +841,16 @@ describe("PitModal", () => {
       expect(modal.getAttribute("aria-hidden")).toBe("true");
     });
   });
+  it("rejects a second pit modal in the document", () => {
+    const duplicate = document.createElement("pit-modal");
+    duplicate.mount = () => {};
+    document.body.append(duplicate);
+
+    expect(() => modal.mount()).toThrow(
+      "Only one <pit-modal> may exist in the DOM.",
+    );
+    expect(() => initialize()).toThrow(
+      "Only one <pit-modal> may exist in the DOM.",
+    );
+  });
 });
