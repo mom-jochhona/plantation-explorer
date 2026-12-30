@@ -114,6 +114,32 @@ describe("ZoomControl", () => {
     expect(onReset).toHaveBeenCalledOnce();
   });
 
+  it("resets runtime state without clearing mounted controls", () => {
+    const onZoomIn = vi.fn();
+    const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
+
+    zoomControl.initialize({
+      onZoomIn,
+      onZoomOut: vi.fn(),
+      onReset: vi.fn(),
+    });
+
+    zoomControl.resetRuntimeState();
+    zoomInButton.click();
+
+    expect(onZoomIn).not.toHaveBeenCalled();
+    expect(zoomControl.zoomInButton).toBe(zoomInButton);
+
+    zoomControl.initialize({
+      onZoomIn,
+      onZoomOut: vi.fn(),
+      onReset: vi.fn(),
+    });
+    zoomInButton.click();
+
+    expect(onZoomIn).toHaveBeenCalledOnce();
+  });
+
   it("removes its listeners when disconnected", () => {
     const onZoomIn = vi.fn();
 

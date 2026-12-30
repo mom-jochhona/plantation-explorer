@@ -1,17 +1,17 @@
 /* Component-specific map composition and appearance. */
 
-.map-wrap {
+.pe-map-wrap {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 
-.map-canvas {
+.pe-map {
   width: min(100%, 1772px);
   height: min(100%, 1000px);
   box-shadow: var(--pe-default-shadow);
   touch-action: none;
 }
 
-.north-indicator {
+.pe-north-indicator {
   z-index: 20;
   top: var(--pe-size-5);
   right: var(--pe-size-4);
@@ -21,13 +21,13 @@
   user-select: none;
 }
 
-.north-indicator img {
+.pe-north-indicator img {
   display: block;
   width: auto;
   height: 100%;
 }
 
-.library-attribution {
+.pe-library-attribution {
   z-index: 20;
   bottom: var(--pe-size-4);
   left: var(--pe-size-4);
@@ -42,18 +42,18 @@
   box-shadow: 0 1px 4px rgb(23 33 43 / 12%);
 }
 
-.library-attribution a {
+.pe-library-attribution a {
   color: #2d896f;
   text-decoration: none;
 }
 
-.library-attribution a:hover,
-.library-attribution a:focus-visible {
+.pe-library-attribution a:hover,
+.pe-library-attribution a:focus-visible {
   text-decoration: underline;
 }
 
 /* Reusable styles for markers rendered by the map component. */
-.pit-marker {
+.pe-pit-marker {
   cursor: pointer;
   transition:
     stroke-width 0.12s,
@@ -61,19 +61,19 @@
   stroke-width: 3.5;
 }
 
-.pit-marker:hover {
+.pe-pit-marker:hover {
   stroke-width: 7;
   filter: brightness(1.08);
 }
 
-.pit-marker:focus-visible {
+.pe-pit-marker:focus-visible {
   stroke: #fff;
   stroke-width: 7px;
   filter: drop-shadow(0 0 var(--pe-size-0) #000);
 }
 
-.pit-id,
-.pit-name {
+.pe-pit-id,
+.pe-pit-name {
   fill: #222;
   text-anchor: middle;
   pointer-events: none;
