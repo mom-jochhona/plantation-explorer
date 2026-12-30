@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import "../../lib/components/pit-modal/pit-modal.js";
+import "../../../lib/components/pit-modal/pit-modal.js";
 
 describe("PitModal", () => {
   const pits = [

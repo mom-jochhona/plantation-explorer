@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import "../../lib/components/photo-viewer/photo-viewer.js";
+import "../../../lib/components/photo-viewer/photo-viewer.js";
 
 describe("PhotoViewer", () => {
   const pit = {

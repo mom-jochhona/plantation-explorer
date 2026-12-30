@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import "../../lib/components/filter-data/filter-data.js";
+import "../../../lib/components/filter-data/filter-data.js";
 
 describe("FilterData", () => {
   const options = [

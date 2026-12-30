@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import "../../lib/components/map/map.js";
+import "../../../lib/components/map/map.js";
 
 function createMap() {
   const root = document.createElement("map-component");
