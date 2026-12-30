@@ -158,4 +158,17 @@ describe("PlantationExplorer", () => {
       "Plantation explorer must be initialized before updating pits.",
     );
   });
+  it("rejects a second plantation explorer in the document", () => {
+    const root = createPlantationExplorer();
+    const duplicate = document.createElement("plantation-explorer");
+    duplicate.mount = () => {};
+    document.body.append(duplicate);
+
+    expect(() => root.mount()).toThrow(
+      "Only one <plantation-explorer> may exist in the DOM.",
+    );
+    expect(() => root.initialize({ pits, onPitSelect: vi.fn() })).toThrow(
+      "Only one <plantation-explorer> may exist in the DOM.",
+    );
+  });
 });

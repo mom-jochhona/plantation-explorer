@@ -437,4 +437,17 @@ describe("MapComponent", () => {
     expect(getSvgPoint).toHaveBeenCalledWith(100, 100);
     expect(root.lastPinchMidpoint).toEqual({ x: 110, y: 100 });
   });
+  it("rejects a second map component in the document", () => {
+    const root = createMap();
+    const duplicate = document.createElement("map-component");
+    duplicate.mount = () => {};
+    document.body.append(duplicate);
+
+    expect(() => root.mount()).toThrow(
+      "Only one <map-component> may exist in the DOM.",
+    );
+    expect(() => root.initialize({ pits, onPitSelect: vi.fn() })).toThrow(
+      "Only one <map-component> may exist in the DOM.",
+    );
+  });
 });
