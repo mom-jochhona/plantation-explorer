@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   getFilters,
   initializePitFiltering,
-} from "../../../../demo/js/utils/pit-filters.js";
+} from "../../../../../demo/js/utils/pit-filters.js";
 
 const STATUS = { HEALTHY: "healthy", WEAK: "weak", EMPTY: "empty" };
 const TYPE = {
