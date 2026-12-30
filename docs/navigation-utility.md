@@ -2,8 +2,8 @@
 
 The demo's navigation utility centralizes browser History API changes and reports URL changes to the application. It is intentionally a small browser-navigation helper, not a router.
 
-Implementation: `demo/js/utils/navigation/navigation.js`  
-Unit tests: `tests/unit/demo/js/utils/navigation/navigation.test.js`
+Implementation: `demo/js/utils/navigation.js`  
+Unit tests: `tests/unit/demo/js/utils/navigation.test.js`
 
 ## Responsibilities and boundaries
 
@@ -27,10 +27,7 @@ The utility has no knowledge of Plantation Explorer, pits, filters, modals, or a
 ## Creating and destroying an instance
 
 ```js
-import {
-  createNavigation,
-  NAVIGATION_EVENT,
-} from "./utils/navigation/navigation.js";
+import { createNavigation, NAVIGATION_EVENT } from "./utils/navigation.js";
 
 const navigation = createNavigation({
   root: document,

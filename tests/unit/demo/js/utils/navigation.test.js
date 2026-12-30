@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   createNavigation,
   NAVIGATION_EVENT,
-} from "../../../../../../demo/js/utils/navigation/navigation.js";
+} from "../../../../../demo/js/utils/navigation.js";
 
 class MockEventTarget {
   listeners = new Map();
