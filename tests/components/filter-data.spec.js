@@ -19,42 +19,63 @@ describe("FilterData", () => {
   });
 
   it("creates its internal UI when connected", () => {
-    expect(filter.querySelector("label")).not.toBeNull();
-    expect(filter.querySelector("select")).not.toBeNull();
+    expect(filter.querySelector('[data-test="filter-label"]')).not.toBeNull();
+    expect(filter.querySelector('[data-test="filter-select"]')).not.toBeNull();
   });
 
-  it("initializes the label, accessible name, and options", () => {
-    filter.setAttribute("label", "Status");
+  it("initializes options with default labels", () => {
+    filter.initialize({ options });
+
+    const label = filter.querySelector('[data-test="filter-label"]');
+    const select = filter.querySelector('[data-test="filter-select"]');
+
+    expect(label.textContent).toBe("");
+    expect(select.getAttribute("aria-label")).toBe("Filter");
+    expect(select.options).toHaveLength(2);
+    expect(select.options[0].value).toBe("weak");
+    expect(select.options[0].textContent).toBe("Weak");
+  });
+
+  it("applies labels from attributes", () => {
+    filter.setAttribute("label", "Plant status");
+    filter.setAttribute("aria-label", "Filter plants by status");
+
+    filter.remove();
+    document.body.appendChild(filter);
 
     filter.initialize({ options });
 
-    expect(filter.querySelector(".filter-label").textContent).toBe("Status");
-    expect(filter.select.getAttribute("aria-label")).toBe("Status filter");
-    expect(filter.select.options).toHaveLength(2);
-    expect(filter.select.options[0].value).toBe("weak");
-    expect(filter.select.options[0].textContent).toBe("Weak");
+    const label = filter.querySelector('[data-test="filter-label"]');
+    const select = filter.querySelector('[data-test="filter-select"]');
+
+    expect(label.textContent).toBe("Plant status");
+    expect(select.getAttribute("aria-label")).toBe("Filter plants by status");
   });
 
-  it("allows the accessible name to be configured", () => {
-    filter.initialize({
-      options,
-      config: {
-        label: "Plant status",
-        ariaLabel: "Filter plants by status",
-      },
-    });
+  it("preserves labels when disconnected and reconnected", () => {
+    filter.setAttribute("label", "Plant status");
+    filter.setAttribute("aria-label", "Filter plants by status");
 
-    expect(filter.select.getAttribute("aria-label")).toBe(
-      "Filter plants by status",
-    );
+    filter.initialize({ options });
+
+    const label = filter.querySelector('[data-test="filter-label"]');
+    const select = filter.querySelector('[data-test="filter-select"]');
+
+    filter.remove();
+    document.body.appendChild(filter);
+
+    expect(label.textContent).toBe("Plant status");
+    expect(select.getAttribute("aria-label")).toBe("Filter plants by status");
   });
 
   it("calls onChange with the selected value", () => {
     const onChange = vi.fn();
 
     filter.initialize({ options, onChange });
-    filter.select.value = "weak";
-    filter.select.dispatchEvent(new Event("change"));
+
+    const select = filter.querySelector('[data-test="filter-select"]');
+    select.value = "weak";
+    select.dispatchEvent(new Event("change"));
 
     expect(onChange).toHaveBeenCalledOnce();
     expect(onChange).toHaveBeenCalledWith("weak");
@@ -69,9 +90,11 @@ describe("FilterData", () => {
       { value: "damaged", label: "Damaged" },
     ]);
 
-    expect(filter.select.value).toBe("healthy");
-    expect(filter.select.options).toHaveLength(2);
-    expect(filter.select.selectedOptions[0].textContent).toBe("Healthy plant");
+    const select = filter.querySelector('[data-test="filter-select"]');
+
+    expect(select.value).toBe("healthy");
+    expect(select.options).toHaveLength(2);
+    expect(select.selectedOptions[0].textContent).toBe("Healthy plant");
   });
 
   it("clears the selected value when it is no longer available", () => {
@@ -80,7 +103,7 @@ describe("FilterData", () => {
 
     filter.setOptions([{ value: "weak", label: "Weak" }]);
 
-    expect(filter.select.value).toBe("");
+    expect(filter.value).toBe("");
   });
 
   it("sets the selected value through its value setter", () => {
@@ -88,7 +111,7 @@ describe("FilterData", () => {
 
     filter.value = "healthy";
 
-    expect(filter.select.value).toBe("healthy");
+    expect(filter.value).toBe("healthy");
   });
 
   it("rejects options that are not an array", () => {
@@ -107,60 +130,56 @@ describe("FilterData", () => {
     );
   });
 
-  it("rejects an empty accessible name", () => {
-    expect(() =>
-      filter.initialize({ options, config: { ariaLabel: " " } }),
-    ).toThrow(TypeError);
-  });
-
   it("resets all component state when destroyed", () => {
     const onChange = vi.fn();
 
-    filter.initialize({
-      options,
-      onChange,
-      config: { label: "Status", ariaLabel: "Filter by status" },
-    });
+    filter.setAttribute("label", "Status");
+    filter.setAttribute("aria-label", "Filter by status");
+    filter.initialize({ options, onChange });
     filter.value = "healthy";
 
-    const select = filter.select;
-    const label = filter.label;
+    const select = filter.querySelector('[data-test="filter-select"]');
+    const label = filter.querySelector('[data-test="filter-label"]');
 
     filter.destroy();
     select.dispatchEvent(new Event("change"));
 
     expect(onChange).not.toHaveBeenCalled();
     expect(filter.eventListenerController).toBeNull();
+    expect(filter.onChange).toBeNull();
     expect(filter.label).toBeNull();
     expect(filter.select).toBeNull();
     expect(select.options).toHaveLength(0);
     expect(select.value).toBe("");
-    expect(select.hasAttribute("aria-label")).toBe(false);
+    expect(select.getAttribute("aria-label")).toBe("Filter");
     expect(label.textContent).toBe("");
+    expect(filter.getAttribute("label")).toBe("Status");
+    expect(filter.getAttribute("aria-label")).toBe("Filter by status");
   });
 
   it("automatically resets when disconnected", () => {
     const onChange = vi.fn();
 
-    filter.initialize({
-      options,
-      onChange,
-      config: { label: "Status", ariaLabel: "Filter by status" },
-    });
+    filter.setAttribute("label", "Status");
+    filter.setAttribute("aria-label", "Filter by status");
+    filter.initialize({ options, onChange });
 
-    const select = filter.select;
-    const label = filter.label;
+    const select = filter.querySelector('[data-test="filter-select"]');
+    const label = filter.querySelector('[data-test="filter-label"]');
 
     filter.remove();
     select.dispatchEvent(new Event("change"));
 
     expect(onChange).not.toHaveBeenCalled();
     expect(filter.eventListenerController).toBeNull();
+    expect(filter.onChange).toBeNull();
     expect(filter.label).toBeNull();
     expect(filter.select).toBeNull();
     expect(select.options).toHaveLength(0);
-    expect(select.hasAttribute("aria-label")).toBe(false);
+    expect(select.getAttribute("aria-label")).toBe("Filter");
     expect(label.textContent).toBe("");
+    expect(filter.getAttribute("label")).toBe("Status");
+    expect(filter.getAttribute("aria-label")).toBe("Filter by status");
   });
 
   it("can be reinitialized after being disconnected and reconnected", () => {
@@ -168,8 +187,8 @@ describe("FilterData", () => {
     const secondOnChange = vi.fn();
 
     filter.initialize({ options, onChange: firstOnChange });
-    const firstSelect = filter.select;
-    const firstLabel = filter.label;
+    const firstSelect = filter.querySelector('[data-test="filter-select"]');
+    const firstLabel = filter.querySelector('[data-test="filter-label"]');
 
     filter.remove();
 
@@ -182,7 +201,7 @@ describe("FilterData", () => {
     expect(filter.label).toBe(firstLabel);
 
     filter.initialize({ options, onChange: secondOnChange });
-    filter.select.value = "weak";
+    filter.value = "weak";
     filter.select.dispatchEvent(new Event("change"));
 
     expect(firstOnChange).not.toHaveBeenCalled();
@@ -190,15 +209,11 @@ describe("FilterData", () => {
     expect(secondOnChange).toHaveBeenCalledWith("weak");
   });
 
-  it("updates configuration, options, and callback when reinitialized", () => {
+  it("updates options and callback when reinitialized", () => {
     const firstOnChange = vi.fn();
     const secondOnChange = vi.fn();
 
-    filter.initialize({
-      options,
-      onChange: firstOnChange,
-      config: { label: "Initial", ariaLabel: "Initial filter" },
-    });
+    filter.initialize({ options, onChange: firstOnChange });
     filter.value = "healthy";
 
     filter.initialize({
@@ -207,17 +222,16 @@ describe("FilterData", () => {
         { value: "healthy", label: "Healthy plant" },
       ],
       onChange: secondOnChange,
-      config: { label: "Updated", ariaLabel: "Updated filter" },
     });
 
-    filter.select.value = "damaged";
+    filter.value = "damaged";
     filter.select.dispatchEvent(new Event("change"));
 
-    expect(filter.querySelector(".filter-label").textContent).toBe("Updated");
-    expect(filter.select.getAttribute("aria-label")).toBe("Updated filter");
-    expect(filter.select.options).toHaveLength(2);
-    expect(filter.select.options[0].textContent).toBe("Damaged");
-    expect(filter.select.value).toBe("damaged");
+    const select = filter.querySelector('[data-test="filter-select"]');
+
+    expect(select.options).toHaveLength(2);
+    expect(select.options[0].textContent).toBe("Damaged");
+    expect(select.value).toBe("damaged");
     expect(firstOnChange).not.toHaveBeenCalled();
     expect(secondOnChange).toHaveBeenCalledOnce();
     expect(secondOnChange).toHaveBeenCalledWith("damaged");
@@ -235,7 +249,7 @@ describe("FilterData", () => {
       }),
     ).toThrow(TypeError);
 
-    filter.select.value = "weak";
+    filter.value = "weak";
     filter.select.dispatchEvent(new Event("change"));
 
     expect(filter.select.options).toHaveLength(2);
@@ -243,16 +257,19 @@ describe("FilterData", () => {
     expect(onChange).toHaveBeenCalledWith("weak");
   });
 
-  it("preserves the current initialization when config is invalid", () => {
+  it("preserves the current initialization when new callbacks are invalid", () => {
     const onChange = vi.fn();
 
     filter.initialize({ options, onChange });
 
     expect(() =>
-      filter.initialize({ options, onChange: vi.fn(), config: null }),
+      filter.initialize({
+        options,
+        onChange: "invalid",
+      }),
     ).toThrow(TypeError);
 
-    filter.select.value = "healthy";
+    filter.value = "healthy";
     filter.select.dispatchEvent(new Event("change"));
 
     expect(filter.select.options).toHaveLength(2);
@@ -271,7 +288,7 @@ describe("FilterData", () => {
       ],
     });
 
-    expect(filter.select.value).toBe("");
+    expect(filter.value).toBe("");
   });
 
   it("does not register duplicate change listeners when reinitialized", () => {
@@ -279,7 +296,7 @@ describe("FilterData", () => {
 
     filter.initialize({ options, onChange });
     filter.initialize({ options, onChange });
-    filter.select.value = "weak";
+    filter.value = "weak";
     filter.select.dispatchEvent(new Event("change"));
 
     expect(onChange).toHaveBeenCalledOnce();

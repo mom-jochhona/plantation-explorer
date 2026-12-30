@@ -1,6 +1,6 @@
 /* Component-specific filter behavior. */
 
-label.filter-control select {
+label.pe-filter-control select {
   color: var(--pe-text-color);
   font-size: var(--pe-font-size-sm);
 }

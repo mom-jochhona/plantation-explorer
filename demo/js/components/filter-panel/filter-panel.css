@@ -1,5 +1,5 @@
 /* Demo-owned map filter drawer and its stationary toggle control. */
-.filters-container {
+.pe-filters-container {
   --filters-toggle-size: var(--pe-size-11);
 
   position: absolute;
@@ -10,7 +10,7 @@
   pointer-events: none;
 }
 
-.filters-toggle {
+.pe-filters-toggle {
   position: absolute;
   z-index: 2;
   top: var(--pe-size-5);
@@ -29,11 +29,11 @@
   backdrop-filter: blur(var(--pe-blur-sm));
 }
 
-.filters-toggle:hover {
+.pe-filters-toggle:hover {
   background: var(--pe-surface-color);
 }
 
-.filters-active-count {
+.pe-filters-active-count {
   position: absolute;
   top: calc(-1 * var(--pe-size-1));
   right: calc(-1 * var(--pe-size-1));
@@ -47,7 +47,7 @@
   text-align: center;
 }
 
-.filters-panel {
+.pe-filters-panel {
   position: absolute;
   right: auto;
   width: min(80%, 360px);
@@ -67,18 +67,18 @@
     visibility 220ms ease;
 }
 
-.filters-container.is-expanded .filters-panel {
+.pe-filters-container.pe-is-expanded .pe-filters-panel {
   transform: translateX(0);
   visibility: visible;
   pointer-events: auto;
 }
 
-.filters-panel filter-data {
+.pe-filters-panel filter-data {
   display: block;
   width: 100%;
 }
 
-.reset-filters {
+.pe-reset-filters {
   position: absolute;
   z-index: 2;
   top: var(--pe-size-5);
@@ -93,24 +93,24 @@
   pointer-events: auto;
 }
 
-.reset-filters:hover {
+.pe-reset-filters:hover {
   filter: brightness(0.92);
 }
 
 @media (orientation: landscape) and (max-width: 1200px) {
-  .filters-container {
+  .pe-filters-container {
     top: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .filters-panel {
+  .pe-filters-panel {
     transition: none;
   }
 }
 
 /* Visible summary of the currently displayed pits. */
-.filter-results {
+.pe-filter-results {
   position: absolute;
   z-index: 20;
   top: var(--pe-size-5);
@@ -141,13 +141,13 @@
 }
 
 @media (max-width: 700px) {
-  .filter-results {
+  .pe-filter-results {
     right: calc(var(--pe-size-4) + var(--pe-size-10) + var(--pe-size-2));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .filter-results {
+  .pe-filter-results {
     animation: none;
   }
 }

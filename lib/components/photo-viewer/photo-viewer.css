@@ -1,10 +1,10 @@
 /* Photo presentation. */
 
-.photo-viewer {
+.pe-photo-viewer {
   display: contents;
 }
 
-.photo-image {
+.pe-photo-image {
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
@@ -12,12 +12,12 @@
 
 /* Loading and error states */
 
-.photo-loader {
+.pe-photo-loader {
   z-index: 2;
   background: var(--pe-modal-background-color);
 }
 
-.no-photo-message {
+.pe-no-photo-message {
   margin: 0;
   padding: var(--pe-size-7);
   color: #c5cecc;
@@ -27,7 +27,7 @@
 
 /* Photo controls */
 
-.photo-controls {
+.pe-photo-controls {
   --pe-photo-control-size: var(--pe-size-16);
   --pe-photo-control-font-size: var(--pe-font-size-xl);
 
@@ -36,7 +36,7 @@
   pointer-events: none;
 }
 
-.photo-controls button {
+.pe-photo-controls button {
   width: var(--pe-photo-control-size);
   height: var(--pe-photo-control-size);
   padding: 0 0 var(--pe-size-1);
@@ -49,64 +49,64 @@
   pointer-events: auto;
 }
 
-.photo-controls button:hover:not(:disabled) {
+.pe-photo-controls button:hover:not(:disabled) {
   background: #000d;
 }
 
-.photo-controls button:disabled {
+.pe-photo-controls button:disabled {
   opacity: 0.3;
 }
 
 /* Photo metadata */
 
-.photo-date-block,
-.photo-count {
+.pe-photo-date-block,
+.pe-photo-count {
   z-index: 4;
   bottom: var(--pe-size-5);
 }
 
-.photo-date-block {
+.pe-photo-date-block {
   left: var(--pe-size-6);
   color: #fff;
 }
 
-.photo-date,
-.photo-age,
-.photo-count {
+.pe-photo-date,
+.pe-photo-age,
+.pe-photo-count {
   padding: var(--pe-size-3) var(--pe-size-4);
   background: #000b;
   color: #fff;
 }
 
-.photo-count {
+.pe-photo-count {
   right: var(--pe-size-6);
 }
 
 /* Responsive photo controls and metadata */
 
 @media (max-width: 700px) {
-  .photo-controls {
+  .pe-photo-controls {
     --pe-photo-control-size: var(--pe-size-11);
 
     padding: 0 var(--pe-size-3);
   }
 
-  .photo-date-block,
-  .photo-count {
+  .pe-photo-date-block,
+  .pe-photo-count {
     bottom: var(--pe-size-3);
   }
 
-  .photo-date-block {
+  .pe-photo-date-block {
     left: var(--pe-size-3);
   }
 
-  .photo-date,
-  .photo-age,
-  .photo-count {
+  .pe-photo-date,
+  .pe-photo-age,
+  .pe-photo-count {
     padding: var(--pe-size-2) var(--pe-size-3);
   }
 
-  .photo-count {
+  .pe-photo-count {
     right: var(--pe-size-3);
   }
 }

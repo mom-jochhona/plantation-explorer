@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import "../../lib/components/filter-data/filter-data.js";
 import "../../demo/js/components/filter-panel/filter-panel.js";
-import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
 
 describe("FilterPanel", () => {
   let panel;
@@ -21,6 +20,9 @@ describe("FilterPanel", () => {
     ).not.toBeNull();
     expect(panel.querySelectorAll("filter-data")).toHaveLength(5);
     expect(panel.querySelector('[data-test="filters-toggle"]')).not.toBeNull();
+    expect(
+      panel.querySelector('[data-test="filter-plantation-date"]'),
+    ).not.toBeNull();
   });
 
   it("requires explicit initialization for interaction", () => {
@@ -50,53 +52,51 @@ describe("FilterPanel", () => {
       ],
       type: [{ value: "", label: "All" }],
       purpose: [{ value: "", label: "All" }],
-      plantationDate: [{ value: "", label: "All dates" }],
+      plantationDate: [{ value: "", label: "All" }],
     });
 
-    panel.setFilterValues({ status: "", name: "", type: "", purpose: "" });
-
-    const [statusFilter, nameFilter] = panel.querySelectorAll("filter-data");
-    statusFilter.select.value = "weak";
-    statusFilter.select.dispatchEvent(new Event("change", { bubbles: true }));
-
-    expect(panel.querySelector("#active-filter-count").textContent).toBe("1");
-    expect(panel.querySelector("#active-filter-count").hidden).toBe(false);
-    expect(panel.querySelector("#clear-filters").hidden).toBe(false);
-
-    nameFilter.select.value = "tree";
-    nameFilter.select.dispatchEvent(new Event("change", { bubbles: true }));
-
-    expect(panel.querySelector("#active-filter-count").textContent).toBe("2");
-  });
-
-  it("reports plantation date changes through its public API", () => {
-    const changes = [];
-    panel.initialize({ onChange: (filters) => changes.push(filters) });
-    panel.setFilterOptions({
-      status: [{ value: "", label: "All" }],
-      name: [{ value: "", label: "All" }],
-      type: [{ value: "", label: "All" }],
-      purpose: [{ value: "", label: "All" }],
-      plantationDate: [
-        { value: "", label: "All dates" },
-        { value: "20251225", label: "Dec 25, 2025" },
-      ],
+    panel.setFilterValues({
+      status: "",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "",
     });
 
-    const dateFilter = panel.querySelector(
-      '[data-test="filter-plantation-date"] [data-test="filter-select"]',
+    const statusFilter = panel.querySelector('[data-test="filter-status"]');
+    const speciesFilter = panel.querySelector('[data-test="filter-species"]');
+
+    const statusSelect = statusFilter.querySelector(
+      '[data-test="filter-select"]',
     );
-    dateFilter.value = "20251225";
-    dateFilter.dispatchEvent(new Event("change", { bubbles: true }));
+    const speciesSelect = speciesFilter.querySelector(
+      '[data-test="filter-select"]',
+    );
 
-    expect(changes).toEqual([{ plantationDate: "20251225" }]);
+    statusSelect.value = "weak";
+    statusSelect.dispatchEvent(new Event("change", { bubbles: true }));
+
     expect(
       panel.querySelector('[data-test="active-filter-count"]').textContent,
     ).toBe("1");
+    expect(
+      panel.querySelector('[data-test="active-filter-count"]').hidden,
+    ).toBe(false);
+    expect(panel.querySelector('[data-test="clear-filters"]').hidden).toBe(
+      false,
+    );
+
+    speciesSelect.value = "tree";
+    speciesSelect.dispatchEvent(new Event("change", { bubbles: true }));
+
+    expect(
+      panel.querySelector('[data-test="active-filter-count"]').textContent,
+    ).toBe("2");
   });
 
   it("updates filter values through its public API and updates active count accordingly", () => {
     panel.initialize();
+
     panel.setFilterOptions({
       status: [
         { value: "", label: "All" },
@@ -105,7 +105,7 @@ describe("FilterPanel", () => {
       name: [{ value: "", label: "All" }],
       type: [{ value: "", label: "All" }],
       purpose: [{ value: "", label: "All" }],
-      plantationDate: [{ value: "", label: "All dates" }],
+      plantationDate: [{ value: "", label: "All" }],
     });
 
     panel.setFilterValues({
@@ -113,18 +113,56 @@ describe("FilterPanel", () => {
       name: "",
       type: "",
       purpose: "",
+      plantationDate: "",
     });
 
-    expect(panel.querySelector("#active-filter-count").textContent).toBe("1");
+    expect(
+      panel.querySelector('[data-test="active-filter-count"]').textContent,
+    ).toBe("1");
+  });
+
+  it("updates the plantation date filter through its public API", () => {
+    panel.initialize();
+
+    panel.setFilterOptions({
+      status: [{ value: "", label: "All" }],
+      name: [{ value: "", label: "All" }],
+      type: [{ value: "", label: "All" }],
+      purpose: [{ value: "", label: "All" }],
+      plantationDate: [
+        { value: "", label: "All" },
+        { value: "2020", label: "2020" },
+      ],
+    });
+
+    panel.setFilterValues({
+      status: "",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "2020",
+    });
+
+    const plantationDateFilter = panel.querySelector(
+      '[data-test="filter-plantation-date"]',
+    );
+    const select = plantationDateFilter.querySelector(
+      '[data-test="filter-select"]',
+    );
+
+    expect(select.value).toBe("2020");
+    expect(
+      panel.querySelector('[data-test="active-filter-count"]').textContent,
+    ).toBe("1");
   });
 
   it("updates the result count through its public API", () => {
     panel.initialize();
-    panel.setResultCount(12, DATASET_ASSERTIONS.pitCount);
+    panel.setResultCount(12, 153);
 
-    expect(panel.querySelector("#filter-results").textContent).toBe(
-      `12 of ${DATASET_ASSERTIONS.pitCount} pits`,
-    );
+    expect(
+      panel.querySelector('[data-test="filter-results"]').textContent,
+    ).toBe("12 of 153 pits");
   });
 
   it("is safe to initialize more than once", () => {
@@ -136,6 +174,46 @@ describe("FilterPanel", () => {
     expect(controller.signal.aborted).toBe(true);
     expect(panel.eventListenerController).not.toBe(controller);
     expect(panel.eventListenerController.signal.aborted).toBe(false);
+  });
+
+  it("resets the active filter count when reinitialized", () => {
+    panel.initialize();
+
+    panel.setFilterOptions({
+      status: [
+        { value: "", label: "All" },
+        { value: "weak", label: "Weak" },
+      ],
+      name: [{ value: "", label: "All" }],
+      type: [{ value: "", label: "All" }],
+      purpose: [{ value: "", label: "All" }],
+      plantationDate: [{ value: "", label: "All" }],
+    });
+
+    panel.setFilterValues({
+      status: "weak",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "",
+    });
+
+    const activeFilterCount = panel.querySelector(
+      '[data-test="active-filter-count"]',
+    );
+    const clearFiltersButton = panel.querySelector(
+      '[data-test="clear-filters"]',
+    );
+
+    expect(activeFilterCount.textContent).toBe("1");
+    expect(activeFilterCount.hidden).toBe(false);
+    expect(clearFiltersButton.hidden).toBe(false);
+
+    panel.initialize();
+
+    expect(activeFilterCount.textContent).toBe("0");
+    expect(activeFilterCount.hidden).toBe(true);
+    expect(clearFiltersButton.hidden).toBe(true);
   });
 
   it("destroys filter control listeners when explicitly destroyed", () => {

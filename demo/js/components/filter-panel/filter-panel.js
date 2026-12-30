@@ -1,27 +1,43 @@
+// Usage:
+// <filter-panel></filter-panel>
+
 const template = `
-  <div class="filters-container" data-test="filters-container">
+  <div
+    id="pe-filters-container"
+    class="pe-filters-container"
+    data-test="filters-container"
+  >
     <button
-      id="filters-toggle"
+      id="pe-filters-toggle"
       data-test="filters-toggle"
-      class="filters-toggle grid place-items-center text-lg"
+      class="pe-filters-toggle grid place-items-center text-lg"
       type="button"
       aria-label="Open filters"
       aria-expanded="false"
-      aria-controls="filters-panel"
+      aria-controls="pe-filters-panel"
     >
-      <span class="filters-menu-icon" aria-hidden="true">☰</span>
-      <span class="filters-close-icon text-xl" aria-hidden="true" hidden>×</span>
       <span
-        id="active-filter-count"
+        id="pe-filters-menu-icon"
+        class="pe-filters-menu-icon"
+        aria-hidden="true"
+      >☰</span>
+      <span
+        id="pe-filters-close-icon"
+        class="pe-filters-close-icon text-xl"
+        aria-hidden="true"
+        hidden
+      >×</span>
+      <span
+        id="pe-active-filter-count"
         data-test="active-filter-count"
-        class="filters-active-count text-xs font-bold"
+        class="pe-filters-active-count text-xs font-bold"
         hidden
       ></span>
     </button>
     <button
-      id="clear-filters"
+      id="pe-reset-filters"
       data-test="clear-filters"
-      class="reset-filters text-sm font-bold rounded-full"
+      class="pe-reset-filters text-sm font-bold rounded-full"
       type="button"
       aria-label="Reset filters"
       hidden
@@ -29,31 +45,55 @@ const template = `
       Reset
     </button>
     <p
-      id="filter-results"
+      id="pe-filter-results"
       data-test="filter-results"
-      class="filter-results flex items-center text-sm font-bold rounded-full"
+      class="pe-filter-results flex items-center text-sm font-bold rounded-full"
       role="status"
       aria-live="polite"
       aria-atomic="true"
     ></p>
     <div
-      id="filters-panel"
+      id="pe-filters-panel"
       data-test="filters-panel"
-      class="filters-panel flex flex-col gap-4"
+      class="pe-filters-panel flex flex-col gap-4"
       aria-hidden="true"
       inert
     >
-      <filter-data data-test="filter-status" label="Status"></filter-data>
-      <filter-data data-test="filter-species" label="Species"></filter-data>
-      <filter-data data-test="filter-type" label="Types"></filter-data>
-      <filter-data data-test="filter-purpose" label="Purpose"></filter-data>
       <filter-data
+        class="pe-js-filter-control"
+        data-test="filter-status"
+        label="Status"
+        aria-label="Filter by status"
+      ></filter-data>
+      <filter-data
+        class="pe-js-filter-control"
+        data-test="filter-species"
+        label="Species"
+        aria-label="Filter by species"
+      ></filter-data>
+      <filter-data
+        class="pe-js-filter-control"
+        data-test="filter-type"
+        label="Types"
+        aria-label="Filter by type"
+      ></filter-data>
+      <filter-data
+        class="pe-js-filter-control"
+        data-test="filter-purpose"
+        label="Purpose"
+        aria-label="Filter by purpose"
+      ></filter-data>
+      <filter-data
+        class="pe-js-filter-control"
         data-test="filter-plantation-date"
         label="Plantation date"
+        aria-label="Filter by plantation date"
       ></filter-data>
     </div>
   </div>
 `;
+
+const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
 
 export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   filtersContainer = null;
@@ -64,9 +104,11 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   clearFiltersButton = null;
   activeFilterCount = null;
   filterResults = null;
-  filterControls = null;
+  filterControls = [];
+
   documentRef = null;
   eventListenerController = null;
+
   onChange = null;
   onClear = null;
 
@@ -78,15 +120,60 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.destroy();
   }
 
-  mount() {
-    if (this.querySelector(":scope > .filters-container")) return;
+  initialize(params = {}) {
+    const normalizedParams = this.normalizeParams(params);
 
-    this.innerHTML = template;
+    this.onChange = normalizedParams.onChange;
+    this.onClear = normalizedParams.onClear;
+
+    this.filterControls.forEach((filter, index) => {
+      filter.initialize({
+        options: [],
+        onChange: (value) => {
+          this.updateActiveFilterCount();
+          this.onChange?.({ [filterNames[index]]: value });
+        },
+      });
+    });
+
+    this.updateActiveFilterCount();
+    this.addEventListeners();
+
+    this.setExpanded(
+      this.filterToggle.getAttribute("aria-expanded") === "true",
+    );
   }
 
-  initialize({ onChange, onClear } = {}) {
-    this.destroy();
-    this.mount();
+  normalizeParams(params) {
+    this.validateParams(params);
+
+    return {
+      ...params,
+    };
+  }
+
+  validateParams({ onChange, onClear } = {}) {
+    if (onChange !== undefined && typeof onChange !== "function") {
+      throw new TypeError("FilterPanel onChange must be a function.");
+    }
+
+    if (onClear !== undefined && typeof onClear !== "function") {
+      throw new TypeError("FilterPanel onClear must be a function.");
+    }
+
+    if (!this.isConnected) {
+      throw new Error("FilterPanel must be connected before initialization.");
+    }
+
+    if (!this.filtersContainer || !this.filterControls.length) {
+      throw new Error("FilterPanel must be mounted before initialization.");
+    }
+  }
+
+  mount() {
+    if (!this.querySelector(":scope > #pe-filters-container")) {
+      this.innerHTML = template;
+    }
 
     const {
       filtersContainer,
@@ -110,39 +197,18 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.filterResults = filterResults;
     this.filterControls = filterControls;
     this.documentRef = this.ownerDocument ?? globalThis.document;
-    this.onChange = onChange;
-    this.onClear = onClear;
-
-    const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
-    this.filterControls.forEach((filter, index) => {
-      filter.initialize({
-        options: [],
-        onChange: (value) => {
-          this.updateActiveFilterCount();
-          this.onChange?.({ [filterNames[index]]: value });
-        },
-      });
-    });
-    this.eventListenerController = new AbortController();
-
-    this.addFilterPanelEventListeners();
-    this.setExpanded(
-      this.filterToggle.getAttribute("aria-expanded") === "true",
-    );
-
-    return this;
   }
 
   getFilterElements() {
-    const filtersContainer = this.querySelector(".filters-container");
-    const filterToggle = this.querySelector("#filters-toggle");
-    const filterMenuIcon = filterToggle?.querySelector(".filters-menu-icon");
-    const filterCloseIcon = filterToggle?.querySelector(".filters-close-icon");
-    const filtersPanel = this.querySelector("#filters-panel");
-    const clearFiltersButton = this.querySelector("#clear-filters");
-    const activeFilterCount = this.querySelector("#active-filter-count");
-    const filterResults = this.querySelector("#filter-results");
-    const filterControls = [...this.querySelectorAll("filter-data")];
+    const filtersContainer = this.querySelector("#pe-filters-container");
+    const filterToggle = this.querySelector("#pe-filters-toggle");
+    const filterMenuIcon = this.querySelector("#pe-filters-menu-icon");
+    const filterCloseIcon = this.querySelector("#pe-filters-close-icon");
+    const filtersPanel = this.querySelector("#pe-filters-panel");
+    const clearFiltersButton = this.querySelector("#pe-reset-filters");
+    const activeFilterCount = this.querySelector("#pe-active-filter-count");
+    const filterResults = this.querySelector("#pe-filter-results");
+    const filterControls = [...this.querySelectorAll(".pe-js-filter-control")];
 
     if (
       !filtersContainer ||
@@ -153,7 +219,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
       !clearFiltersButton ||
       !activeFilterCount ||
       !filterResults ||
-      filterControls.length === 0
+      filterControls.length !== filterNames.length
     ) {
       throw new Error("Filter panel is missing required elements.");
     }
@@ -171,6 +237,13 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     };
   }
 
+  addEventListeners() {
+    this.eventListenerController?.abort();
+    this.eventListenerController = new AbortController();
+
+    this.addFilterPanelEventListeners();
+  }
+
   addManagedEventListener(target, type, handler, options = {}) {
     target.addEventListener(type, handler.bind(this), {
       ...options,
@@ -184,16 +257,19 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
       "click",
       this.handleFilterToggle,
     );
+
     this.addManagedEventListener(
       this.clearFiltersButton,
       "click",
       this.handleClearFilters,
     );
+
     this.addManagedEventListener(
       this.documentRef,
       "pointerdown",
       this.handleDocumentPointerDown,
     );
+
     this.addManagedEventListener(
       this.documentRef,
       "keydown",
@@ -202,16 +278,12 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   }
 
   setFilterOptions(options) {
-    const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
-
     filterNames.forEach((name, index) => {
       this.filterControls[index].setOptions(options[name]);
     });
   }
 
   setFilterValues(values) {
-    const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
-
     filterNames.forEach((name, index) => {
       this.filterControls[index].value = values[name];
     });
@@ -245,6 +317,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   handleDocumentPointerDown(event) {
     const isExpanded =
       this.filterToggle.getAttribute("aria-expanded") === "true";
+
     const clickedInsideControls = [
       this.filterToggle,
       this.clearFiltersButton,
@@ -267,23 +340,63 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   }
 
   setExpanded(expanded) {
-    this.filtersContainer.classList.toggle("is-expanded", expanded);
+    this.filtersContainer.classList.toggle("pe-is-expanded", expanded);
+
     this.filterToggle.setAttribute("aria-expanded", String(expanded));
+
     this.filterToggle.setAttribute(
       "aria-label",
       expanded ? "Close filters" : "Open filters",
     );
+
     this.filterMenuIcon.hidden = expanded;
     this.filterCloseIcon.hidden = !expanded;
+
     this.filtersPanel.setAttribute("aria-hidden", String(!expanded));
     this.filtersPanel.inert = !expanded;
   }
 
   destroy() {
     this.eventListenerController?.abort();
-    this.filterControls?.forEach((filter) => filter.destroy());
-
     this.eventListenerController = null;
+
+    this.filterControls.forEach((filter) => filter.destroy());
+
+    if (this.filtersContainer) {
+      this.filtersContainer.classList.remove("pe-is-expanded");
+    }
+
+    if (this.filterToggle) {
+      this.filterToggle.setAttribute("aria-expanded", "false");
+      this.filterToggle.setAttribute("aria-label", "Open filters");
+    }
+
+    if (this.filterMenuIcon) {
+      this.filterMenuIcon.hidden = false;
+    }
+
+    if (this.filterCloseIcon) {
+      this.filterCloseIcon.hidden = true;
+    }
+
+    if (this.filtersPanel) {
+      this.filtersPanel.setAttribute("aria-hidden", "true");
+      this.filtersPanel.inert = true;
+    }
+
+    if (this.activeFilterCount) {
+      this.activeFilterCount.textContent = "";
+      this.activeFilterCount.hidden = true;
+    }
+
+    if (this.clearFiltersButton) {
+      this.clearFiltersButton.hidden = true;
+    }
+
+    if (this.filterResults) {
+      this.filterResults.textContent = "";
+    }
+
     this.filtersContainer = null;
     this.filterToggle = null;
     this.filterMenuIcon = null;
@@ -293,6 +406,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.activeFilterCount = null;
     this.filterResults = null;
     this.filterControls = [];
+
     this.documentRef = null;
     this.onChange = null;
     this.onClear = null;

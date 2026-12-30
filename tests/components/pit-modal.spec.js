@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { resolvePitModalConfig } from "../../lib/components/pit-modal/pit-modal.js";
 import "../../lib/components/pit-modal/pit-modal.js";
 
 describe("PitModal", () => {
@@ -46,10 +45,6 @@ describe("PitModal", () => {
     });
   }
 
-  function element(testId) {
-    return modal.querySelector(`[data-test="${testId}"], #${testId}`);
-  }
-
   beforeEach(() => {
     background = document.createElement("main");
     background.inert = false;
@@ -78,20 +73,23 @@ describe("PitModal", () => {
 
   describe("mounting and initialization", () => {
     it("creates its dialog UI when connected", () => {
-      expect(modal.id).toBe("pit-modal");
-      expect(modal.getAttribute("data-test")).toBe("pit-modal");
-      expect(modal.classList.contains("modal-overlay")).toBe(true);
+      expect(modal.classList.contains("pe-modal-overlay")).toBe(true);
       expect(modal.getAttribute("aria-hidden")).toBe("true");
+      expect(modal.querySelector('[data-test="pit-dialog"]')).not.toBeNull();
       expect(
-        modal.querySelector('[role="dialog"]').getAttribute("aria-modal"),
+        modal
+          .querySelector('[data-test="pit-dialog"]')
+          .getAttribute("aria-modal"),
       ).toBe("true");
       expect(
-        modal.querySelector('[role="dialog"]').getAttribute("aria-labelledby"),
-      ).toBe("pit-title");
-      expect(element("pit-title")).not.toBeNull();
-      expect(element("modal-close")).not.toBeNull();
-      expect(element("previous-pit")).not.toBeNull();
-      expect(element("next-pit")).not.toBeNull();
+        modal
+          .querySelector('[data-test="pit-dialog"]')
+          .getAttribute("aria-labelledby"),
+      ).toBe("pe-pit-title");
+      expect(modal.querySelector('[data-test="pit-title"]')).not.toBeNull();
+      expect(modal.querySelector('[data-test="modal-close"]')).not.toBeNull();
+      expect(modal.querySelector('[data-test="previous-pit"]')).not.toBeNull();
+      expect(modal.querySelector('[data-test="next-pit"]')).not.toBeNull();
     });
 
     it("requires the element to be connected before initialization", () => {
@@ -127,74 +125,101 @@ describe("PitModal", () => {
 
       modal.mount();
 
-      expect(modal.querySelector('#pit-dialog[role="dialog"]')).not.toBeNull();
-      expect(element("modal-close")).not.toBeNull();
+      expect(
+        modal.querySelector('#pe-pit-dialog[role="dialog"]'),
+      ).not.toBeNull();
+      expect(modal.querySelector('[data-test="modal-close"]')).not.toBeNull();
     });
 
     it("rejects a dialog whose required internal elements are missing", () => {
-      modal.innerHTML = '<section id="pit-dialog" role="dialog"></section>';
+      modal.innerHTML = '<section id="pe-pit-dialog" role="dialog"></section>';
 
-      expect(() => initialize()).toThrow(
+      expect(() => modal.mount()).toThrow(
         "Pit modal is missing required elements:",
       );
     });
   });
 
-  describe("configuration", () => {
-    it("uses the default configuration", () => {
-      const config = resolvePitModalConfig();
-
-      expect(config).toMatchObject({
-        emptyPitLabel: "Empty",
-        closeLabel: "Close",
-        previousPitLabel: "Previous pit",
-        nextPitLabel: "Next pit",
-      });
-      expect(config.imageBaseUrl).toBe("");
-      expect("purposeSearchParam" in config).toBe(false);
+  describe("labels", () => {
+    it("applies default labels from its attributes", () => {
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit details",
+      );
+      expect(
+        modal
+          .querySelector('[data-test="modal-close"]')
+          .getAttribute("aria-label"),
+      ).toBe("Close");
+      expect(
+        modal.querySelector('[data-test="previous-pit"]').textContent,
+      ).toContain("Previous pit");
+      expect(
+        modal.querySelector('[data-test="next-pit"]').textContent,
+      ).toContain("Next pit");
+      expect(
+        modal
+          .querySelector('[data-test="previous-photo"]')
+          .getAttribute("aria-label"),
+      ).toBe("Previous photograph");
+      expect(
+        modal
+          .querySelector('[data-test="next-photo"]')
+          .getAttribute("aria-label"),
+      ).toBe("Next photograph");
+      expect(
+        modal.querySelector('[data-test="photo-loader"]').textContent,
+      ).toBe("Loading photograph…");
     });
 
     it("applies configured labels and image base URL", () => {
-      initialize({
-        config: {
-          imageBaseUrl: "/configured/",
-          closeLabel: "Dismiss",
-          previousPitLabel: "Earlier pit",
-          nextPitLabel: "Later pit",
-          previousPhotoLabel: "Earlier photo",
-          nextPhotoLabel: "Later photo",
-          loadingPhotoMessage: "Loading image",
-          noPhotosMessage: "No images",
-          photoLoadErrorMessage: "Image unavailable",
-        },
-      });
+      modal.setAttribute("title-label", "Plantation details");
+      modal.setAttribute("empty-pit-label", "Unnamed pit");
+      modal.setAttribute("close-label", "Dismiss");
+      modal.setAttribute("previous-pit-label", "Earlier pit");
+      modal.setAttribute("next-pit-label", "Later pit");
+      modal.setAttribute("previous-photo-label", "Earlier photo");
+      modal.setAttribute("next-photo-label", "Later photo");
+      modal.setAttribute("loading-photo-message", "Loading image");
+      modal.setAttribute("no-photos-message", "No images");
+      modal.setAttribute("photo-load-error-message", "Image unavailable");
+      modal.mount();
 
-      expect(element("modal-close").getAttribute("aria-label")).toBe("Dismiss");
-      expect(element("previous-pit").textContent).toContain("Earlier pit");
-      expect(element("next-pit").textContent).toContain("Later pit");
-      expect(element("previous-photo").getAttribute("aria-label")).toBe(
-        "Earlier photo",
-      );
-      expect(element("next-photo").getAttribute("aria-label")).toBe(
-        "Later photo",
-      );
-      expect(element("photo-loader").textContent).toBe("Loading image");
+      initialize({ config: { imageBaseUrl: "/configured/" } });
+
+      expect(
+        modal
+          .querySelector('[data-test="modal-close"]')
+          .getAttribute("aria-label"),
+      ).toBe("Dismiss");
+      expect(
+        modal.querySelector('[data-test="previous-pit"]').textContent,
+      ).toContain("Earlier pit");
+      expect(
+        modal.querySelector('[data-test="next-pit"]').textContent,
+      ).toContain("Later pit");
+      expect(
+        modal
+          .querySelector('[data-test="previous-photo"]')
+          .getAttribute("aria-label"),
+      ).toBe("Earlier photo");
+      expect(
+        modal
+          .querySelector('[data-test="next-photo"]')
+          .getAttribute("aria-label"),
+      ).toBe("Later photo");
+      expect(
+        modal.querySelector('[data-test="photo-loader"]').textContent,
+      ).toBe("Loading image");
 
       modal.open(0);
-      expect(element("pit-photo").getAttribute("src")).toContain(
-        "/configured/pit-1_20240201.jpg",
-      );
+      expect(
+        modal.querySelector('[data-test="pit-photo"]').getAttribute("src"),
+      ).toContain("/configured/pit-1_20240201.jpg");
     });
 
-    it("rejects invalid configuration values", () => {
-      expect(() => resolvePitModalConfig(null)).toThrow(TypeError);
-      expect(() => resolvePitModalConfig([])).toThrow(TypeError);
-      expect(() => resolvePitModalConfig({ closeLabel: 1 })).toThrow(TypeError);
-      expect(() => resolvePitModalConfig({ imageBaseUrl: 1 })).toThrow(
-        'Pit modal config "imageBaseUrl" must be a string.',
-      );
-      expect(() => resolvePitModalConfig({ closeLabel: " " })).toThrow(
-        'Pit modal config "closeLabel" must be a non-empty string.',
+    it("rejects an invalid image base URL", () => {
+      expect(() => initialize({ config: { imageBaseUrl: 1 } })).toThrow(
+        "Pit modal imageBaseUrl must be a string.",
       );
     });
   });
@@ -206,7 +231,7 @@ describe("PitModal", () => {
         eventState = {
           target: event.target,
           bubbles: event.bubbles,
-          isOpen: modal.classList.contains("is-open"),
+          isOpen: modal.classList.contains("pe-is-open"),
           ariaHidden: modal.getAttribute("aria-hidden"),
         };
       });
@@ -223,7 +248,7 @@ describe("PitModal", () => {
         isOpen: false,
         ariaHidden: "true",
       });
-      expect(modal.classList.contains("is-open")).toBe(true);
+      expect(modal.classList.contains("pe-is-open")).toBe(true);
       expect(modal.getAttribute("aria-hidden")).toBe("false");
     });
 
@@ -237,13 +262,17 @@ describe("PitModal", () => {
       document.addEventListener("pit-modal:before-show", onBeforeShow);
 
       modal.open(0);
-      element("next-pit").click();
+      modal.querySelector('[data-test="next-pit"]').click();
 
       document.removeEventListener("pit-modal:before-show", onBeforeShow);
 
       expect(onBeforeShow).toHaveBeenCalledOnce();
-      expect(element("pit-title").textContent).toBe("Pit 3 | B / 3");
-      expect(document.activeElement).toBe(element("modal-close"));
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 3 | B / 3",
+      );
+      expect(document.activeElement).toBe(
+        modal.querySelector('[data-test="modal-close"]'),
+      );
       expect(modal.previouslyFocusedElement).toBe(trigger);
       expect(background.inert).toBe(true);
 
@@ -258,20 +287,22 @@ describe("PitModal", () => {
       initialize();
 
       modal.open(-1);
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
 
       modal.open(pits.length);
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
     });
 
     it("makes the configured background elements inert and focuses close", () => {
       initialize();
-      element("next-pit").focus();
+      modal.querySelector('[data-test="next-pit"]').focus();
 
       modal.open(0);
 
       expect(background.inert).toBe(true);
-      expect(document.activeElement).toBe(element("modal-close"));
+      expect(document.activeElement).toBe(
+        modal.querySelector('[data-test="modal-close"]'),
+      );
       expect(modal.getAttribute("aria-hidden")).toBe("false");
     });
 
@@ -279,9 +310,9 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
 
-      element("modal-close").click();
+      modal.querySelector('[data-test="modal-close"]').click();
 
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
       expect(modal.getAttribute("aria-hidden")).toBe("true");
       expect(background.inert).toBe(false);
       expect(onClose).toHaveBeenCalledOnce();
@@ -293,7 +324,7 @@ describe("PitModal", () => {
 
       modal.dispatchEvent(new MouseEvent("click", { bubbles: true }));
 
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
       expect(onClose).toHaveBeenCalledOnce();
     });
 
@@ -301,9 +332,9 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
 
-      element("pit-title").click();
+      modal.querySelector('[data-test="pit-title"]').click();
 
-      expect(modal.classList.contains("is-open")).toBe(true);
+      expect(modal.classList.contains("pe-is-open")).toBe(true);
       expect(onClose).not.toHaveBeenCalled();
     });
 
@@ -318,7 +349,7 @@ describe("PitModal", () => {
         }),
       );
 
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
       expect(onClose).toHaveBeenCalledOnce();
     });
 
@@ -345,7 +376,7 @@ describe("PitModal", () => {
 
       modal.close();
 
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
       expect(modal.getAttribute("aria-hidden")).toBe("true");
       expect(background.inert).toBe(false);
       expect(onClose).not.toHaveBeenCalled();
@@ -397,9 +428,9 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
       const buttons = [
-        element("modal-close"),
-        element("previous-pit"),
-        element("next-pit"),
+        modal.querySelector('[data-test="modal-close"]'),
+        modal.querySelector('[data-test="previous-pit"]'),
+        modal.querySelector('[data-test="next-pit"]'),
       ];
       buttons.forEach((button) => {
         button.getClientRects = () => [{}];
@@ -421,9 +452,9 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
       const buttons = [
-        element("modal-close"),
-        element("previous-pit"),
-        element("next-pit"),
+        modal.querySelector('[data-test="modal-close"]'),
+        modal.querySelector('[data-test="previous-pit"]'),
+        modal.querySelector('[data-test="next-pit"]'),
       ];
       buttons.forEach((button) => {
         button.getClientRects = () => [{}];
@@ -496,10 +527,14 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
 
-      expect(element("pit-title").textContent).toBe("Pit 1 | A / 1");
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 1 | A / 1",
+      );
     });
 
     it("uses the configured empty label when the pit has no common name", () => {
+      modal.setAttribute("empty-pit-label", "Unnamed pit");
+      modal.mount();
       initialize({
         pits: [
           {
@@ -509,11 +544,12 @@ describe("PitModal", () => {
             photos: [],
           },
         ],
-        config: { emptyPitLabel: "Unnamed pit" },
       });
       modal.open(0);
 
-      expect(element("pit-title").textContent).toBe("Unnamed pit | C / 4");
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Unnamed pit | C / 4",
+      );
     });
 
     it("renders purpose links with their purpose query parameter", () => {
@@ -534,20 +570,28 @@ describe("PitModal", () => {
       initialize();
       modal.open(2);
 
-      expect(element("pit-purposes").hidden).toBe(true);
-      expect(element("pit-purposes").children).toHaveLength(0);
+      expect(modal.querySelector('[data-test="pit-purposes"]').hidden).toBe(
+        true,
+      );
+      expect(
+        modal.querySelector('[data-test="pit-purposes"]').children,
+      ).toHaveLength(0);
     });
 
     it("navigates to the next and previous visible pits using the buttons", () => {
       initialize();
       modal.open(0);
 
-      element("next-pit").click();
-      expect(element("pit-title").textContent).toBe("Pit 3 | B / 3");
+      modal.querySelector('[data-test="next-pit"]').click();
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 3 | B / 3",
+      );
       expect(onPitNavigate).toHaveBeenCalledWith(pits[2], 2);
 
-      element("previous-pit").click();
-      expect(element("pit-title").textContent).toBe("Pit 1 | A / 1");
+      modal.querySelector('[data-test="previous-pit"]').click();
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 1 | A / 1",
+      );
       expect(onPitNavigate).toHaveBeenLastCalledWith(pits[0], 0);
     });
 
@@ -555,9 +599,11 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
 
-      element("next-pit").click();
+      modal.querySelector('[data-test="next-pit"]').click();
 
-      expect(element("pit-title").textContent).toBe("Pit 3 | B / 3");
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 3 | B / 3",
+      );
       expect(onPitNavigate).toHaveBeenCalledWith(pits[2], 2);
     });
 
@@ -565,13 +611,19 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
 
-      expect(element("previous-pit").disabled).toBe(true);
-      expect(element("next-pit").disabled).toBe(false);
+      expect(modal.querySelector('[data-test="previous-pit"]').disabled).toBe(
+        true,
+      );
+      expect(modal.querySelector('[data-test="next-pit"]').disabled).toBe(
+        false,
+      );
 
       modal.open(2);
 
-      expect(element("previous-pit").disabled).toBe(false);
-      expect(element("next-pit").disabled).toBe(true);
+      expect(modal.querySelector('[data-test="previous-pit"]').disabled).toBe(
+        false,
+      );
+      expect(modal.querySelector('[data-test="next-pit"]').disabled).toBe(true);
     });
 
     it("navigates between pits with the left and right arrow keys", () => {
@@ -585,7 +637,9 @@ describe("PitModal", () => {
           cancelable: true,
         }),
       );
-      expect(element("pit-title").textContent).toBe("Pit 3 | B / 3");
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 3 | B / 3",
+      );
 
       document.dispatchEvent(
         new KeyboardEvent("keydown", {
@@ -594,7 +648,9 @@ describe("PitModal", () => {
           cancelable: true,
         }),
       );
-      expect(element("pit-title").textContent).toBe("Pit 1 | A / 1");
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 1 | A / 1",
+      );
     });
 
     it("does not navigate beyond the first or last visible pit", () => {
@@ -608,7 +664,9 @@ describe("PitModal", () => {
           cancelable: true,
         }),
       );
-      expect(element("pit-title").textContent).toBe("Pit 1 | A / 1");
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 1 | A / 1",
+      );
 
       modal.open(2);
       document.dispatchEvent(
@@ -618,14 +676,16 @@ describe("PitModal", () => {
           cancelable: true,
         }),
       );
-      expect(element("pit-title").textContent).toBe("Pit 3 | B / 3");
+      expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
+        "Pit 3 | B / 3",
+      );
     });
 
     it("does not call the navigation callback when navigation cannot change pits", () => {
       initialize();
       modal.open(0);
 
-      element("previous-pit").click();
+      modal.querySelector('[data-test="previous-pit"]').click();
       expect(onPitNavigate).not.toHaveBeenCalled();
     });
   });
@@ -643,7 +703,9 @@ describe("PitModal", () => {
           cancelable: true,
         }),
       );
-      expect(element("photo-count").textContent).toBe("Photo 1 of 2");
+      expect(modal.querySelector('[data-test="photo-count"]').textContent).toBe(
+        "Photo 1 of 2",
+      );
 
       document.dispatchEvent(
         new KeyboardEvent("keydown", {
@@ -653,20 +715,26 @@ describe("PitModal", () => {
           cancelable: true,
         }),
       );
-      expect(element("photo-count").textContent).toBe("Photo 2 of 2");
+      expect(modal.querySelector('[data-test="photo-count"]').textContent).toBe(
+        "Photo 2 of 2",
+      );
     });
 
     it("updates the photo viewer when navigating to another pit", () => {
       initialize();
       modal.open(0);
 
-      element("next-pit").click();
+      modal.querySelector('[data-test="next-pit"]').click();
 
-      expect(element("photo-count").textContent).toBe("Photo 1 of 1");
-      expect(element("pit-photo").getAttribute("src")).toContain(
-        "pit-3_20240301.jpg",
+      expect(modal.querySelector('[data-test="photo-count"]').textContent).toBe(
+        "Photo 1 of 1",
       );
-      expect(element("photo-controls").hidden).toBe(true);
+      expect(
+        modal.querySelector('[data-test="pit-photo"]').getAttribute("src"),
+      ).toContain("pit-3_20240301.jpg");
+      expect(modal.querySelector('[data-test="photo-controls"]').hidden).toBe(
+        true,
+      );
     });
   });
 
@@ -675,13 +743,13 @@ describe("PitModal", () => {
       initialize();
       modal.open(0);
 
-      const closeButton = element("modal-close");
+      const closeButton = modal.querySelector('[data-test="modal-close"]');
       modal.destroy();
       closeButton.click();
 
       expect(onClose).not.toHaveBeenCalled();
       expect(background.inert).toBe(false);
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
       expect(modal.getAttribute("aria-hidden")).toBe("true");
     });
 
@@ -697,24 +765,38 @@ describe("PitModal", () => {
       expect(background.inert).toBe(false);
     });
 
-    it("replaces event handlers when initialized again", () => {
+    it("resets an open modal and replaces event handlers when initialized again", () => {
       const firstOnClose = vi.fn();
       const secondOnClose = vi.fn();
 
       initialize({ onClose: firstOnClose });
+      modal.open(0);
+
+      const dialog = modal.querySelector('[data-test="pit-dialog"]');
+      const photoViewer = modal.querySelector("photo-viewer");
+
       initialize({ onClose: secondOnClose });
+
+      expect(modal.querySelector('[data-test="pit-dialog"]')).toBe(dialog);
+      expect(modal.querySelector("photo-viewer")).toBe(photoViewer);
+      expect(modal.isOpen).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
+      expect(modal.getAttribute("aria-hidden")).toBe("true");
+      expect(background.inert).toBe(false);
+
       modal.open(0);
       modal.handleClose();
 
       expect(firstOnClose).not.toHaveBeenCalled();
       expect(secondOnClose).toHaveBeenCalledOnce();
+      expect(background.inert).toBe(false);
     });
 
     it("removes interaction listeners when disconnected", () => {
       initialize();
       modal.open(0);
 
-      const closeButton = element("modal-close");
+      const closeButton = modal.querySelector('[data-test="modal-close"]');
       modal.remove();
       closeButton.click();
 
@@ -730,13 +812,13 @@ describe("PitModal", () => {
 
       modal.open(0);
 
-      expect(modal.classList.contains("is-open")).toBe(false);
+      expect(modal.classList.contains("pe-is-open")).toBe(false);
       expect(onClose).not.toHaveBeenCalled();
 
       initialize();
       modal.open(0);
 
-      expect(modal.classList.contains("is-open")).toBe(true);
+      expect(modal.classList.contains("pe-is-open")).toBe(true);
     });
 
     it("initializes a fresh lifecycle after disconnecting and reconnecting", () => {
