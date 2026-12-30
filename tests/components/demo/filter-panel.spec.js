@@ -4,10 +4,16 @@ import "../../../demo/js/components/filter-panel/filter-panel.js";
 
 describe("FilterPanel", () => {
   let panel;
+  let explorer;
+  let map;
 
   beforeEach(() => {
     panel = document.createElement("filter-panel");
-    document.body.append(panel);
+    explorer = document.createElement("div");
+    map = document.createElement("div");
+
+    explorer.append(panel, map);
+    document.body.append(explorer);
   });
 
   afterEach(() => {
@@ -36,6 +42,38 @@ describe("FilterPanel", () => {
     toggle.click();
 
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("closes the filter panel with Escape and restores focus to the toggle", () => {
+    panel.initialize();
+
+    const toggle = panel.querySelector('[data-test="filters-toggle"]');
+    const filtersPanel = panel.querySelector('[data-test="filters-panel"]');
+
+    toggle.click();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(filtersPanel.getAttribute("aria-hidden")).toBe("true");
+    expect(document.activeElement).toBe(toggle);
+  });
+
+  it("closes the filter panel when a pointer press occurs outside the panel", () => {
+    panel.initialize();
+
+    const toggle = panel.querySelector('[data-test="filters-toggle"]');
+    const filtersPanel = panel.querySelector('[data-test="filters-panel"]');
+    toggle.click();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+    map.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(filtersPanel.getAttribute("aria-hidden")).toBe("true");
   });
 
   it("updates the active filter count when filter values change", () => {
