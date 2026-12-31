@@ -348,7 +348,7 @@ describe("MapComponent", () => {
     expect(
       root.querySelector('[data-test="map-description"]').textContent,
     ).toBe(
-      "An interactive map with selectable markers. Use the map controls to zoom and drag to pan.",
+      "An interactive map with selectable markers. Use the map controls to zoom, drag or use the arrow keys to pan.",
     );
     expect(
       root
