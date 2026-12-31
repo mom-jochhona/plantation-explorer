@@ -1,5 +1,5 @@
 /* Shared focus indicators for interactive elements owned by the library. */
-:where(plantation-explorer, pit-modal) :focus-visible {
+:where(plantation-explorer, pit-modal, search-autocomplete) :focus-visible {
   outline: var(--pe-focus-ring-width) solid var(--pe-focus-color);
   outline-offset: var(--pe-focus-ring-offset);
 }

@@ -1,0 +1,23 @@
+.pe-search-autocomplete-listbox {
+  max-height: min(50vh, 360px);
+  margin: var(--pe-size-1) 0 0;
+  padding: var(--pe-size-1);
+  overflow-y: auto;
+  border-radius: var(--pe-radius-md);
+  background: var(--pe-surface-color);
+  box-shadow: var(--pe-default-shadow);
+  color: var(--pe-text-color);
+}
+
+.pe-search-autocomplete-option {
+  padding: var(--pe-size-2) var(--pe-size-3);
+}
+
+.pe-search-autocomplete-option.pe-is-active,
+.pe-search-autocomplete-option:hover {
+  background: var(--pe-surface-glass-color);
+}
+
+.pe-search-autocomplete-option-description {
+  color: var(--pe-text-color);
+}

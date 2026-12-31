@@ -5,6 +5,37 @@ import { getDate } from "../../lib/utils/utils.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
 
+export function handleAutocompleteShortcut(
+  event,
+  { documentRef, searchAutocomplete },
+) {
+  if (
+    event.key !== "/" ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  ) {
+    return false;
+  }
+
+  const editableSelector =
+    "input, textarea, select, [contenteditable]:not([contenteditable='false'])";
+  const target = event.target;
+  const activeElement = documentRef.activeElement;
+  const isEditable =
+    target?.closest?.(editableSelector) ||
+    target?.isContentEditable ||
+    activeElement?.matches?.(editableSelector) ||
+    activeElement?.isContentEditable;
+
+  if (isEditable) return false;
+
+  event.preventDefault();
+  searchAutocomplete.focus({ clear: true });
+  return true;
+}
+
 export function initializeApp({
   root,
   windowRef = root?.ownerDocument?.defaultView ?? globalThis.window,
@@ -29,9 +60,23 @@ export function initializeApp({
   });
 
   const filterPanel = root.querySelector("filter-panel");
+  const searchAutocomplete = root.querySelector("search-autocomplete");
   filterPanel.initialize({
     onChange: handleFilterChange,
     onClear: handleClearFilters,
+  });
+  searchAutocomplete.initialize({
+    options: getAutocompleteOptions(),
+    onSelect: handlePitAutocompleteSelect,
+    labels: {
+      inputLabel: "Navigate to pit",
+      placeholder: "Navigate to a pit by searching for pit id or name",
+      listboxLabel: "Matching pits",
+      noResults: "No matching pits.",
+      resultCount: (count) =>
+        count + " matching " + (count === 1 ? "pit." : "pits."),
+      selected: (option) => "Focused pit " + option.value + " on map.",
+    },
   });
 
   function getValidFilters(filters) {
@@ -103,6 +148,27 @@ export function initializeApp({
     filterPanel.setFilterValues(filters);
   }
 
+  function getAutocompleteOptions() {
+    return pitData
+      .filter((pit) => pit.isVisibleOnMap !== false)
+      .map((pit) => ({
+        value: pit.id,
+        label: pit.id + " — " + (pit.name?.common ?? "Empty pit"),
+        searchText: [
+          pit.id,
+          pit.name?.common,
+          pit.name?.scientific,
+          pit.location?.section,
+          pit.location?.position,
+        ]
+          .filter(Boolean)
+          .join(" "),
+        description: pit.location
+          ? pit.location.section + " · position " + pit.location.position
+          : "",
+      }));
+  }
+
   function updateVisiblePitCount() {
     const filteredPits = pitData.filter((pit) => pit.isVisibleOnMap !== false);
     filterPanel.setResultCount(filteredPits.length, pitData.length);
@@ -112,6 +178,7 @@ export function initializeApp({
     applyFilters(filters);
     updateFilterOptions();
     updateVisiblePitCount();
+    searchAutocomplete.setOptions(getAutocompleteOptions());
   }
 
   const pitModal = documentRef.querySelector("pit-modal");
@@ -155,6 +222,23 @@ export function initializeApp({
     },
   });
 
+  function navigateToPit(pit) {
+    if (!pit || pit.isVisibleOnMap === false) return;
+
+    navigation.updateSearchParams(
+      { [SEARCH_PARAM_NAMES.PIT_ID]: pit.id },
+      {
+        history: "push",
+        state: { ...windowRef.history.state, [MODAL_HISTORY_KEY]: true },
+      },
+    );
+  }
+
+  function handlePitAutocompleteSelect(option) {
+    const index = pitData.findIndex((pit) => pit.id === option.value);
+    if (index !== -1) root.focusPit(index);
+  }
+
   function openPitFromUrl() {
     const pitId = navigation
       .getUrl()
@@ -173,16 +257,7 @@ export function initializeApp({
     pits: pitData,
     pitRenderingSpec,
     onPitSelect: (index) => {
-      const pit = pitData[index];
-      if (!pit) return;
-
-      navigation.updateSearchParams(
-        { [SEARCH_PARAM_NAMES.PIT_ID]: pit.id },
-        {
-          history: "push",
-          state: { ...windowRef.history.state, [MODAL_HISTORY_KEY]: true },
-        },
-      );
+      navigateToPit(pitData[index]);
     },
   });
 
@@ -251,14 +326,19 @@ export function initializeApp({
   }
 
   windowRef.addEventListener(NAVIGATION_EVENT, handleNavigation);
+  const onDocumentKeydown = (event) =>
+    handleAutocompleteShortcut(event, { documentRef, searchAutocomplete });
+  documentRef.addEventListener("keydown", onDocumentKeydown);
 
   openPitFromUrl();
 
   return {
     destroy() {
       windowRef.removeEventListener(NAVIGATION_EVENT, handleNavigation);
+      documentRef.removeEventListener("keydown", onDocumentKeydown);
       navigation.destroy();
       filterPanel.destroy();
+      searchAutocomplete.destroy();
       root.destroy();
       pitModal.destroy();
     },

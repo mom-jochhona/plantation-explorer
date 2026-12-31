@@ -47,6 +47,29 @@ describe("PlantationExplorer", () => {
     expect(onPitSelect).toHaveBeenCalledWith(0);
   });
 
+  it("delegates pit marker focus to its map component", () => {
+    const root = createPlantationExplorer();
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+    const marker = root.querySelector('[data-test-id="weak-pit"]');
+    const focus = vi.spyOn(marker, "focus");
+
+    expect(root.focusPit(1)).toBe(true);
+    expect(focus).toHaveBeenCalledOnce();
+    expect(root.focusPit(99)).toBe(false);
+  });
+
+  it("rejects pit focus after destruction", () => {
+    const root = createPlantationExplorer();
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.destroy();
+
+    expect(() => root.focusPit(0)).toThrow(
+      "Plantation explorer must be initialized before focusing a pit.",
+    );
+  });
+
   it("updates the map component with the supplied pits", () => {
     const root = createPlantationExplorer();
 
