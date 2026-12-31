@@ -87,6 +87,12 @@ describe("PitModal", () => {
           .getAttribute("aria-labelledby"),
       ).toBe("pe-pit-title");
       expect(modal.querySelector('[data-test="pit-title"]')).not.toBeNull();
+      const announcement = modal.querySelector(
+        '[data-test="pit-navigation-announcement"]',
+      );
+      expect(announcement.getAttribute("aria-live")).toBe("polite");
+      expect(announcement.getAttribute("aria-atomic")).toBe("true");
+      expect(announcement.classList.contains("sr-only")).toBe(true);
       expect(modal.querySelector('[data-test="modal-close"]')).not.toBeNull();
       expect(modal.querySelector('[data-test="previous-pit"]')).not.toBeNull();
       expect(modal.querySelector('[data-test="next-pit"]')).not.toBeNull();
@@ -314,6 +320,10 @@ describe("PitModal", () => {
 
       expect(modal.classList.contains("pe-is-open")).toBe(false);
       expect(modal.getAttribute("aria-hidden")).toBe("true");
+      expect(
+        modal.querySelector('[data-test="pit-navigation-announcement"]')
+          .textContent,
+      ).toBe("");
       expect(background.inert).toBe(false);
       expect(onClose).toHaveBeenCalledOnce();
     });
@@ -532,6 +542,16 @@ describe("PitModal", () => {
       );
     });
 
+    it("announces the selected pit when the modal opens", () => {
+      initialize();
+      modal.open(0);
+
+      expect(
+        modal.querySelector('[data-test="pit-navigation-announcement"]')
+          .textContent,
+      ).toBe("Pit pit-1, Pit 1, row A, position 1.");
+    });
+
     it("uses the configured empty label when the pit has no common name", () => {
       modal.setAttribute("empty-pit-label", "Unnamed pit");
       modal.mount();
@@ -586,12 +606,20 @@ describe("PitModal", () => {
       expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
         "Pit 3 | B / 3",
       );
+      expect(
+        modal.querySelector('[data-test="pit-navigation-announcement"]')
+          .textContent,
+      ).toBe("Pit pit-3, Pit 3, row B, position 3.");
       expect(onPitNavigate).toHaveBeenCalledWith(pits[2], 2);
 
       modal.querySelector('[data-test="previous-pit"]').click();
       expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
         "Pit 1 | A / 1",
       );
+      expect(
+        modal.querySelector('[data-test="pit-navigation-announcement"]')
+          .textContent,
+      ).toBe("Pit pit-1, Pit 1, row A, position 1.");
       expect(onPitNavigate).toHaveBeenLastCalledWith(pits[0], 0);
     });
 
