@@ -73,6 +73,121 @@ describe("MapComponent", () => {
     expect(onPitSelect).toHaveBeenCalledOnce();
   });
 
+  it("only pans with arrow keys when the map is zoomed in", () => {
+    const root = createMap();
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+    root.map.getBoundingClientRect = () => ({
+      width: 500,
+      height: 400,
+    });
+
+    const marker = root.querySelector('[data-test="pit-marker"]');
+    const map = root.map;
+    const initialViewBox = map.getAttribute("viewBox");
+    const initialZoomEvent = new KeyboardEvent("keydown", {
+      key: "ArrowRight",
+      bubbles: true,
+      cancelable: true,
+    });
+
+    marker.dispatchEvent(initialZoomEvent);
+
+    expect(initialZoomEvent.defaultPrevented).toBe(false);
+    expect(root.panX).toBe(0);
+    expect(root.panY).toBe(0);
+    expect(map.getAttribute("viewBox")).toBe(initialViewBox);
+
+    root.zoomIn();
+    const zoomedViewBox = map.getAttribute("viewBox");
+
+    const rightEvent = new KeyboardEvent("keydown", {
+      key: "ArrowRight",
+      bubbles: true,
+      cancelable: true,
+    });
+    marker.dispatchEvent(rightEvent);
+
+    expect(rightEvent.defaultPrevented).toBe(true);
+    expect(root.panX).toBe(40);
+    expect(root.panY).toBe(0);
+    expect(map.getAttribute("viewBox")).not.toBe(zoomedViewBox);
+
+    const downEvent = new KeyboardEvent("keydown", {
+      key: "ArrowDown",
+      bubbles: true,
+      cancelable: true,
+    });
+    marker.dispatchEvent(downEvent);
+
+    expect(downEvent.defaultPrevented).toBe(true);
+    expect(root.panX).toBe(40);
+    expect(root.panY).toBe(40);
+
+    marker.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "ArrowLeft",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    marker.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "ArrowUp",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+
+    expect(root.panX).toBe(0);
+    expect(root.panY).toBe(0);
+    expect(map.getAttribute("viewBox")).toBe(zoomedViewBox);
+  });
+
+  it("retains Enter and Space pit selection behavior", () => {
+    const root = createMap();
+    const onPitSelect = vi.fn();
+
+    root.initialize({ pits, onPitSelect });
+    const marker = root.querySelector('[data-test="pit-marker"]');
+
+    const enterEvent = new KeyboardEvent("keydown", {
+      key: "Enter",
+      bubbles: true,
+      cancelable: true,
+    });
+    marker.dispatchEvent(enterEvent);
+
+    const spaceEvent = new KeyboardEvent("keydown", {
+      key: " ",
+      bubbles: true,
+      cancelable: true,
+    });
+    marker.dispatchEvent(spaceEvent);
+
+    expect(enterEvent.defaultPrevented).toBe(true);
+    expect(spaceEvent.defaultPrevented).toBe(true);
+    expect(onPitSelect).toHaveBeenNthCalledWith(1, 0);
+    expect(onPitSelect).toHaveBeenNthCalledWith(2, 0);
+  });
+
+  it("does not capture arrow keys outside pit markers", () => {
+    const root = createMap();
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+    const event = new KeyboardEvent("keydown", {
+      key: "ArrowRight",
+      bubbles: true,
+      cancelable: true,
+    });
+
+    root.pitsLayer.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(root.panX).toBe(0);
+    expect(root.panY).toBe(0);
+  });
+
   it("removes marker selection listeners when destroyed", () => {
     const root = createMap();
     const onPitSelect = vi.fn();
