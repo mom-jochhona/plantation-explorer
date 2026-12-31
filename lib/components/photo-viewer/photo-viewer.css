@@ -1,56 +1,31 @@
 /* Photo presentation. */
 
-.pe-photo-viewer {
-  display: contents;
-}
-
-.pe-photo-image {
-  object-fit: contain;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
 /* Loading and error states */
 
 .pe-photo-loader {
-  z-index: 2;
+  z-index: var(--pe-z-index-photo-loader);
   background: var(--pe-modal-background-color);
 }
 
 .pe-no-photo-message {
-  margin: 0;
   padding: var(--pe-size-7);
-  color: #c5cecc;
-  text-align: center;
-  line-height: 1.5;
+  color: var(--pe-color-photo-empty-state);
 }
 
 /* Photo controls */
 
 .pe-photo-controls {
-  --pe-photo-control-size: var(--pe-size-16);
-  --pe-photo-control-font-size: var(--pe-font-size-xl);
-
-  z-index: 3;
+  z-index: var(--pe-z-index-photo-controls);
   padding: 0 var(--pe-size-6);
-  pointer-events: none;
 }
 
 .pe-photo-controls button {
-  width: var(--pe-photo-control-size);
-  height: var(--pe-photo-control-size);
+  width: var(--pe-size-16);
+  height: var(--pe-size-16);
   padding: 0 0 var(--pe-size-1);
-  border: 0;
   border-radius: 50%;
   background: #0009;
-  color: #fff;
-  font-size: var(--pe-photo-control-font-size);
-  line-height: 1;
-  pointer-events: auto;
-}
-
-.pe-photo-controls button:hover:not(:disabled) {
-  background: #000d;
+  font-size: var(--pe-font-size-xl);
 }
 
 .pe-photo-controls button:disabled {
@@ -61,21 +36,19 @@
 
 .pe-photo-date-block,
 .pe-photo-count {
-  z-index: 4;
+  z-index: var(--pe-z-index-photo-metadata);
   bottom: var(--pe-size-5);
 }
 
 .pe-photo-date-block {
   left: var(--pe-size-6);
-  color: #fff;
 }
 
 .pe-photo-date,
 .pe-photo-age,
 .pe-photo-count {
   padding: var(--pe-size-3) var(--pe-size-4);
-  background: #000b;
-  color: #fff;
+  background: var(--pe-overlay-content-background-color);
 }
 
 .pe-photo-count {
@@ -86,9 +59,12 @@
 
 @media (max-width: 700px) {
   .pe-photo-controls {
-    --pe-photo-control-size: var(--pe-size-11);
-
     padding: 0 var(--pe-size-3);
+  }
+
+  .pe-photo-controls button {
+    width: var(--pe-size-11);
+    height: var(--pe-size-11);
   }
 
   .pe-photo-date-block,

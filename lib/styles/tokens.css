@@ -3,16 +3,30 @@
 :root {
   /* Public semantic customization tokens. Override these on plantation-explorer. */
   --pe-modal-background-color: #192725;
+  --pe-modal-overlay-background-color: #000a;
+  --pe-overlay-content-background-color: #000b;
+  --pe-modal-divider-color: #ffffff55;
   --pe-filters-panel-background-color: #11111166;
   --pe-text-color: #263238;
-  --pe-focus-color: #1677ff;
+  --pe-focus-color: #1468e5;
   --pe-surface-glass-color: #ffffffd9;
   --pe-surface-color: #fff;
-  --pe-control-border-color: #aaa;
   --pe-focus-ring-width: 3px;
   --pe-focus-ring-offset: 3px;
 
-  /* Internal implementation scales. These are not part of the public API. */
+  /* Internal implementation values. */
+  --pe-border-width: 1px;
+  --pe-radius-circle: 50%;
+  --pe-color-marker-label: #222;
+
+  --pe-color-modal-foreground: #f5f7f6;
+  --pe-color-photo-empty-state: #c5cecc;
+  --pe-color-attribution-text: #233832;
+  --pe-color-attribution-link: #287a63;
+  --pe-color-attribution-border: rgb(23 33 43 / 12%);
+  --pe-color-attribution-background: rgb(255 255 255 / 88%);
+  --pe-shadow-attribution: 0 1px 4px rgb(23 33 43 / 12%);
+
   --pe-font-size-xs: 12px;
   --pe-font-size-sm: 16px;
   --pe-font-size-lg: 24px;
@@ -46,6 +60,19 @@
   --pe-radius-md: 8px;
   --pe-radius-lg: 16px;
   --pe-radius-pill: 999px;
-  --pe-default-shadow: 0 var(--pe-size-0) var(--pe-size-2) #0002;
+  --pe-default-shadow: 0 2px 8px #0002;
   --pe-modal-shadow: 0 12px 50px #0006;
+
+  /* Stacking order. */
+  --pe-z-index-photo-loader: 2;
+  --pe-z-index-filter-toggle: 2;
+  --pe-z-index-photo-controls: 3;
+  --pe-z-index-photo-metadata: 4;
+  --pe-z-index-modal-purpose: 4;
+  --pe-z-index-zoom-control: 10;
+  --pe-z-index-modal-close: 10;
+  --pe-z-index-map-overlay: 20;
+  --pe-z-index-filter-results: 20;
+  --pe-z-index-filter-panel: 25;
+  --pe-z-index-modal-overlay: 30;
 }

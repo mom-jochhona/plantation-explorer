@@ -1,6 +1,6 @@
-/* Demo stylesheet entry point. Library styles are consumed through its public entry point. */
-@import url("../../lib/style.css");
 @import url("./tokens.css");
+@import url("./reset.css");
+@import url("../../lib/style.css");
 @import url("./base.css");
 @import url("./header.css");
 @import url("../js/components/filter-panel/filter-panel.css");

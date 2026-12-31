@@ -10,7 +10,7 @@ const template = `
     <button
       id="pe-filters-toggle"
       data-test="filters-toggle"
-      class="pe-filters-toggle grid place-items-center text-lg"
+      class="pe-filters-toggle grid place-items-center p-0 text-lg cursor-pointer pointer-events-auto"
       type="button"
       aria-label="Open filters"
       aria-expanded="false"
@@ -30,14 +30,14 @@ const template = `
       <span
         id="pe-active-filter-count"
         data-test="active-filter-count"
-        class="pe-filters-active-count text-xs font-bold"
+        class="pe-filters-active-count text-xs font-bold text-center text-white"
         hidden
       ></span>
     </button>
     <button
       id="pe-reset-filters"
       data-test="clear-filters"
-      class="pe-reset-filters text-sm font-bold rounded-full"
+      class="pe-reset-filters text-sm font-bold rounded-full text-white cursor-pointer pointer-events-auto"
       type="button"
       aria-label="Reset filters"
       hidden
@@ -47,7 +47,7 @@ const template = `
     <p
       id="pe-filter-results"
       data-test="filter-results"
-      class="pe-filter-results flex items-center text-sm font-bold rounded-full"
+      class="pe-filter-results flex items-center text-sm font-bold rounded-full whitespace-nowrap pointer-events-none"
       role="status"
       aria-live="polite"
       aria-atomic="true"
@@ -60,31 +60,31 @@ const template = `
       inert
     >
       <filter-data
-        class="pe-js-filter-control"
+        class="pe-js-filter-control block w-full"
         data-test="filter-status"
         label="Status"
         aria-label="Filter by status"
       ></filter-data>
       <filter-data
-        class="pe-js-filter-control"
+        class="pe-js-filter-control block w-full"
         data-test="filter-species"
         label="Species"
         aria-label="Filter by species"
       ></filter-data>
       <filter-data
-        class="pe-js-filter-control"
+        class="pe-js-filter-control block w-full"
         data-test="filter-type"
         label="Types"
         aria-label="Filter by type"
       ></filter-data>
       <filter-data
-        class="pe-js-filter-control"
+        class="pe-js-filter-control block w-full"
         data-test="filter-purpose"
         label="Purpose"
         aria-label="Filter by purpose"
       ></filter-data>
       <filter-data
-        class="pe-js-filter-control"
+        class="pe-js-filter-control block w-full"
         data-test="filter-plantation-date"
         label="Plantation date"
         aria-label="Filter by plantation date"

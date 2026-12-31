@@ -1,21 +1,6 @@
-/* Global reset and demo page defaults. */
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-}
-
+/* Demo page defaults. */
 html,
 body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
   background: var(--demo-page-background);
-  font-family: Arial, sans-serif;
-}
-
-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+  font-family: var(--demo-font-family);
 }

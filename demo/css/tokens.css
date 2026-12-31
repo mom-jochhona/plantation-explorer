@@ -1,8 +1,10 @@
 /* Demo-only design tokens. */
 
 :root {
-  --logo-size: 44px;
+  --brand-logo-size: 44px;
+  --brand-logo-size-mobile: 36px;
+  --demo-font-family: Arial, sans-serif;
   --demo-page-background: #fff;
   --brand-title-color: #183b25;
-  --brand-subtitle-color: #718075;
+  --brand-subtitle-color: #66756a;
 }
