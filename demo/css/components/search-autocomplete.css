@@ -1,0 +1,27 @@
+/* Demo-owned positioning and surface treatment for the generic autocomplete. */
+.pe-search-autocomplete {
+  position: absolute;
+  z-index: var(--pe-z-index-filter-panel);
+  top: var(--pe-size-5);
+  left: 50%;
+  width: min(380px, calc(100% - 160px));
+  transform: translateX(-50%);
+}
+
+.pe-search-autocomplete-input {
+  min-height: var(--pe-size-11);
+  padding: 0 var(--pe-size-3);
+  border: var(--pe-border-width) solid var(--pe-color-attribution-border);
+  border-radius: var(--pe-radius-md);
+  background: var(--pe-surface-glass-color);
+  box-shadow: var(--pe-default-shadow);
+  color: var(--pe-text-color);
+  backdrop-filter: blur(var(--pe-blur-sm));
+}
+
+@media (max-width: 700px) {
+  .pe-search-autocomplete {
+    top: calc(var(--pe-size-5) + var(--pe-size-11) + var(--pe-size-2));
+    width: calc(100% - var(--pe-size-6));
+  }
+}

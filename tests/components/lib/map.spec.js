@@ -476,6 +476,37 @@ describe("MapComponent", () => {
     expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
   });
 
+  it("focuses a visible pit marker by index", () => {
+    const root = createMap();
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+    const marker = root.querySelector('[data-test-id="weak-pit"]');
+    const focus = vi.spyOn(marker, "focus");
+
+    expect(root.focusPit(1)).toBe(true);
+    expect(focus).toHaveBeenCalledOnce();
+    expect(root.focusPit(-1)).toBe(false);
+    expect(root.focusPit(99)).toBe(false);
+  });
+
+  it("does not focus a pit marker hidden from the map", () => {
+    const root = createMap();
+    root.initialize({
+      pits: [
+        ...pits,
+        {
+          id: "hidden-pit",
+          status: "healthy",
+          coordinates: { x: 300, y: 300 },
+          isVisibleOnMap: false,
+        },
+      ],
+      onPitSelect: vi.fn(),
+    });
+
+    expect(root.focusPit(2)).toBe(false);
+  });
+
   it("updates the map viewBox during a two-pointer pinch interaction", () => {
     const root = createMap();
 

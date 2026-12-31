@@ -31,8 +31,8 @@ export default [
   {
     files: [
       "tests/e2e/**/*.js",
-      "tests/integration/**/*.js",
       "tests/components/**/*.js",
+      "tests/demo/**/*.js",
     ],
     languageOptions: {
       globals: {

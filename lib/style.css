@@ -4,6 +4,7 @@
 @import url("./styles/utilities.css");
 @import url("./styles/focus.css");
 @import url("./components/filter-data/filter-data.css");
+@import url("./components/search-autocomplete/search-autocomplete.css");
 @import url("./components/zoom-control/zoom-control.css");
 @import url("./components/map/map.css");
 @import url("./components/photo-viewer/photo-viewer.css");
