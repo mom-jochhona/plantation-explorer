@@ -82,6 +82,10 @@
   background: var(--pe-modal-divider-color);
 }
 
+.pe-modal-pit-navigation-button:disabled {
+  opacity: 0.3;
+}
+
 /* Responsive modal layout */
 
 @media (max-width: 700px) {
