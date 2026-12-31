@@ -27,7 +27,9 @@
         />
         <div class="brand-copy flex flex-col justify-center">
           <h1 class="brand-title text-sm">plantation-explorer</h1>
-          <p class="brand-subtitle text-xs">a মোম জোছোনা initiative</p>
+          <p class="brand-subtitle text-xs">
+            a <span lang="bn">মোম জোছোনা</span> initiative
+          </p>
         </div>
       </div>
       <div class="flex gap-1">
@@ -45,17 +47,20 @@
         />
       </div>
     </header>
-    <plantation-explorer
-      data-test="plantation-explorer"
-      class="relative flex flex-1 min-w-0 min-h-0 overflow-hidden"
-    >
-      <search-autocomplete></search-autocomplete>
-      <filter-panel></filter-panel>
-      <map-component
-        data-test="map-component"
-        class="flex-1 min-w-0 min-h-0"
-      ></map-component>
-    </plantation-explorer>
+    <main class="flex flex-1 min-w-0 min-h-0">
+      <plantation-explorer
+        data-test="plantation-explorer"
+        class="relative flex flex-1 min-w-0 min-h-0 overflow-hidden"
+      >
+        <search-autocomplete></search-autocomplete>
+        <filter-panel></filter-panel>
+        <map-component
+          data-test="map-component"
+          class="flex-1 min-w-0 min-h-0"
+        ></map-component>
+      </plantation-explorer>
+    </main>
+
     <pit-modal data-test="pit-modal"></pit-modal>
   </body>
 </html>
