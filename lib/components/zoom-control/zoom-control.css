@@ -1,7 +1,7 @@
 /* Zoom control component styles. */
 .pe-zoom-control {
   position: absolute;
-  z-index: 10;
+  z-index: var(--pe-z-index-zoom-control);
   right: var(--pe-size-4);
   bottom: var(--pe-size-4);
 }
@@ -12,8 +12,6 @@
   padding: var(--pe-size-2);
   box-shadow: var(--pe-default-shadow);
   border-radius: var(--pe-radius-pill);
-  font-size: var(--pe-font-size-xl);
-  line-height: 1;
 }
 
 @media (max-width: 700px) {

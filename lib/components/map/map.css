@@ -8,53 +8,34 @@
   width: min(100%, 1772px);
   height: min(100%, 1000px);
   box-shadow: var(--pe-default-shadow);
-  touch-action: none;
 }
 
 .pe-north-indicator {
-  z-index: 20;
+  z-index: var(--pe-z-index-map-overlay);
   top: var(--pe-size-5);
   right: var(--pe-size-4);
   height: var(--pe-size-11);
-  width: auto;
-  pointer-events: none;
-  user-select: none;
-}
-
-.pe-north-indicator img {
-  display: block;
-  width: auto;
-  height: 100%;
 }
 
 .pe-library-attribution {
-  z-index: 20;
+  z-index: var(--pe-z-index-map-overlay);
   bottom: var(--pe-size-4);
   left: var(--pe-size-4);
   max-width: calc(100% - var(--pe-size-6));
   padding: var(--pe-size-1) var(--pe-size-2);
-  border: 1px solid rgb(23 33 43 / 12%);
+  border: var(--pe-border-width) solid var(--pe-color-attribution-border);
   border-radius: var(--pe-radius-pill);
-  background: rgb(255 255 255 / 88%);
-  color: #233832;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  box-shadow: 0 1px 4px rgb(23 33 43 / 12%);
+  background: var(--pe-color-attribution-background);
+  color: var(--pe-color-attribution-text);
+  box-shadow: var(--pe-shadow-attribution);
 }
 
 .pe-library-attribution a {
-  color: #2d896f;
-  text-decoration: none;
-}
-
-.pe-library-attribution a:hover,
-.pe-library-attribution a:focus-visible {
-  text-decoration: underline;
+  color: var(--pe-color-attribution-link);
 }
 
 /* Reusable styles for markers rendered by the map component. */
 .pe-pit-marker {
-  cursor: pointer;
   transition:
     stroke-width 0.12s,
     filter 0.12s;
@@ -68,13 +49,13 @@
 
 .pe-pit-marker:focus-visible {
   stroke: #fff;
-  stroke-width: 7px;
+  stroke-width: 7;
   filter: drop-shadow(0 0 var(--pe-size-0) #000);
 }
 
 .pe-pit-id,
 .pe-pit-name {
-  fill: #222;
+  fill: var(--pe-color-marker-label);
   text-anchor: middle;
   pointer-events: none;
 }

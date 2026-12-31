@@ -1,0 +1,7 @@
+/* Page-wide reset for the demo only. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

@@ -1,9 +1,7 @@
 /* Demo-owned map filter drawer and its stationary toggle control. */
 .pe-filters-container {
-  --filters-toggle-size: var(--pe-size-11);
-
   position: absolute;
-  z-index: 25;
+  z-index: var(--pe-z-index-filter-panel);
   top: var(--pe-size-0);
   left: 0;
   right: 0;
@@ -12,20 +10,15 @@
 
 .pe-filters-toggle {
   position: absolute;
-  z-index: 2;
+  z-index: var(--pe-z-index-filter-toggle);
   top: var(--pe-size-5);
   left: var(--pe-size-3);
-  width: var(--filters-toggle-size);
-  height: var(--filters-toggle-size);
-  padding: 0;
-  border: 0;
+  width: var(--pe-size-11);
+  height: var(--pe-size-11);
   border-radius: var(--pe-radius-md);
   background: var(--pe-surface-glass-color);
   box-shadow: var(--pe-default-shadow);
   color: var(--pe-text-color);
-  line-height: 1;
-  cursor: pointer;
-  pointer-events: auto;
   backdrop-filter: blur(var(--pe-blur-sm));
 }
 
@@ -40,28 +33,23 @@
   min-width: var(--pe-size-5);
   height: var(--pe-size-5);
   padding: 0 var(--pe-size-1);
-  border-radius: 50%;
+  border-radius: var(--pe-radius-circle);
   background: var(--pe-focus-color);
-  color: #fff;
-  line-height: var(--pe-size-5);
-  text-align: center;
 }
 
 .pe-filters-panel {
   position: absolute;
+  visibility: hidden;
+  pointer-events: none;
   right: auto;
   width: min(80%, 360px);
-  padding: calc(
-      var(--pe-size-5) + var(--filters-toggle-size) + var(--pe-size-3)
-    )
+  padding: calc(var(--pe-size-5) + var(--pe-size-11) + var(--pe-size-3))
     var(--pe-size-3) var(--pe-size-4);
   background: var(--pe-filters-panel-background-color);
   box-shadow: var(--pe-default-shadow);
   backdrop-filter: blur(var(--pe-blur-md));
   border-radius: var(--pe-radius-lg);
   transform: translateX(-100%);
-  visibility: hidden;
-  pointer-events: none;
   transition:
     transform 220ms ease,
     visibility 220ms ease;
@@ -73,24 +61,15 @@
   pointer-events: auto;
 }
 
-.pe-filters-panel filter-data {
-  display: block;
-  width: 100%;
-}
-
 .pe-reset-filters {
   position: absolute;
-  z-index: 2;
+  z-index: var(--pe-z-index-filter-toggle);
   top: var(--pe-size-5);
-  left: calc(var(--pe-size-3) + var(--filters-toggle-size) + var(--pe-size-2));
-  height: var(--filters-toggle-size);
+  left: calc(var(--pe-size-3) + var(--pe-size-11) + var(--pe-size-2));
+  height: var(--pe-size-11);
   padding: 0 var(--pe-size-4);
-  border: 0;
   background: var(--pe-focus-color);
   box-shadow: var(--pe-default-shadow);
-  color: #fff;
-  cursor: pointer;
-  pointer-events: auto;
 }
 
 .pe-reset-filters:hover {
@@ -103,27 +82,17 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pe-filters-panel {
-    transition: none;
-  }
-}
-
 /* Visible summary of the currently displayed pits. */
 .pe-filter-results {
   position: absolute;
-  z-index: 20;
+  z-index: var(--pe-z-index-filter-results);
   top: var(--pe-size-5);
   right: calc(var(--pe-size-4) + var(--pe-size-12) + var(--pe-size-3));
   height: var(--pe-size-11);
-  margin: 0;
   padding: 0 var(--pe-size-4);
-  border: 0;
   background: var(--pe-text-color);
   box-shadow: var(--pe-default-shadow);
   color: var(--pe-surface-color);
-  white-space: nowrap;
-  pointer-events: none;
   animation: filter-results-attention 1.8s ease-out 2;
 }
 
@@ -135,7 +104,7 @@
 
   50% {
     box-shadow:
-      0 0 0 5px color-mix(in srgb, var(--pe-text-color) 25%, transparent),
+      0 0 0 4px rgb(38 50 56 / 20%),
       var(--pe-default-shadow);
   }
 }
@@ -147,6 +116,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pe-filters-panel {
+    transition: none;
+  }
+
   .pe-filter-results {
     animation: none;
   }
