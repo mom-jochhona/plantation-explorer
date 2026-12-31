@@ -101,7 +101,7 @@ describe("PlantationExplorer", () => {
     expect(() => root.destroy()).not.toThrow();
   });
 
-  it("supports reinitialization after explicit destruction while connected", () => {
+  it("requires mounting again before initialization after explicit destruction", () => {
     const root = createPlantationExplorer();
     const onPitSelect = vi.fn();
     const options = { pits, onPitSelect };
@@ -109,7 +109,14 @@ describe("PlantationExplorer", () => {
     root.initialize(options);
     root.destroy();
 
-    expect(() => root.initialize(options)).not.toThrow();
+    expect(() => root.initialize(options)).toThrow(
+      "Plantation explorer must be mounted before initialization.",
+    );
+
+    root.remove();
+    document.body.append(root);
+    root.initialize(options);
+
     expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
 
     root
