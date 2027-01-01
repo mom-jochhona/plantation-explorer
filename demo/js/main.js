@@ -14,7 +14,7 @@ const app = new App({
   pits,
   observations,
   pitRenderingSpec: PIT_RENDERING_SPEC,
-  imageBaseUrl: IMAGE_BASE_URL,
+  pitModalConfig: { imageBaseUrl: IMAGE_BASE_URL },
 });
 
 app.initialize();

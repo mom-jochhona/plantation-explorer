@@ -44,7 +44,6 @@ export class App {
       globalThis.window,
     pits,
     pitRenderingSpec,
-    imageBaseUrl,
     mapConfig = {},
     pitModalConfig = {},
     initializePitFilteringFn = initializePitFiltering,
@@ -54,7 +53,6 @@ export class App {
     this.windowRef = windowRef;
     this.pits = pits;
     this.pitRenderingSpec = pitRenderingSpec;
-    this.imageBaseUrl = imageBaseUrl;
     this.mapConfig = mapConfig;
     this.pitModalConfig = pitModalConfig;
     this.initializePitFilteringFn = initializePitFilteringFn;
@@ -276,10 +274,7 @@ export class App {
       root: this.documentRef,
       backgroundElements,
       pits: this.pits,
-      config: {
-        ...this.pitModalConfig,
-        imageBaseUrl: this.pitModalConfig.imageBaseUrl ?? this.imageBaseUrl,
-      },
+      config: this.pitModalConfig,
       onPitNavigate: (pit) => {
         this.navigation.updateSearchParams(
           { [SEARCH_PARAM_NAMES.PIT_ID]: pit.id },
