@@ -153,6 +153,11 @@ describe("App initial filter state", () => {
     app.initializeFilterPanel();
     app.initializeSearchAutocomplete();
 
+    const labels = searchAutocomplete.initialize.mock.calls[0][0].labels;
+    expect(labels.selected({ value: "$& $'" })).toBe(
+      "Focused pit $& $' on map.",
+    );
+
     expect(pits.map((pit) => pit.isVisibleOnMap)).toEqual([true, false]);
     expect(searchAutocomplete.initialize).toHaveBeenCalledWith(
       expect.objectContaining({

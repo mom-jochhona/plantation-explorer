@@ -563,6 +563,25 @@ describe("PitModal", () => {
       ).toBe("Pit pit-1, Pit 1, row A, position 1.");
     });
 
+    it("preserves replacement tokens in pit navigation announcements", () => {
+      initialize({
+        pits: [
+          {
+            id: "$&",
+            name: { common: "$'" },
+            location: { section: "$&", position: "$'" },
+            photos: [],
+          },
+        ],
+      });
+      modal.open(0);
+
+      expect(
+        modal.querySelector('[data-test="pit-navigation-announcement"]')
+          .textContent,
+      ).toBe("Pit $&, $', row $&, position $'.");
+    });
+
     it("uses the configured empty label when the pit has no common name", () => {
       modal.setAttribute("empty-pit-label", "Unnamed pit");
       modal.mount();

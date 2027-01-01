@@ -107,6 +107,27 @@ describe("SearchAutocomplete", () => {
     expect(onSelect).toHaveBeenCalledWith(options[1]);
   });
 
+  it("preserves replacement tokens in selected option labels", () => {
+    const option = {
+      value: "special",
+      label: "A $& $'",
+      searchText: "special",
+    };
+    autocomplete.setOptions([option]);
+    const input = search("special");
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Enter",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+
+    expect(
+      autocomplete.querySelector('[data-test="search-status"]').textContent,
+    ).toBe("Selected A $& $'.");
+  });
+
   it("closes suggestions with Escape and keeps focus in the input", () => {
     const input = search("row");
     const event = new KeyboardEvent("keydown", {

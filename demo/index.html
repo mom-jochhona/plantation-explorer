@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Plantation Explorer | মোম জোছোনা</title>
+    <title data-test="document-title"></title>
     <link rel="icon" href="./images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" href="./images/favicon/apple-touch-icon.png" />
     <link rel="stylesheet" href="./css/styles.css" />
@@ -26,9 +26,9 @@
           aria-hidden="true"
         />
         <div class="brand-copy flex flex-col justify-center">
-          <h1 class="brand-title text-sm">plantation-explorer</h1>
-          <p class="brand-subtitle text-xs">
-            a <span lang="bn">মোম জোছোনা</span> initiative
+          <h1 class="brand-title text-sm" data-test="brand-title"></h1>
+          <p class="brand-subtitle text-xs" data-test="brand-subtitle">
+            <span lang="bn" data-test="brand-name"></span>
           </p>
         </div>
       </div>
