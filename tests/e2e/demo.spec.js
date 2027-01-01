@@ -48,6 +48,25 @@ test("initializes filters from the URL", async ({ page }) => {
     .toBe(true);
 });
 
+test("limits autocomplete suggestions to pits visible under initial URL filters", async ({
+  page,
+}) => {
+  await page.goto("/?name=Teak");
+
+  const searchInput = page.locator('[data-test="search-input"]');
+  const suggestions = page.locator(
+    '[data-test="search-listbox"] [role="option"]',
+  );
+  const searchStatus = page.locator('[data-test="search-status"]');
+
+  await searchInput.fill("Teak");
+  await expect(suggestions).toHaveCount(4);
+
+  await searchInput.fill("Kanchan");
+  await expect(suggestions).toHaveCount(0);
+  await expect(searchStatus).toHaveText("No matching pits.");
+});
+
 test("updates the result count and map markers from the initial URL filters", async ({
   page,
 }) => {

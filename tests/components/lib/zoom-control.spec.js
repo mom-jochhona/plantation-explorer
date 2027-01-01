@@ -204,4 +204,33 @@ describe("ZoomControl", () => {
 
     expect(onZoomIn).toHaveBeenCalledOnce();
   });
+
+  it("rolls back a failed initialization and can be initialized again", () => {
+    const onZoomIn = vi.fn();
+    const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
+    vi.spyOn(zoomInButton, "addEventListener").mockImplementationOnce(() => {
+      throw new Error("Zoom listener registration failed.");
+    });
+
+    expect(() =>
+      zoomControl.initialize({
+        onZoomIn,
+        onZoomOut: vi.fn(),
+        onReset: vi.fn(),
+      }),
+    ).toThrow("Zoom listener registration failed.");
+
+    expect(zoomControl.eventListenerController).toBeNull();
+    expect(zoomControl.onZoomIn).toBeNull();
+    expect(zoomControl.zoomInButton).toBe(zoomInButton);
+
+    zoomControl.initialize({
+      onZoomIn,
+      onZoomOut: vi.fn(),
+      onReset: vi.fn(),
+    });
+    zoomInButton.click();
+
+    expect(onZoomIn).toHaveBeenCalledOnce();
+  });
 });

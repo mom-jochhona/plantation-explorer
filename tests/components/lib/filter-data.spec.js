@@ -301,4 +301,32 @@ describe("FilterData", () => {
 
     expect(onChange).toHaveBeenCalledOnce();
   });
+
+  it("rolls back a failed initialization and can be initialized again", () => {
+    const onChange = vi.fn();
+    filter.setAttribute("label", "Status");
+    filter.setAttribute("aria-label", "Filter by status");
+    filter.mount();
+    const select = filter.querySelector('[data-test="filter-select"]');
+    vi.spyOn(select, "addEventListener").mockImplementationOnce(() => {
+      throw new Error("Filter listener registration failed.");
+    });
+
+    expect(() => filter.initialize({ options, onChange })).toThrow(
+      "Filter listener registration failed.",
+    );
+
+    expect(filter.eventListenerController).toBeNull();
+    expect(filter.onChange).toBeNull();
+    expect(select.options).toHaveLength(0);
+    expect(select.getAttribute("aria-label")).toBe("Filter by status");
+    expect(filter.label.textContent).toBe("Status");
+    expect(filter.select).toBe(select);
+
+    filter.initialize({ options, onChange });
+    filter.value = "weak";
+    select.dispatchEvent(new Event("change"));
+
+    expect(onChange).toHaveBeenCalledOnce();
+  });
 });

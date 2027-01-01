@@ -60,12 +60,12 @@ The main areas are:
 │   │   └── pits.csv             # Editable pit source data
 │   ├── images/                  # Demo logos and favicon
 │   └── js/
-│       ├── app.js               # Demo entry point
+│       ├── app.js               # Demo App class and lifecycle
 │       ├── components/
 │       │   └── filter-panel/    # Demo-owned filter panel component and styles
 │       ├── constants/           # Demo URL parameter names
 │       ├── config.js            # Demo image URL and marker styles
-│       ├── initialize-app.js    # Demo orchestration
+│       ├── main.js              # Demo entry point
 │       ├── pits.js              # Generated pit records; do not edit
 │       ├── observations.js      # Generated observations; do not edit
 │       └── utils/               # Demo data filtering and navigation
@@ -115,11 +115,12 @@ The library provides native Custom Elements and shared data validation. Its publ
 - `plantation-explorer` — a wrapper that delegates initialization and pit updates to its direct child `map-component`.
 - `map-component` — renders the supplied SVG and pit markers; handles map interaction and zoom.
 - `filter-data` — a reusable single-select filter control.
+- `search-autocomplete` — an accessible searchable option list.
 - `pit-modal` — displays pit details and hosts the photo viewer.
-- `photo-viewer` — handles a pit's photograph navigation and loading states.
-- `zoom-control` — reusable zoom buttons.
 - `plantation-explorer/data` — exports the canonical `schema` and `validatePits()`.
 - `plantation-explorer/style.css` — library component and baseline styles.
+
+The photo viewer and zoom control are internal child components of `pit-modal` and `map-component`, respectively.
 
 The package exports are declared in `package.json`. The package is currently private and is not published to npm.
 
@@ -129,13 +130,17 @@ The library does not fetch or persist consumer data, perform authentication, or 
 
 The demo owns the page layout, filter panel, source CSV files, CSV-to-runtime adapters, demo-specific validation, URL parameters, browser history, and application orchestration. Its dependency direction is **demo → library**.
 
-The `<plantation-explorer>` wrapper does not create a filter panel or pit modal. The demo places its `<pit-modal>` at body level, outside the explorer wrapper, and initializes it separately. See `demo/js/initialize-app.js` for the complete application integration.
+The `<plantation-explorer>` wrapper does not create a filter panel or pit modal. The demo places its `<pit-modal>` at body level, outside the explorer wrapper, and initializes it separately. See `demo/js/app.js` for the complete application integration.
 
 ### Component lifecycle
 
-Custom Elements mount their internal structure when connected, but components that need consumer data or callbacks require explicit `initialize(...)` calls after insertion into the document. Do not rely on connection alone to initialize application-specific behavior.
+Each Custom Element mounts its own internal structure from `connectedCallback()`. Parent components must not call a child component's `mount()` method. Components that need consumer data or callbacks require explicit `initialize(...)` calls after insertion into the document. Do not rely on connection alone to initialize application-specific behavior. After an explicit `destroy()`, reconnect the component before initializing it again.
 
-Initialization should validate options, clean up any previous initialized state, and attach listeners with an `AbortController`. The component's `destroy()` method must abort its listeners and clear initialized references/state. Keep component behavior and state inside the component; application code should provide data and callbacks rather than reaching into component internals.
+Initialization is atomic. Validate parameters before changing runtime state, then reset any previous runtime state before applying the new parameters. If any setup operation fails, the component must release everything it acquired, reset its runtime state again, and rethrow the original error. A failed initialization must leave the component uninitialized but mounted, so the consumer can retry without mounting it again. Invalid parameters rejected during validation must not disturb an existing successful initialization.
+
+A wrapper component owns the lifecycle of the child components it initializes. If its own setup or a child initialization fails, it must reset its own runtime state and roll back every child that initialized successfully, in reverse initialization order. A child is responsible for rolling back its own partial initialization before propagating an error. This applies recursively through the component tree and to the demo `App`.
+
+Use a runtime-reset method to release initialized resources while preserving mounted element references, so a failed initialization can be retried. The public `destroy()` method should perform full teardown, including destroying owned children and clearing mounted references. Attach listeners with an `AbortController`. Keep component behavior and state inside the component; application code should provide data and callbacks rather than reaching into component internals.
 
 Use `[data-test]` hooks in tests. Keep the library independent of demo selectors, markup, and styles.
 
@@ -281,7 +286,7 @@ The generator validates both datasets before writing outputs. The validation com
 - `lib/data/schema.js` and `lib/data/validate-pits.js` define and validate the shared pit structure.
 - `scripts/data/validate-data.mjs` adds demo-specific pit rules, fixed dataset assertions, and observation validation.
 - `scripts/data/observation-types.js` defines the demo observation type vocabulary.
-- `demo/js/app.js` imports generated records and passes the pit data into demo initialization.
+- `demo/js/main.js` imports generated records and initializes the demo `App`.
 
 The library's public pit validator checks record structure, field types, required fields, nested properties, and duplicate/missing IDs. It does not enforce the demo's status vocabulary, fixed record counts, plant types, purposes, or observation rules.
 

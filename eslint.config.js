@@ -33,6 +33,7 @@ export default [
       "tests/e2e/**/*.js",
       "tests/components/**/*.js",
       "tests/demo/**/*.js",
+      "tests/unit/demo/*.js",
     ],
     languageOptions: {
       globals: {

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import "../../../lib/components/filter-data/filter-data.js";
 import "../../../demo/js/components/filter-panel/filter-panel.js";
 
@@ -306,5 +306,81 @@ describe("FilterPanel", () => {
     expect(() => panel.initialize()).toThrow(
       "Only one <filter-panel> may exist in the DOM.",
     );
+  });
+
+  it("rolls back initialized child filters when a later child fails", () => {
+    const filters = [...panel.querySelectorAll("filter-data")];
+    const firstFilter = filters[0];
+    const firstSelect = firstFilter.select;
+    const secondInitialize = vi
+      .spyOn(filters[1], "initialize")
+      .mockImplementationOnce(() => {
+        throw new Error("Child filter initialization failed.");
+      });
+
+    expect(() => panel.initialize()).toThrow(
+      "Child filter initialization failed.",
+    );
+
+    expect(panel.eventListenerController).toBeNull();
+    expect(panel.filterControls).toHaveLength(5);
+    expect(firstFilter.select).toBe(firstSelect);
+    expect(firstFilter.eventListenerController).toBeNull();
+    expect(
+      filters.every((filter) => filter.eventListenerController === null),
+    ).toBe(true);
+    expect(firstSelect.options).toHaveLength(0);
+
+    secondInitialize.mockRestore();
+    panel.initialize();
+
+    expect(panel.eventListenerController.signal.aborted).toBe(false);
+    expect(
+      filters.every((filter) => filter.eventListenerController !== null),
+    ).toBe(true);
+  });
+
+  it("rolls back child filters when the panel's own setup fails", () => {
+    const filters = [...panel.querySelectorAll("filter-data")];
+    vi.spyOn(panel, "addEventListeners").mockImplementationOnce(() => {
+      throw new Error("Panel listener registration failed.");
+    });
+
+    expect(() => panel.initialize()).toThrow(
+      "Panel listener registration failed.",
+    );
+
+    expect(panel.eventListenerController).toBeNull();
+    expect(
+      filters.every((filter) => filter.eventListenerController === null),
+    ).toBe(true);
+    expect(panel.filtersContainer.classList.contains("pe-is-expanded")).toBe(
+      false,
+    );
+
+    panel.initialize();
+
+    expect(panel.eventListenerController.signal.aborted).toBe(false);
+    expect(
+      filters.every((filter) => filter.eventListenerController !== null),
+    ).toBe(true);
+  });
+
+  it("remounts its child filters after reconnecting following destruction", () => {
+    panel.initialize();
+    const filters = [...panel.querySelectorAll("filter-data")];
+
+    panel.destroy();
+
+    expect(filters.every((filter) => filter.select === null)).toBe(true);
+
+    panel.remove();
+    explorer.append(panel);
+    panel.initialize();
+
+    expect(filters.every((filter) => filter.select !== null)).toBe(true);
+    expect(
+      filters.every((filter) => filter.eventListenerController !== null),
+    ).toBe(true);
   });
 });

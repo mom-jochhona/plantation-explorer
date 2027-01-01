@@ -31,6 +31,19 @@ describe("PlantationExplorer", () => {
     expect(root.querySelector('[data-test="map"]')).not.toBeNull();
   });
 
+  it("does not mount its child map component directly", () => {
+    const root = document.createElement("plantation-explorer");
+    const mapComponent = document.createElement("map-component");
+    mapComponent.innerHTML =
+      '<svg viewBox="0 0 1000 800"><rect width="1000" height="800" /></svg>';
+    const mount = vi.spyOn(mapComponent, "mount");
+
+    root.append(mapComponent);
+    document.body.append(root);
+
+    expect(mount).toHaveBeenCalledOnce();
+  });
+
   it("initializes the map component with the supplied options", () => {
     const root = createPlantationExplorer();
     const onPitSelect = vi.fn();
@@ -200,5 +213,33 @@ describe("PlantationExplorer", () => {
     expect(() => root.initialize({ pits, onPitSelect: vi.fn() })).toThrow(
       "Only one <plantation-explorer> may exist in the DOM.",
     );
+  });
+  it("preserves its mounted map and allows retry when map initialization fails", () => {
+    const root = createPlantationExplorer();
+    const mapComponent = root.mapComponent;
+    const options = { pits, onPitSelect: vi.fn() };
+    const initializeZoomControl = vi
+      .spyOn(mapComponent.zoomControl, "initialize")
+      .mockImplementationOnce(() => {
+        throw new Error("Zoom control initialization failed.");
+      });
+
+    expect(() => root.initialize(options)).toThrow(
+      "Zoom control initialization failed.",
+    );
+
+    expect(root.mapComponent).toBe(mapComponent);
+    expect(mapComponent.eventListenerController).toBeNull();
+    expect(mapComponent.pits).toEqual([]);
+    expect(mapComponent.querySelector('[data-test="pit-marker"]')).toBeNull();
+
+    initializeZoomControl.mockRestore();
+    root.initialize(options);
+
+    expect(root.mapComponent).toBe(mapComponent);
+    expect(mapComponent.eventListenerController.signal.aborted).toBe(false);
+    expect(
+      mapComponent.querySelectorAll('[data-test="pit-marker"]'),
+    ).toHaveLength(2);
   });
 });

@@ -42,7 +42,10 @@ class MockCustomEvent {
   }
 }
 
-function createBrowser(initialUrl = "https://example.test/map?section=A#map") {
+function createBrowser(
+  initialUrl = "https://example.test/map?section=A#map",
+  initialize = true,
+) {
   const root = new MockEventTarget();
   const windowRef = new MockEventTarget();
   const calls = [];
@@ -79,7 +82,7 @@ function createBrowser(initialUrl = "https://example.test/map?section=A#map") {
     CustomEvent: MockCustomEvent,
   });
 
-  const navigation = createNavigation({ root, windowRef });
+  const navigation = initialize ? createNavigation({ root, windowRef }) : null;
 
   return { root, windowRef, location, history, calls, navigation };
 }
@@ -129,6 +132,29 @@ test("requires a window with CustomEvent", () => {
   windowRef.CustomEvent = undefined;
 
   assert.throws(() => createNavigation({ root, windowRef }), /browser window/);
+});
+
+test("removes the click listener when popstate registration fails", () => {
+  const { root, windowRef } = createBrowser(undefined, false);
+  const error = new Error("Unable to register popstate listener");
+  const removeEventListener = root.removeEventListener.bind(root);
+  const removedListeners = [];
+
+  root.removeEventListener = (type, listener) => {
+    removedListeners.push({ type, listener });
+    removeEventListener(type, listener);
+  };
+  windowRef.addEventListener = (type) => {
+    if (type === "popstate") throw error;
+  };
+
+  assert.throws(
+    () => createNavigation({ root, windowRef }),
+    (caughtError) => caughtError === error,
+  );
+  assert.equal(root.listeners.get("click")?.size ?? 0, 0);
+  assert.equal(removedListeners.length, 1);
+  assert.equal(removedListeners[0].type, "click");
 });
 
 test("navigate creates a history entry and emits a navigation event", () => {

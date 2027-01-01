@@ -131,25 +131,32 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
 
     const normalizedParams = this.normalizeParams(params);
 
-    this.onChange = normalizedParams.onChange;
-    this.onClear = normalizedParams.onClear;
+    this.resetRuntimeState();
 
-    this.filterControls.forEach((filter, index) => {
-      filter.initialize({
-        options: [],
-        onChange: (value) => {
-          this.updateActiveFilterCount();
-          this.onChange?.({ [filterNames[index]]: value });
-        },
+    try {
+      this.onChange = normalizedParams.onChange;
+      this.onClear = normalizedParams.onClear;
+
+      this.filterControls.forEach((filter, index) => {
+        filter.initialize({
+          options: [],
+          onChange: (value) => {
+            this.updateActiveFilterCount();
+            this.onChange?.({ [filterNames[index]]: value });
+          },
+        });
       });
-    });
 
-    this.updateActiveFilterCount();
-    this.addEventListeners();
+      this.updateActiveFilterCount();
+      this.addEventListeners();
 
-    this.setExpanded(
-      this.filterToggle.getAttribute("aria-expanded") === "true",
-    );
+      this.setExpanded(
+        this.filterToggle.getAttribute("aria-expanded") === "true",
+      );
+    } catch (error) {
+      this.resetRuntimeState();
+      throw error;
+    }
   }
 
   normalizeParams(params) {
@@ -366,11 +373,13 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.filtersPanel.inert = !expanded;
   }
 
-  destroy() {
+  resetRuntimeState() {
     this.eventListenerController?.abort();
     this.eventListenerController = null;
 
-    this.filterControls.forEach((filter) => filter.destroy());
+    [...this.filterControls]
+      .reverse()
+      .forEach((filter) => filter.resetRuntimeState());
 
     if (this.filtersContainer) {
       this.filtersContainer.classList.remove("pe-is-expanded");
@@ -407,6 +416,14 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
       this.filterResults.textContent = "";
     }
 
+    this.onChange = null;
+    this.onClear = null;
+  }
+
+  destroy() {
+    this.resetRuntimeState();
+    [...this.filterControls].reverse().forEach((filter) => filter.destroy());
+
     this.filtersContainer = null;
     this.filterToggle = null;
     this.filterMenuIcon = null;
@@ -416,10 +433,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.activeFilterCount = null;
     this.filterResults = null;
     this.filterControls = [];
-
     this.documentRef = null;
-    this.onChange = null;
-    this.onClear = null;
   }
 }
 

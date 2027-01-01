@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import "../../../lib/components/photo-viewer/photo-viewer.js";
 
 describe("PhotoViewer", () => {
@@ -292,7 +292,7 @@ describe("PhotoViewer", () => {
       ).toBe(false);
     });
 
-    it("replaces listeners without resetting the current presentation", () => {
+    it("replaces listeners and resets the current presentation", () => {
       initialize();
       photoViewer.showPhoto(1);
       const oldController = photoViewer.eventListenerController;
@@ -302,7 +302,12 @@ describe("PhotoViewer", () => {
       expect(oldController.signal.aborted).toBe(true);
       expect(
         photoViewer.querySelector('[data-test="photo-count"]').textContent,
-      ).toBe("Photo 2 of 2");
+      ).toBe("");
+      expect(
+        photoViewer
+          .querySelector('[data-test="pit-photo"]')
+          .hasAttribute("src"),
+      ).toBe(false);
       expect(photoViewer.eventListenerController.signal.aborted).toBe(false);
     });
 
@@ -450,6 +455,35 @@ describe("PhotoViewer", () => {
           .querySelector('[data-test="pit-photo"]')
           .hasAttribute("src"),
       ).toBe(false);
+    });
+
+    it("rolls back a failed initialization and can be initialized again", () => {
+      const previousPhoto = photoViewer.querySelector(
+        '[data-test="previous-photo"]',
+      );
+      vi.spyOn(previousPhoto, "addEventListener").mockImplementationOnce(() => {
+        throw new Error("Photo listener registration failed.");
+      });
+
+      expect(() => initialize()).toThrow("Photo listener registration failed.");
+
+      expect(photoViewer.eventListenerController).toBeNull();
+      expect(photoViewer.options.getCurrentPit).toBeNull();
+      expect(photoViewer.documentRef).toBeNull();
+      expect(photoViewer.elements).not.toBeNull();
+      expect(
+        photoViewer
+          .querySelector('[data-test="pit-photo"]')
+          .hasAttribute("src"),
+      ).toBe(false);
+
+      initialize();
+      photoViewer.showPhoto(0);
+
+      expect(photoViewer.eventListenerController.signal.aborted).toBe(false);
+      expect(
+        photoViewer.querySelector('[data-test="photo-count"]').textContent,
+      ).toBe("Photo 1 of 2");
     });
   });
 });

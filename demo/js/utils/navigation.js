@@ -108,7 +108,13 @@ export function createNavigation({
   }
 
   root.addEventListener("click", handleClick);
-  windowRef.addEventListener("popstate", handlePopState);
+
+  try {
+    windowRef.addEventListener("popstate", handlePopState);
+  } catch (error) {
+    root.removeEventListener("click", handleClick);
+    throw error;
+  }
 
   return {
     navigate(url, { state = history.state } = {}) {
