@@ -178,6 +178,40 @@ describe("App initial filter state", () => {
   });
 });
 
+describe("App configuration", () => {
+  it("passes the single image base URL configuration to PitModal", () => {
+    const plantationExplorer = document.createElement("plantation-explorer");
+    const pitModal = document.createElement("pit-modal");
+    pitModal.initialize = vi.fn();
+    document.body.append(plantationExplorer, pitModal);
+
+    const app = new App({
+      plantationExplorer,
+      pitModalConfig: {
+        imageBaseUrl: "/images/",
+      },
+    });
+    app.documentRef = document;
+    app.pitModal = pitModal;
+    app.pits = [];
+    app.navigation = {
+      updateSearchParams: vi.fn(),
+      back: vi.fn(),
+    };
+
+    app.initializePitModal();
+
+    expect(pitModal.initialize).toHaveBeenCalledWith(
+      expect.objectContaining({
+        config: {
+          imageBaseUrl: "/images/",
+        },
+      }),
+    );
+    document.body.replaceChildren();
+  });
+});
+
 describe("App lifecycle", () => {
   it("does not destroy the plantation explorer before initialization", () => {
     const plantationExplorer = { destroy: vi.fn() };

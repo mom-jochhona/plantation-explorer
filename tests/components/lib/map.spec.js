@@ -40,6 +40,36 @@ describe("MapComponent", () => {
     expect(root.pitsLayer).not.toBeNull();
   });
 
+  it("applies custom zoom-control labels from map configuration", () => {
+    const root = createMap();
+
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+      config: {
+        zoomControl: {
+          groupLabel: "Custom map controls",
+          zoomInLabel: "Enlarge map",
+          zoomOutLabel: "Shrink map",
+          resetLabel: "Restore map view",
+        },
+      },
+    });
+
+    expect(root.zoomControl.getAttribute("aria-label")).toBe(
+      "Custom map controls",
+    );
+    expect(
+      root.querySelector('[data-test="zoom-in"]').getAttribute("aria-label"),
+    ).toBe("Enlarge map");
+    expect(
+      root.querySelector('[data-test="zoom-out"]').getAttribute("aria-label"),
+    ).toBe("Shrink map");
+    expect(
+      root.querySelector('[data-test="zoom-reset"]').getAttribute("aria-label"),
+    ).toBe("Restore map view");
+  });
+
   it("requires the component to be connected before initialization", () => {
     const root = document.createElement("map-component");
     root.innerHTML =

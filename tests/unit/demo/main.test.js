@@ -49,7 +49,7 @@ describe("demo entry point", () => {
         plantationExplorer: root,
         pits: [],
         pitRenderingSpec: {},
-        imageBaseUrl: "/images/",
+        pitModalConfig: { imageBaseUrl: "/images/" },
       }),
     );
     expect(initialize).toHaveBeenCalledOnce();
