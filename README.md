@@ -18,7 +18,7 @@ A reusable JavaScript library of web components for rendering interactive planta
 
 ## Library and demo boundary
 
-The library in `lib/` provides the map, filter-data, pit-modal, photo-viewer, and zoom-control custom elements, plus the pit data schema and validator. It does not fetch data, authenticate users, or know about a particular database or spreadsheet.
+The library in `lib/` provides `<plantation-explorer>`, `<map-component>`, `<filter-data>`, `<search-autocomplete>`, and `<pit-modal>`, plus the pit data schema and validator. The photo viewer and zoom control are internal child components. It does not fetch data, authenticate users, or know about a particular database or spreadsheet.
 
 The demo in `demo/` owns the page layout, filter panel, URL/navigation behavior, source datasets, CSV adapters, and demo-specific validation. The `<plantation-explorer>` element is a lightweight wrapper around a child `<map-component>`; it does not create the filter panel or pit modal.
 
@@ -28,7 +28,7 @@ The package is currently private and is not published to npm. The following illu
 
 ### HTML
 
-Place the filter panel and map component inside `<plantation-explorer>`. The pit modal is a separate, body-level component.
+Place the map component inside `<plantation-explorer>`. The pit modal is a separate, body-level component.
 
 ```html
 <body>
@@ -36,7 +36,6 @@ Place the filter panel and map component inside `<plantation-explorer>`. The pit
     data-test="plantation-explorer"
     class="relative flex flex-1 min-w-0 min-h-0 overflow-hidden"
   >
-    <filter-panel></filter-panel>
     <map-component
       data-test="map-component"
       class="flex-1 min-w-0 min-h-0"
@@ -46,7 +45,7 @@ Place the filter panel and map component inside `<plantation-explorer>`. The pit
 </body>
 ```
 
-A consumer that needs filters can add its own controls, including `<filter-data>` elements, and connect them to its application state. The demo's `<filter-panel>` is not part of the library.
+A consumer that needs filters can add its own controls, including `<filter-data>` elements, and connect them to its application state. The demo's `<filter-panel>` is not part of the library. `<search-autocomplete>` is available as a separate library component.
 
 ### JavaScript
 
@@ -93,7 +92,7 @@ explorer.initialize({
 
 The example initializes the map through `<plantation-explorer>`, which delegates to its direct child `<map-component>`. For lower-level control, initialize `<map-component>` directly. The map requires an `onPitSelect` callback. Map options, including optional map configuration, are documented in the source exports and developer guide.
 
-The pit modal and filters are separate concerns. If your application uses `<pit-modal>`, initialize it separately and provide its required callbacks and background elements. The demo's orchestration in `demo/js/initialize-app.js` is an example of application-owned integration, not a library API.
+The pit modal and filters are separate concerns. If your application uses `<pit-modal>`, initialize it separately and provide its required callbacks and background elements. The demo's orchestration in `demo/js/app.js` is an example of application-owned integration, not a library API.
 
 ### Data contract
 

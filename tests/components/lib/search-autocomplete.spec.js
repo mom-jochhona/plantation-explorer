@@ -239,4 +239,48 @@ describe("SearchAutocomplete", () => {
     expect(autocomplete.eventListenerController).toBeNull();
     expect(autocomplete.options).toEqual([]);
   });
+
+  it("rolls back a failed initialization and can be initialized again", () => {
+    const input = autocomplete.querySelector('[data-test="search-input"]');
+    vi.spyOn(input, "addEventListener").mockImplementationOnce(() => {
+      throw new Error("Autocomplete listener registration failed.");
+    });
+
+    expect(() => autocomplete.initialize({ options, onSelect })).toThrow(
+      "Autocomplete listener registration failed.",
+    );
+
+    expect(autocomplete.eventListenerController).toBeNull();
+    expect(autocomplete.onSelect).toBeNull();
+    expect(autocomplete.options).toEqual([]);
+    expect(input.value).toBe("");
+    expect(autocomplete.input).toBe(input);
+
+    autocomplete.initialize({ options, onSelect });
+    search("guava");
+
+    expect(autocomplete.querySelectorAll('[role="option"]')).toHaveLength(1);
+  });
+
+  it("preserves the current initialization when new options are invalid", () => {
+    const currentInput = autocomplete.input;
+    const currentController = autocomplete.eventListenerController;
+
+    expect(() =>
+      autocomplete.initialize({
+        options: [{ value: "invalid", label: "Invalid" }],
+        onSelect: vi.fn(),
+      }),
+    ).toThrow(
+      "Each autocomplete option requires value, label, and searchText.",
+    );
+
+    expect(autocomplete.input).toBe(currentInput);
+    expect(autocomplete.eventListenerController).toBe(currentController);
+    expect(currentController.signal.aborted).toBe(false);
+
+    search("guava");
+
+    expect(autocomplete.querySelectorAll('[role="option"]')).toHaveLength(1);
+  });
 });

@@ -53,6 +53,29 @@ describe("MapComponent", () => {
     ).toThrow("Map component must be connected before initialization.");
   });
 
+  it("allows retry after initialization fails", () => {
+    const root = createMap();
+    const mountedMap = root.map;
+    vi.spyOn(root.zoomControl, "initialize").mockImplementationOnce(() => {
+      throw new Error("Zoom control initialization failed.");
+    });
+
+    expect(() => root.initialize({ pits, onPitSelect: vi.fn() })).toThrow(
+      "Zoom control initialization failed.",
+    );
+
+    expect(root.map).toBe(mountedMap);
+    expect(root.pits).toEqual([]);
+    expect(root.eventListenerController).toBeNull();
+    expect(root.zoomControl.eventListenerController).toBeNull();
+    expect(root.pitsLayer.children).toHaveLength(0);
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+
+    expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
+    expect(root.eventListenerController.signal.aborted).toBe(false);
+  });
+
   it("preserves the current initialization when new parameters are invalid", () => {
     const root = createMap();
     const onPitSelect = vi.fn();
@@ -451,11 +474,9 @@ describe("MapComponent", () => {
     expect(root.querySelector('[data-test="map"]')).not.toBeNull();
     expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
 
-    expect(() => root.initialize(options)).toThrow(
-      "Map component must be mounted before initialization.",
-    );
+    root.remove();
+    document.body.append(root);
 
-    root.mount();
     root.initialize(options);
 
     expect(root.querySelector('[data-test="pit-marker"]')).not.toBeNull();
@@ -595,5 +616,29 @@ describe("MapComponent", () => {
     expect(() => root.initialize({ pits, onPitSelect: vi.fn() })).toThrow(
       "Only one <map-component> may exist in the DOM.",
     );
+  });
+
+  it("allows retry when map rendering fails", () => {
+    const root = createMap();
+    const zoomControl = root.zoomControl;
+    const render = vi.spyOn(root, "render").mockImplementationOnce(() => {
+      throw new Error("Map rendering failed.");
+    });
+
+    expect(() => root.initialize({ pits, onPitSelect: vi.fn() })).toThrow(
+      "Map rendering failed.",
+    );
+
+    expect(root.eventListenerController).toBeNull();
+    expect(zoomControl.eventListenerController).toBeNull();
+    expect(root.pits).toEqual([]);
+    expect(root.querySelector('[data-test="pit-marker"]')).toBeNull();
+
+    render.mockRestore();
+    root.initialize({ pits, onPitSelect: vi.fn() });
+
+    expect(root.eventListenerController.signal.aborted).toBe(false);
+    expect(zoomControl.eventListenerController.signal.aborted).toBe(false);
+    expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
   });
 });

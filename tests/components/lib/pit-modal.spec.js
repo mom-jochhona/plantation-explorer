@@ -72,6 +72,16 @@ describe("PitModal", () => {
   });
 
   describe("mounting and initialization", () => {
+    it("lets its photo viewer mount itself when connected", () => {
+      const photoViewer = modal.querySelector("photo-viewer");
+      const mount = vi.spyOn(photoViewer, "mount");
+
+      modal.remove();
+      document.body.append(modal);
+
+      expect(mount).toHaveBeenCalledOnce();
+    });
+
     it("creates its dialog UI when connected", () => {
       expect(modal.classList.contains("pe-modal-overlay")).toBe(true);
       expect(modal.getAttribute("aria-hidden")).toBe("true");
@@ -188,7 +198,8 @@ describe("PitModal", () => {
       modal.setAttribute("loading-photo-message", "Loading image");
       modal.setAttribute("no-photos-message", "No images");
       modal.setAttribute("photo-load-error-message", "Image unavailable");
-      modal.mount();
+      modal.remove();
+      document.body.append(modal);
 
       initialize({ config: { imageBaseUrl: "/configured/" } });
 
@@ -880,5 +891,28 @@ describe("PitModal", () => {
     expect(() => initialize()).toThrow(
       "Only one <pit-modal> may exist in the DOM.",
     );
+  });
+
+  it("rolls back the photo viewer when modal initialization fails later", () => {
+    const photoViewer = modal.querySelector("photo-viewer");
+    vi.spyOn(modal, "addModalEventListeners").mockImplementationOnce(() => {
+      throw new Error("Modal listener registration failed.");
+    });
+
+    expect(() => initialize()).toThrow("Modal listener registration failed.");
+
+    expect(modal.eventListenerController).toBeNull();
+    expect(modal.pitNavigation).toBeNull();
+    expect(modal.options.root).toBeNull();
+    expect(photoViewer.eventListenerController).toBeNull();
+    expect(photoViewer.options.getCurrentPit).toBeNull();
+    expect(background.inert).toBe(false);
+
+    initialize();
+    modal.open(0);
+
+    expect(modal.eventListenerController.signal.aborted).toBe(false);
+    expect(photoViewer.eventListenerController.signal.aborted).toBe(false);
+    expect(modal.isOpen).toBe(true);
   });
 });
