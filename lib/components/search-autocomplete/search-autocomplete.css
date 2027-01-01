@@ -15,9 +15,6 @@
 
 .pe-search-autocomplete-option.pe-is-active,
 .pe-search-autocomplete-option:hover {
-  background: var(--pe-surface-glass-color);
-}
-
-.pe-search-autocomplete-option-description {
-  color: var(--pe-text-color);
+  background: var(--pe-focus-color);
+  color: #fff;
 }
