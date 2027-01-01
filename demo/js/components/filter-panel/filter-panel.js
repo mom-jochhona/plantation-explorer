@@ -14,7 +14,6 @@ const template = `
       data-test="filters-toggle"
       class="pe-filters-toggle grid place-items-center p-0 text-lg cursor-pointer pointer-events-auto"
       type="button"
-      aria-label="${DEMO_STRINGS.filterPanel.openFilters}"
       aria-expanded="false"
       aria-controls="pe-filters-panel"
     >
@@ -41,7 +40,6 @@ const template = `
       data-test="clear-filters"
       class="pe-reset-filters text-sm font-bold rounded-full text-white cursor-pointer pointer-events-auto"
       type="button"
-      aria-label="${DEMO_STRINGS.filterPanel.resetFilters}"
       hidden
     >
       ${DEMO_STRINGS.filterPanel.resetButtonLabel}
@@ -62,40 +60,58 @@ const template = `
       inert
     >
       <filter-data
+        id="pe-filter-status"
         class="pe-js-filter-control block w-full"
         data-test="filter-status"
-        label="${DEMO_STRINGS.filterPanel.statusLabel}"
-        aria-label="${DEMO_STRINGS.filterPanel.statusAriaLabel}"
       ></filter-data>
       <filter-data
+        id="pe-filter-species"
         class="pe-js-filter-control block w-full"
         data-test="filter-species"
-        label="${DEMO_STRINGS.filterPanel.speciesLabel}"
-        aria-label="${DEMO_STRINGS.filterPanel.speciesAriaLabel}"
       ></filter-data>
       <filter-data
+        id="pe-filter-type"
         class="pe-js-filter-control block w-full"
         data-test="filter-type"
-        label="${DEMO_STRINGS.filterPanel.typesLabel}"
-        aria-label="${DEMO_STRINGS.filterPanel.typeAriaLabel}"
       ></filter-data>
       <filter-data
+        id="pe-filter-purpose"
         class="pe-js-filter-control block w-full"
         data-test="filter-purpose"
-        label="${DEMO_STRINGS.filterPanel.purposeLabel}"
-        aria-label="${DEMO_STRINGS.filterPanel.purposeAriaLabel}"
       ></filter-data>
       <filter-data
+        id="pe-filter-plantation-date"
         class="pe-js-filter-control block w-full"
         data-test="filter-plantation-date"
-        label="${DEMO_STRINGS.filterPanel.plantationDateLabel}"
-        aria-label="${DEMO_STRINGS.filterPanel.plantationDateAriaLabel}"
       ></filter-data>
     </div>
   </div>
 `;
 
 const filterNames = ["status", "name", "type", "purpose", "plantationDate"];
+
+const filterAttributeStrings = {
+  "pe-filter-status": {
+    label: DEMO_STRINGS.filterPanel.statusLabel,
+    ariaLabel: DEMO_STRINGS.filterPanel.statusAriaLabel,
+  },
+  "pe-filter-species": {
+    label: DEMO_STRINGS.filterPanel.speciesLabel,
+    ariaLabel: DEMO_STRINGS.filterPanel.speciesAriaLabel,
+  },
+  "pe-filter-type": {
+    label: DEMO_STRINGS.filterPanel.typesLabel,
+    ariaLabel: DEMO_STRINGS.filterPanel.typeAriaLabel,
+  },
+  "pe-filter-purpose": {
+    label: DEMO_STRINGS.filterPanel.purposeLabel,
+    ariaLabel: DEMO_STRINGS.filterPanel.purposeAriaLabel,
+  },
+  "pe-filter-plantation-date": {
+    label: DEMO_STRINGS.filterPanel.plantationDateLabel,
+    ariaLabel: DEMO_STRINGS.filterPanel.plantationDateAriaLabel,
+  },
+};
 
 export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   filtersContainer = null;
@@ -216,6 +232,25 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
     this.filterResults = filterResults;
     this.filterControls = filterControls;
     this.documentRef = this.ownerDocument ?? globalThis.document;
+  }
+
+  setStringsAttributes() {
+    this.filterControls.forEach((filter) => {
+      const strings = filterAttributeStrings[filter.id];
+      filter.setAttribute("label", strings.label);
+      filter.setAttribute("aria-label", strings.ariaLabel);
+    });
+
+    this.filterToggle.setAttribute(
+      "aria-label",
+      this.filterToggle.getAttribute("aria-expanded") === "true"
+        ? DEMO_STRINGS.filterPanel.closeFilters
+        : DEMO_STRINGS.filterPanel.openFilters,
+    );
+    this.clearFiltersButton.setAttribute(
+      "aria-label",
+      DEMO_STRINGS.filterPanel.resetFilters,
+    );
   }
 
   getFilterElements() {
@@ -365,12 +400,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
 
     this.filterToggle.setAttribute("aria-expanded", String(expanded));
 
-    this.filterToggle.setAttribute(
-      "aria-label",
-      expanded
-        ? DEMO_STRINGS.filterPanel.closeFilters
-        : DEMO_STRINGS.filterPanel.openFilters,
-    );
+    this.setStringsAttributes();
 
     this.filterMenuIcon.hidden = expanded;
     this.filterCloseIcon.hidden = !expanded;
@@ -393,10 +423,7 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
 
     if (this.filterToggle) {
       this.filterToggle.setAttribute("aria-expanded", "false");
-      this.filterToggle.setAttribute(
-        "aria-label",
-        DEMO_STRINGS.filterPanel.openFilters,
-      );
+      this.setStringsAttributes();
     }
 
     if (this.filterMenuIcon) {

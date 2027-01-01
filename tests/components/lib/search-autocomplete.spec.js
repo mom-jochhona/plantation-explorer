@@ -52,9 +52,29 @@ describe("SearchAutocomplete", () => {
     expect(input.getAttribute("aria-autocomplete")).toBe("list");
     expect(input.getAttribute("aria-controls")).toBe(listbox.id);
     expect(listbox.getAttribute("role")).toBe("listbox");
+    expect(listbox.getAttribute("aria-label")).toBe("Matching options");
     expect(input.labels[0].textContent).toBe("Search options");
     expect(input.labels[0].classList.contains("sr-only")).toBe(true);
     expect(input.placeholder).toBe("Search options");
+  });
+
+  it("applies custom placeholder and listbox labels during initialization", () => {
+    autocomplete.initialize({
+      options,
+      onSelect,
+      labels: {
+        placeholder: "Find a plantation row",
+        listboxLabel: "Available plantation rows",
+      },
+    });
+
+    const input = autocomplete.querySelector('[data-test="search-input"]');
+    const listbox = autocomplete.querySelector('[data-test="search-listbox"]');
+
+    expect(input.getAttribute("placeholder")).toBe("Find a plantation row");
+    expect(listbox.getAttribute("aria-label")).toBe(
+      "Available plantation rows",
+    );
   });
 
   it("filters options by their supplied searchable text", () => {

@@ -31,6 +31,81 @@ describe("FilterPanel", () => {
     ).not.toBeNull();
   });
 
+  it("applies configured string attributes during initialization", () => {
+    panel.initialize();
+
+    const toggle = panel.querySelector('[data-test="filters-toggle"]');
+    const clearButton = panel.querySelector('[data-test="clear-filters"]');
+    const statusFilter = panel.querySelector("#pe-filter-status");
+    const speciesFilter = panel.querySelector("#pe-filter-species");
+    const typeFilter = panel.querySelector("#pe-filter-type");
+    const purposeFilter = panel.querySelector("#pe-filter-purpose");
+    const plantationDateFilter = panel.querySelector(
+      "#pe-filter-plantation-date",
+    );
+
+    expect(toggle.getAttribute("aria-label")).toBe("Open filters");
+    expect(clearButton.getAttribute("aria-label")).toBe("Reset filters");
+    expect(statusFilter.getAttribute("label")).toBe("Status");
+    expect(statusFilter.getAttribute("aria-label")).toBe("Filter by status");
+    expect(speciesFilter.getAttribute("label")).toBe("Species");
+    expect(speciesFilter.getAttribute("aria-label")).toBe("Filter by species");
+    expect(typeFilter.getAttribute("label")).toBe("Types");
+    expect(typeFilter.getAttribute("aria-label")).toBe("Filter by type");
+    expect(purposeFilter.getAttribute("label")).toBe("Purpose");
+    expect(purposeFilter.getAttribute("aria-label")).toBe("Filter by purpose");
+    expect(plantationDateFilter.getAttribute("label")).toBe("Plantation date");
+    expect(plantationDateFilter.getAttribute("aria-label")).toBe(
+      "Filter by plantation date",
+    );
+
+    expect(
+      statusFilter.querySelector('[data-test="filter-label"]').textContent,
+    ).toBe("Status");
+    expect(
+      statusFilter
+        .querySelector('[data-test="filter-select"]')
+        .getAttribute("aria-label"),
+    ).toBe("Filter by status");
+
+    expect(
+      speciesFilter.querySelector('[data-test="filter-label"]').textContent,
+    ).toBe("Species");
+    expect(
+      speciesFilter
+        .querySelector('[data-test="filter-select"]')
+        .getAttribute("aria-label"),
+    ).toBe("Filter by species");
+
+    expect(
+      typeFilter.querySelector('[data-test="filter-label"]').textContent,
+    ).toBe("Types");
+    expect(
+      typeFilter
+        .querySelector('[data-test="filter-select"]')
+        .getAttribute("aria-label"),
+    ).toBe("Filter by type");
+
+    expect(
+      purposeFilter.querySelector('[data-test="filter-label"]').textContent,
+    ).toBe("Purpose");
+    expect(
+      purposeFilter
+        .querySelector('[data-test="filter-select"]')
+        .getAttribute("aria-label"),
+    ).toBe("Filter by purpose");
+
+    expect(
+      plantationDateFilter.querySelector('[data-test="filter-label"]')
+        .textContent,
+    ).toBe("Plantation date");
+    expect(
+      plantationDateFilter
+        .querySelector('[data-test="filter-select"]')
+        .getAttribute("aria-label"),
+    ).toBe("Filter by plantation date");
+  });
+
   it("requires explicit initialization for interaction", () => {
     const toggle = panel.querySelector('[data-test="filters-toggle"]');
 

@@ -51,6 +51,12 @@ describe("ZoomControl", () => {
   });
 
   it("uses default accessible labels when attributes are not provided", () => {
+    zoomControl.initialize({
+      onZoomIn: vi.fn(),
+      onZoomOut: vi.fn(),
+      onReset: vi.fn(),
+    });
+
     const zoomInButton = zoomControl.querySelector('[data-test="zoom-in"]');
     const zoomOutButton = zoomControl.querySelector('[data-test="zoom-out"]');
     const resetButton = zoomControl.querySelector('[data-test="zoom-reset"]');
