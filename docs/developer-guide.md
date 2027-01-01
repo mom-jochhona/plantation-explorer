@@ -72,7 +72,8 @@ The main areas are:
 ├── docs/
 │   ├── developer-guide.md
 │   ├── navigation-utility.md
-│   └── plantation-data-contract.md
+│   ├── plantation-data-contract.md
+│   └── strings.md
 ├── lib/
 │   ├── components/
 │   │   ├── filter-data/
@@ -161,6 +162,7 @@ Use `[data-test]` hooks in tests. Keep the library independent of demo selectors
 - When changing the pit contract, update the schema, adapters, consumers, tests, and [data contract documentation](plantation-data-contract.md).
 - Do not hand-edit generated files `demo/js/pits.js` or `demo/js/observations.js`.
 - Keep navigation generic: the utility manages eligible internal-link clicks and History API operations; the application interprets URLs and application-specific history state. See [navigation utility](navigation-utility.md).
+- Keep user-facing text in the library or demo string module according to ownership. See [strings](strings.md) for conventions and dynamic string composition.
 
 ## Tests and checks
 

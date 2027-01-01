@@ -1,3 +1,5 @@
+import { DEMO_STRINGS } from "../../strings.js";
+
 // Usage:
 // <filter-panel></filter-panel>
 
@@ -12,7 +14,7 @@ const template = `
       data-test="filters-toggle"
       class="pe-filters-toggle grid place-items-center p-0 text-lg cursor-pointer pointer-events-auto"
       type="button"
-      aria-label="Open filters"
+      aria-label="${DEMO_STRINGS.filterPanel.openFilters}"
       aria-expanded="false"
       aria-controls="pe-filters-panel"
     >
@@ -39,10 +41,10 @@ const template = `
       data-test="clear-filters"
       class="pe-reset-filters text-sm font-bold rounded-full text-white cursor-pointer pointer-events-auto"
       type="button"
-      aria-label="Reset filters"
+      aria-label="${DEMO_STRINGS.filterPanel.resetFilters}"
       hidden
     >
-      Reset
+      ${DEMO_STRINGS.filterPanel.resetButtonLabel}
     </button>
     <p
       id="pe-filter-results"
@@ -62,32 +64,32 @@ const template = `
       <filter-data
         class="pe-js-filter-control block w-full"
         data-test="filter-status"
-        label="Status"
-        aria-label="Filter by status"
+        label="${DEMO_STRINGS.filterPanel.statusLabel}"
+        aria-label="${DEMO_STRINGS.filterPanel.statusAriaLabel}"
       ></filter-data>
       <filter-data
         class="pe-js-filter-control block w-full"
         data-test="filter-species"
-        label="Species"
-        aria-label="Filter by species"
+        label="${DEMO_STRINGS.filterPanel.speciesLabel}"
+        aria-label="${DEMO_STRINGS.filterPanel.speciesAriaLabel}"
       ></filter-data>
       <filter-data
         class="pe-js-filter-control block w-full"
         data-test="filter-type"
-        label="Types"
-        aria-label="Filter by type"
+        label="${DEMO_STRINGS.filterPanel.typesLabel}"
+        aria-label="${DEMO_STRINGS.filterPanel.typeAriaLabel}"
       ></filter-data>
       <filter-data
         class="pe-js-filter-control block w-full"
         data-test="filter-purpose"
-        label="Purpose"
-        aria-label="Filter by purpose"
+        label="${DEMO_STRINGS.filterPanel.purposeLabel}"
+        aria-label="${DEMO_STRINGS.filterPanel.purposeAriaLabel}"
       ></filter-data>
       <filter-data
         class="pe-js-filter-control block w-full"
         data-test="filter-plantation-date"
-        label="Plantation date"
-        aria-label="Filter by plantation date"
+        label="${DEMO_STRINGS.filterPanel.plantationDateLabel}"
+        aria-label="${DEMO_STRINGS.filterPanel.plantationDateAriaLabel}"
       ></filter-data>
     </div>
   </div>
@@ -317,7 +319,9 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
   }
 
   setResultCount(visibleCount, totalCount) {
-    this.filterResults.textContent = `${visibleCount} of ${totalCount} pits`;
+    this.filterResults.textContent = DEMO_STRINGS.app.filterResultCountTemplate
+      .replace("{visibleCount}", visibleCount)
+      .replace("{totalCount}", totalCount);
   }
 
   handleClearFilters() {
@@ -363,7 +367,9 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
 
     this.filterToggle.setAttribute(
       "aria-label",
-      expanded ? "Close filters" : "Open filters",
+      expanded
+        ? DEMO_STRINGS.filterPanel.closeFilters
+        : DEMO_STRINGS.filterPanel.openFilters,
     );
 
     this.filterMenuIcon.hidden = expanded;
@@ -387,7 +393,10 @@ export class FilterPanel extends (globalThis.HTMLElement ?? class {}) {
 
     if (this.filterToggle) {
       this.filterToggle.setAttribute("aria-expanded", "false");
-      this.filterToggle.setAttribute("aria-label", "Open filters");
+      this.filterToggle.setAttribute(
+        "aria-label",
+        DEMO_STRINGS.filterPanel.openFilters,
+      );
     }
 
     if (this.filterMenuIcon) {

@@ -2,6 +2,7 @@ import { createNavigation, NAVIGATION_EVENT } from "./utils/navigation.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { SEARCH_PARAM_NAMES } from "./constants/search-params.js";
 import { getDate } from "../../lib/utils/utils.js";
+import { DEMO_STRINGS } from "./strings.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
 
@@ -121,6 +122,7 @@ export class App {
 
       const elements = this.getElements();
       Object.assign(this, elements);
+      this.initializePageStrings();
 
       this.applyFilters = this.initializePitFilteringFn(this.pits);
       this.allFilters = this.getFiltersFn(this.pits);
@@ -179,6 +181,29 @@ export class App {
     }
   }
 
+  initializePageStrings() {
+    const strings = DEMO_STRINGS.page;
+    this.documentRef.title = strings.documentTitle;
+    if (typeof this.documentRef.querySelector !== "function") return;
+
+    const brandTitle = this.documentRef.querySelector(
+      '[data-test="brand-title"]',
+    );
+    if (brandTitle) brandTitle.textContent = strings.brandTitle;
+    const subtitle = this.documentRef.querySelector(
+      '[data-test="brand-subtitle"]',
+    );
+    const name = subtitle?.querySelector('[data-test="brand-name"]');
+    if (subtitle && name) {
+      subtitle.replaceChildren(
+        this.documentRef.createTextNode(strings.brandSubtitlePrefix),
+        name,
+        this.documentRef.createTextNode(strings.brandSubtitleSuffix),
+      );
+      name.textContent = strings.brandName;
+    }
+  }
+
   initializeNavigation() {
     this.navigation = createNavigation({
       root: this.documentRef,
@@ -212,13 +237,21 @@ export class App {
       options: this.getAutocompleteOptions(),
       onSelect: (option) => this.handlePitAutocompleteSelect(option),
       labels: {
-        inputLabel: "Navigate to pit",
-        placeholder: "Navigate to a pit by searching for pit id or name",
-        listboxLabel: "Matching pits",
-        noResults: "No matching pits.",
+        inputLabel: DEMO_STRINGS.app.search.inputLabel,
+        placeholder: DEMO_STRINGS.app.search.placeholder,
+        listboxLabel: DEMO_STRINGS.app.search.listboxLabel,
+        noResults: DEMO_STRINGS.app.search.noResults,
         resultCount: (count) =>
-          count + " matching " + (count === 1 ? "pit." : "pits."),
-        selected: (option) => "Focused pit " + option.value + " on map.",
+          count +
+          " " +
+          (count === 1
+            ? DEMO_STRINGS.app.search.resultCountSingular
+            : DEMO_STRINGS.app.search.resultCountPlural),
+        selected: (option) =>
+          DEMO_STRINGS.app.search.selectedTemplate.replace(
+            "{id}",
+            () => option.value,
+          ),
       },
     });
 
@@ -335,26 +368,26 @@ export class App {
 
     this.filterPanel.setFilterOptions({
       status: [
-        { value: "", label: "All statuses" },
+        { value: "", label: DEMO_STRINGS.app.filterOptions.allStatuses },
         ...statuses.map((value) => ({
           value,
           label: value.charAt(0).toUpperCase() + value.slice(1),
         })),
       ],
       name: [
-        { value: "", label: "All names" },
+        { value: "", label: DEMO_STRINGS.app.filterOptions.allNames },
         ...names.map((value) => ({ value, label: value })),
       ],
       type: [
-        { value: "", label: "All types" },
+        { value: "", label: DEMO_STRINGS.app.filterOptions.allTypes },
         ...types.map((value) => ({ value, label: value })),
       ],
       purpose: [
-        { value: "", label: "All purposes" },
+        { value: "", label: DEMO_STRINGS.app.filterOptions.allPurposes },
         ...purposes.map((value) => ({ value, label: value })),
       ],
       plantationDate: [
-        { value: "", label: "All plantation dates" },
+        { value: "", label: DEMO_STRINGS.app.filterOptions.allPlantationDates },
         ...plantationDates.map((value) => ({
           value,
           label: getDate(value),
@@ -370,7 +403,8 @@ export class App {
       .filter((pit) => pit.isVisibleOnMap !== false)
       .map((pit) => ({
         value: pit.id,
-        label: pit.id + " — " + (pit.name?.common ?? "Empty pit"),
+        label:
+          pit.id + " — " + (pit.name?.common ?? DEMO_STRINGS.app.emptyPitLabel),
         searchText: [
           pit.id,
           pit.name?.common,
@@ -381,7 +415,11 @@ export class App {
           .filter(Boolean)
           .join(" "),
         description: pit.location
-          ? pit.location.section + " · position " + pit.location.position
+          ? pit.location.section +
+            " · " +
+            DEMO_STRINGS.app.search.positionLabel +
+            " " +
+            pit.location.position
           : "",
       }));
   }
