@@ -36,6 +36,18 @@ describe("FilterData", () => {
     expect(select.options[0].textContent).toBe("Weak");
   });
 
+  it("applies configured string attributes during initialization", () => {
+    filter.setAttribute("label", "Plant status");
+    filter.setAttribute("aria-label", "Filter plants by status");
+
+    filter.initialize({ options });
+
+    expect(filter.label.textContent).toBe("Plant status");
+    expect(filter.select.getAttribute("aria-label")).toBe(
+      "Filter plants by status",
+    );
+  });
+
   it("applies labels from attributes", () => {
     filter.setAttribute("label", "Plant status");
     filter.setAttribute("aria-label", "Filter plants by status");

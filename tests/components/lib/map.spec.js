@@ -347,6 +347,26 @@ describe("MapComponent", () => {
     );
   });
 
+  it("applies a custom north-indicator label during initialization", () => {
+    const root = createMap();
+
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+      config: {
+        northIndicator: {
+          label: "Custom north label",
+        },
+      },
+    });
+
+    expect(
+      root
+        .querySelector('[data-test="north-indicator"]')
+        .getAttribute("aria-label"),
+    ).toBe("Custom north label");
+  });
+
   it("resets passed map labels when destroyed", () => {
     const root = createMap();
 

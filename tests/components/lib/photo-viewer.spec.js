@@ -66,7 +66,27 @@ describe("PhotoViewer", () => {
       );
     });
 
+    it("applies configured string attributes during initialization", () => {
+      photoViewer.setAttribute("previous-photo-label", "Earlier photo");
+      photoViewer.setAttribute("next-photo-label", "Later photo");
+
+      initialize();
+
+      expect(
+        photoViewer
+          .querySelector('[data-test="previous-photo"]')
+          .getAttribute("aria-label"),
+      ).toBe("Earlier photo");
+      expect(
+        photoViewer
+          .querySelector('[data-test="next-photo"]')
+          .getAttribute("aria-label"),
+      ).toBe("Later photo");
+    });
+
     it("uses the default text", () => {
+      initialize();
+
       expect(
         photoViewer
           .querySelector('[data-test="previous-photo"]')

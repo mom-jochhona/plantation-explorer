@@ -158,6 +158,8 @@ describe("PitModal", () => {
 
   describe("labels", () => {
     it("applies default labels from its attributes", () => {
+      initialize();
+
       expect(modal.querySelector('[data-test="pit-title"]').textContent).toBe(
         "Pit details",
       );
