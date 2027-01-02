@@ -691,4 +691,67 @@ describe("MapComponent", () => {
     expect(zoomControl.eventListenerController.signal.aborted).toBe(false);
     expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
   });
+
+  it("replaces rendered pit markers when the pit data is updated", () => {
+    const onPitSelect = vi.fn();
+    const root = createMap();
+
+    root.initialize({ pits, onPitSelect });
+    root.updatePits([
+      {
+        id: "replacement-pit",
+        status: "healthy",
+        coordinates: { x: 300, y: 300 },
+      },
+    ]);
+
+    expect(root.pits).toHaveLength(1);
+    expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(1);
+    expect(
+      root.querySelector('[data-test-id="replacement-pit"]'),
+    ).not.toBeNull();
+    expect(root.querySelector('[data-test-id="healthy-pit"]')).toBeNull();
+
+    root
+      .querySelector('[data-test="pit-marker"]')
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+
+    expect(onPitSelect).toHaveBeenCalledOnce();
+    expect(onPitSelect).toHaveBeenCalledWith(0);
+  });
+
+  it("rejects pit updates until initialized and rejects non-array data", () => {
+    const root = createMap();
+
+    expect(() => root.updatePits(pits)).toThrow(
+      "Map component must be initialized before updating pits.",
+    );
+
+    root.initialize({ pits, onPitSelect: vi.fn() });
+
+    expect(() => root.updatePits(null)).toThrow(
+      "Map update requires a pits array.",
+    );
+    expect(root.pits).toEqual(pits);
+    expect(root.querySelectorAll('[data-test="pit-marker"]')).toHaveLength(2);
+  });
+
+  it("keeps programmatic zoom within the configured limits", () => {
+    const root = createMap();
+
+    root.initialize({
+      pits,
+      onPitSelect: vi.fn(),
+      config: {
+        minZoom: 0.5,
+        maxZoom: 3,
+      },
+    });
+
+    root.setZoom(0.1);
+    expect(root.zoom).toBe(0.5);
+
+    root.setZoom(10);
+    expect(root.zoom).toBe(3);
+  });
 });

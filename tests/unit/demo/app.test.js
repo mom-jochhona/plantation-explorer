@@ -569,3 +569,301 @@ describe("App lifecycle", () => {
     expect(searchAutocomplete.resetRuntimeState).toHaveBeenCalledOnce();
   });
 });
+
+describe("App filtering and navigation behavior", () => {
+  it("keeps only URL filters whose values are available", () => {
+    const app = new App({ plantationExplorer: { ownerDocument: document } });
+    app.allFilters = {
+      statuses: ["healthy"],
+      names: ["Teak"],
+      types: ["tree"],
+      purposes: ["timber"],
+      plantationDates: ["20260101"],
+    };
+
+    const filters = app.getFiltersFromUrl(
+      new URL(
+        "https://example.test/?status=healthy&name=Unknown&type=tree&purpose=timber&plantationDate=20260101",
+      ),
+    );
+
+    expect(filters).toEqual({
+      status: "healthy",
+      name: "",
+      type: "tree",
+      purpose: "timber",
+      plantationDate: "20260101",
+    });
+  });
+
+  it("writes changed filter values to the URL using replace history", () => {
+    const app = new App({ plantationExplorer: { ownerDocument: document } });
+    app.filters = {
+      status: "",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "",
+    };
+    app.navigation = { updateSearchParams: vi.fn() };
+
+    app.handleFilterChange({
+      status: "healthy",
+      plantationDate: "20260101",
+    });
+
+    expect(app.filters).toEqual({
+      status: "healthy",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "20260101",
+    });
+    expect(app.navigation.updateSearchParams).toHaveBeenCalledWith(
+      {
+        status: "healthy",
+        name: null,
+        type: null,
+        purpose: null,
+        plantationDate: "20260101",
+      },
+      { history: "replace" },
+    );
+  });
+
+  it("refreshes filtered pits without changing the URL when updateUrl is false", () => {
+    const pits = [{ id: "TEAK-1" }];
+    const plantationExplorer = { updatePits: vi.fn() };
+    const app = new App({ plantationExplorer, pits });
+    app.filters = {
+      status: "",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "",
+    };
+    app.navigation = { updateSearchParams: vi.fn() };
+    app.refreshFilterState = vi.fn();
+
+    app.handleFilterChange({ status: "healthy" }, { updateUrl: false });
+
+    expect(app.filters.status).toBe("healthy");
+    expect(app.refreshFilterState).toHaveBeenCalledOnce();
+    expect(plantationExplorer.updatePits).toHaveBeenCalledWith(pits);
+    expect(app.navigation.updateSearchParams).not.toHaveBeenCalled();
+  });
+
+  it("does not navigate to a missing or hidden pit", () => {
+    const app = new App({
+      plantationExplorer: { ownerDocument: document },
+      pits: [{ id: "HIDDEN-1", isVisibleOnMap: false }],
+    });
+    app.navigation = { updateSearchParams: vi.fn() };
+
+    app.navigateToPit(null);
+    app.navigateToPit(app.pits[0]);
+
+    expect(app.navigation.updateSearchParams).not.toHaveBeenCalled();
+  });
+
+  it("navigates to a visible pit and records modal history state", () => {
+    const windowRef = { history: { state: { source: "map" } } };
+    const app = new App({
+      plantationExplorer: { ownerDocument: document },
+      windowRef,
+      pits: [{ id: "TEAK-1" }],
+    });
+    app.navigation = { updateSearchParams: vi.fn() };
+
+    app.navigateToPit(app.pits[0]);
+
+    expect(app.navigation.updateSearchParams).toHaveBeenCalledWith(
+      { pitId: "TEAK-1" },
+      {
+        history: "push",
+        state: { source: "map", pitModal: true },
+      },
+    );
+  });
+
+  it("focuses an autocomplete selection only when its pit exists", () => {
+    const plantationExplorer = { focusPit: vi.fn() };
+    const app = new App({
+      plantationExplorer,
+      pits: [{ id: "TEAK-1" }, { id: "MANGO-1" }],
+    });
+
+    app.handlePitAutocompleteSelect({ value: "MANGO-1" });
+    app.handlePitAutocompleteSelect({ value: "UNKNOWN-1" });
+
+    expect(plantationExplorer.focusPit).toHaveBeenCalledOnce();
+    expect(plantationExplorer.focusPit).toHaveBeenCalledWith(1);
+  });
+
+  it("opens a visible pit requested by the current URL", () => {
+    const app = new App({
+      plantationExplorer: { ownerDocument: document },
+      windowRef: { location: { href: "https://example.test/?pitId=TEAK-1" } },
+      pits: [{ id: "HIDDEN-1", isVisibleOnMap: false }, { id: "TEAK-1" }],
+    });
+    app.navigation = {
+      getUrl: () => new URL("https://example.test/?pitId=TEAK-1"),
+    };
+    app.pitModal = { open: vi.fn() };
+
+    app.openPitFromUrl();
+
+    expect(app.pitModal.open).toHaveBeenCalledOnce();
+    expect(app.pitModal.open).toHaveBeenCalledWith(1);
+  });
+
+  it("closes the modal and restores focus when navigation removes the pit id", () => {
+    const pits = [{ id: "TEAK-1" }];
+    const plantationExplorer = { updatePits: vi.fn() };
+    const pitModal = { close: vi.fn(), restoreFocus: vi.fn(), open: vi.fn() };
+    const app = new App({ plantationExplorer, pits });
+    app.pitModal = pitModal;
+    app.allFilters = {
+      statuses: ["healthy"],
+      names: [],
+      types: [],
+      purposes: [],
+      plantationDates: [],
+    };
+    app.refreshFilterState = vi.fn();
+
+    app.handleNavigation({
+      detail: { url: new URL("https://example.test/?status=healthy") },
+    });
+
+    expect(app.refreshFilterState).toHaveBeenCalledOnce();
+    expect(pitModal.close).toHaveBeenCalledOnce();
+    expect(pitModal.open).not.toHaveBeenCalled();
+    expect(plantationExplorer.updatePits).toHaveBeenCalledWith(pits);
+    expect(pitModal.restoreFocus).toHaveBeenCalledOnce();
+  });
+
+  it("opens a visible pit and does not restore focus during pit navigation", () => {
+    const pits = [{ id: "TEAK-1" }, { id: "MANGO-1", isVisibleOnMap: false }];
+    const plantationExplorer = { updatePits: vi.fn() };
+    const pitModal = { close: vi.fn(), restoreFocus: vi.fn(), open: vi.fn() };
+    const app = new App({ plantationExplorer, pits });
+    app.pitModal = pitModal;
+    app.allFilters = {
+      statuses: [],
+      names: [],
+      types: [],
+      purposes: [],
+      plantationDates: [],
+    };
+    app.refreshFilterState = vi.fn();
+
+    app.handleNavigation({
+      detail: { url: new URL("https://example.test/?pitId=TEAK-1") },
+    });
+
+    expect(pitModal.open).toHaveBeenCalledWith(0);
+    expect(pitModal.close).not.toHaveBeenCalled();
+    expect(pitModal.restoreFocus).not.toHaveBeenCalled();
+    expect(plantationExplorer.updatePits).toHaveBeenCalledWith(pits);
+  });
+});
+
+describe("App filter state", () => {
+  it("refreshes pit visibility, filter options, result count, and autocomplete options", () => {
+    const pits = [
+      {
+        id: "TEAK-1",
+        status: "healthy",
+        name: { common: "Teak" },
+        isVisibleOnMap: true,
+      },
+      {
+        id: "MANGO-1",
+        status: "needs-attention",
+        name: { common: "Mango" },
+        isVisibleOnMap: false,
+      },
+    ];
+    const filters = {
+      status: "healthy",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "",
+    };
+    const applyFilters = vi.fn();
+    const filterOptions = {
+      statuses: ["healthy"],
+      names: ["Teak"],
+      types: [],
+      purposes: [],
+      plantationDates: [],
+    };
+    const getFiltersFn = vi.fn(() => filterOptions);
+    const filterPanel = {
+      setFilterOptions: vi.fn(),
+      setFilterValues: vi.fn(),
+      setResultCount: vi.fn(),
+    };
+    const searchAutocomplete = { setOptions: vi.fn() };
+    const app = new App({
+      plantationExplorer: {},
+      pits,
+      getFiltersFn,
+    });
+
+    Object.assign(app, {
+      filters,
+      applyFilters,
+      filterPanel,
+      searchAutocomplete,
+    });
+
+    app.refreshFilterState();
+
+    expect(applyFilters).toHaveBeenCalledWith(filters);
+    expect(getFiltersFn).toHaveBeenCalledWith(pits, filters);
+    expect(filterPanel.setFilterOptions).toHaveBeenCalledOnce();
+    expect(filterPanel.setFilterValues).toHaveBeenCalledWith(filters);
+    expect(filterPanel.setResultCount).toHaveBeenCalledWith(1, 2);
+    expect(searchAutocomplete.setOptions).toHaveBeenCalledWith([
+      expect.objectContaining({
+        value: "TEAK-1",
+        label: "TEAK-1 — Teak",
+      }),
+    ]);
+  });
+
+  it("clears every filter and removes their URL parameters", () => {
+    const app = new App({ plantationExplorer: {} });
+    app.filters = {
+      status: "healthy",
+      name: "Teak",
+      type: "tree",
+      purpose: "timber",
+      plantationDate: "20260101",
+    };
+    app.navigation = { updateSearchParams: vi.fn() };
+
+    app.handleClearFilters();
+
+    expect(app.filters).toEqual({
+      status: "",
+      name: "",
+      type: "",
+      purpose: "",
+      plantationDate: "",
+    });
+    expect(app.navigation.updateSearchParams).toHaveBeenCalledWith(
+      {
+        status: null,
+        name: null,
+        type: null,
+        purpose: null,
+        plantationDate: null,
+      },
+      { history: "replace" },
+    );
+  });
+});
