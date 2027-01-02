@@ -40,17 +40,18 @@
     stroke-width 0.12s,
     filter 0.12s;
   stroke-width: 3.5;
+  border-radius: 12px;
 }
 
 .pe-pit-marker:hover {
-  stroke-width: 7;
+  stroke-width: 8;
   filter: brightness(1.08);
 }
 
 .pe-pit-marker:focus-visible {
   stroke: #fff;
-  stroke-width: 7;
-  filter: drop-shadow(0 0 var(--pe-size-0) #000);
+  stroke-width: 8;
+  outline-width: 6px; /* this override makes it look better */
 }
 
 .pe-pit-id,
