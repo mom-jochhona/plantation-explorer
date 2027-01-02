@@ -311,6 +311,44 @@ describe("MapComponent", () => {
     expect(secondOnPitSelect).toHaveBeenCalledOnce();
   });
 
+  it("shows an observation indicator only for pits with current observations", () => {
+    const root = createMap();
+    root.initialize({
+      pits: [
+        {
+          id: "observed-pit",
+          status: "healthy",
+          coordinates: { x: 100, y: 100 },
+          observation: {
+            water: { date: "20261220", note: "Needs watering" },
+          },
+        },
+        {
+          id: "empty-observation-pit",
+          status: "weak",
+          coordinates: { x: 200, y: 200 },
+          observation: {},
+        },
+        {
+          id: "pit-without-observation",
+          status: "healthy",
+          coordinates: { x: 300, y: 300 },
+        },
+      ],
+      onPitSelect: vi.fn(),
+    });
+
+    const indicators = root.querySelectorAll(
+      '[data-test="pit-observation-indicator"]',
+    );
+
+    expect(indicators).toHaveLength(1);
+    expect(indicators[0].getAttribute("data-test-id")).toBe("observed-pit");
+    expect(indicators[0].getAttribute("class")).toBe(
+      "pe-pit-observation-indicator",
+    );
+  });
+
   it("does not render pits marked as hidden by the data contract", () => {
     const root = createMap();
     const filteredPits = [

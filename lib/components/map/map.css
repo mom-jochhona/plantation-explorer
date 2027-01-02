@@ -67,3 +67,11 @@ map-component > svg {
   width: min(100%, 1772px);
   height: min(100%, 1000px);
 }
+
+
+.pe-pit-observation-indicator {
+  fill: var(--pe-focus-color);
+  stroke: var(--pe-surface-color);
+  stroke-width: 2;
+  pointer-events: none;
+}
