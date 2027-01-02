@@ -311,7 +311,7 @@ describe("MapComponent", () => {
     expect(secondOnPitSelect).toHaveBeenCalledOnce();
   });
 
-  it("shows an observation indicator only for pits with current observations", () => {
+  it("highlights the marker stroke only for pits with current observations", () => {
     const root = createMap();
     root.initialize({
       pits: [
@@ -338,15 +338,20 @@ describe("MapComponent", () => {
       onPitSelect: vi.fn(),
     });
 
-    const indicators = root.querySelectorAll(
-      '[data-test="pit-observation-indicator"]',
-    );
+    const markerFor = (id) => root.querySelector(`[data-test-id="${id}"]`);
 
-    expect(indicators).toHaveLength(1);
-    expect(indicators[0].getAttribute("data-test-id")).toBe("observed-pit");
-    expect(indicators[0].getAttribute("class")).toBe(
-      "pe-pit-observation-indicator",
-    );
+    expect(markerFor("observed-pit").classList.contains(
+      "pe-pit-marker--has-observations",
+    )).toBe(true);
+    expect(markerFor("empty-observation-pit").classList.contains(
+      "pe-pit-marker--has-observations",
+    )).toBe(false);
+    expect(markerFor("pit-without-observation").classList.contains(
+      "pe-pit-marker--has-observations",
+    )).toBe(false);
+    expect(
+      root.querySelector('[data-test="pit-observation-indicator"]'),
+    ).toBeNull();
   });
 
   it("does not render pits marked as hidden by the data contract", () => {
