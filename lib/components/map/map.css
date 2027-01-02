@@ -44,9 +44,7 @@
 }
 
 .pe-pit-marker--has-observations {
-  stroke: var(--pe-focus-color);
-  stroke-width: 7;
-  filter: drop-shadow(0 0 3px var(--pe-focus-color));
+  filter: drop-shadow(0 0 4px var(--pe-focus-color));
 }
 
 .pe-pit-marker:hover {
@@ -56,7 +54,7 @@
 
 .pe-pit-marker--has-observations:hover {
   filter:
-    drop-shadow(0 0 3px var(--pe-focus-color))
+    drop-shadow(0 0 4px var(--pe-focus-color))
     brightness(1.08);
 }
 
