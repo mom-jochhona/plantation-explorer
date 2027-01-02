@@ -55,6 +55,34 @@
   z-index: var(--pe-z-index-modal-close);
 }
 
+/* Current pit observations */
+
+.pe-modal-observations-container {
+  padding: var(--pe-size-3) var(--pe-size-6);
+}
+
+.pe-modal-observations {
+  flex: 0 1 auto;
+  background: var(--pe-overlay-content-background-color);
+}
+
+.pe-modal-observation-list {
+  list-style: none;
+}
+
+.pe-modal-observation {
+  overflow-wrap: anywhere;
+}
+
+.pe-modal-observation-toggle {
+  margin-left: var(--pe-size-2);
+  cursor: pointer;
+  border-radius: var(--pe-size-1);
+  padding: 0 var(--pe-size-1);
+  background: var(--pe-surface-color);
+  color: var(--pe-text-color);
+}
+
 /* Photo stage */
 
 .pe-photo-frame {
@@ -90,6 +118,10 @@
 
 @media (max-width: 700px) {
   /* Full-screen modal */
+
+  .pe-modal-observations-container {
+    padding: var(--pe-size-3);
+  }
 
   .pe-modal-overlay.pe-is-open {
     display: block;

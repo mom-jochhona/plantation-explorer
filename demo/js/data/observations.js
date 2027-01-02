@@ -18,7 +18,14 @@ export const observations = [
     date: "20261219",
     type: "health",
     note: "Leaves look healthy",
-    status: "historical",
+    status: "current",
+  },
+  {
+    plantId: "AVENUE-1",
+    date: "20261219",
+    type: "fertilizer",
+    note: "Apply liquid fertilizer",
+    status: "current",
   },
   {
     plantId: "R6-2",
