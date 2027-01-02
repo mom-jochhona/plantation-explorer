@@ -604,6 +604,162 @@ describe("PitModal", () => {
       );
     });
 
+    it("shows the latest observation first and expands the remaining observations", () => {
+      initialize({
+        pits: [
+          {
+            id: "pit-1",
+            name: { common: "Pit 1" },
+            location: { section: "A", position: "1" },
+            observation: {
+              water: { date: "20261220", note: "Needs watering" },
+              health: { date: "20261222", note: "Leaves look healthy" },
+              pruning: {
+                date: "20261221",
+                note: "A longer note that can wrap onto another line",
+              },
+            },
+            photos: [],
+          },
+        ],
+      });
+      modal.open(0);
+
+      const container = modal.querySelector(
+        '[data-test="pit-observations-container"]',
+      );
+      const section = modal.querySelector('[data-test="pit-observations"]');
+      const observations = section.querySelectorAll(
+        '[data-test="pit-observation"]',
+      );
+      const toggle = section.querySelector(
+        '[data-test="pit-observation-toggle"]',
+      );
+
+      expect(container.hidden).toBe(false);
+      expect(observations).toHaveLength(3);
+      expect(observations[0].hidden).toBe(false);
+      expect(
+        observations[0].querySelector('[data-test="pit-observation-date"]')
+          .textContent,
+      ).toBe("Dec 22, 2026");
+      expect(
+        observations[0]
+          .querySelector('[data-test="pit-observation-date"]')
+          .getAttribute("datetime"),
+      ).toBe("2026-12-22");
+      expect(
+        observations[0].querySelector('[data-test="pit-observation-note"]')
+          .textContent,
+      ).toBe("Leaves look healthy");
+      expect(observations[1].hidden).toBe(true);
+      expect(observations[2].hidden).toBe(true);
+      expect(toggle.hidden).toBe(false);
+      expect(toggle.textContent).toBe("+2");
+      expect(toggle.getAttribute("aria-expanded")).toBe("false");
+
+      toggle.click();
+
+      expect(observations[1].hidden).toBe(false);
+      expect(observations[2].hidden).toBe(false);
+      expect(toggle.textContent).toBe("−2");
+      expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+      toggle.click();
+
+      expect(observations[1].hidden).toBe(true);
+      expect(observations[2].hidden).toBe(true);
+      expect(toggle.textContent).toBe("+2");
+      expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    });
+
+    it("hides and clears observations when navigating to a pit without them", () => {
+      initialize({
+        pits: [
+          {
+            id: "pit-1",
+            name: { common: "Pit 1" },
+            location: { section: "A", position: "1" },
+            observation: {
+              water: { date: "20261220", note: "Needs watering" },
+            },
+            photos: [],
+          },
+          {
+            id: "pit-2",
+            name: { common: "Pit 2" },
+            location: { section: "A", position: "2" },
+            observation: {},
+            photos: [],
+          },
+        ],
+      });
+      modal.open(0);
+
+      const container = modal.querySelector(
+        '[data-test="pit-observations-container"]',
+      );
+      const section = modal.querySelector('[data-test="pit-observations"]');
+      expect(container.hidden).toBe(false);
+      expect(
+        section.querySelectorAll('[data-test="pit-observation"]'),
+      ).toHaveLength(1);
+
+      modal.querySelector('[data-test="next-pit"]').click();
+
+      expect(container.hidden).toBe(true);
+      expect(
+        section.querySelectorAll('[data-test="pit-observation"]'),
+      ).toHaveLength(0);
+    });
+
+    it("collapses observations when navigating to another pit", () => {
+      initialize({
+        pits: [
+          {
+            id: "pit-1",
+            name: { common: "Pit 1" },
+            location: { section: "A", position: "1" },
+            observation: {
+              water: { date: "20261220", note: "Needs watering" },
+              health: { date: "20261222", note: "Leaves look healthy" },
+            },
+            photos: [],
+          },
+          {
+            id: "pit-2",
+            name: { common: "Pit 2" },
+            location: { section: "A", position: "2" },
+            observation: {
+              water: { date: "20261221", note: "Second pit observation" },
+              health: { date: "20261222", note: "Another observation" },
+            },
+            photos: [],
+          },
+        ],
+      });
+      modal.open(0);
+
+      const section = modal.querySelector('[data-test="pit-observations"]');
+      const toggle = section.querySelector(
+        '[data-test="pit-observation-toggle"]',
+      );
+
+      toggle.click();
+      expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+      modal.querySelector('[data-test="next-pit"]').click();
+
+      const observations = section.querySelectorAll(
+        '[data-test="pit-observation"]',
+      );
+      expect(observations).toHaveLength(2);
+      expect(observations[0].hidden).toBe(false);
+      expect(observations[1].hidden).toBe(true);
+      expect(toggle.textContent).toBe("+1");
+      expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    });
+
     it("renders purpose links with their purpose query parameter", () => {
       initialize();
       modal.open(0);

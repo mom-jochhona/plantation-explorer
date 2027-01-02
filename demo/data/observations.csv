@@ -1,5 +1,6 @@
 plantId,date,type,note,status
 AVENUE-1,20261220,water,"Needs watering",current
 AVENUE-1,20261218,water,"Watered after planting",historical
-AVENUE-1,20261219,health,"Leaves look healthy",historical
+AVENUE-1,20261219,health,"Leaves look healthy",current
+AVENUE-1,20261219,fertilizer,"Apply liquid fertilizer",current
 R6-2,20261222,health,"Leaves are yellow",current
