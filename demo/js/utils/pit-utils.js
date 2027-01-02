@@ -70,3 +70,22 @@ export function getFilters(pits, filters = {}) {
     }),
   );
 }
+
+export function preparePitObservations(pits, observations) {
+  const observationsByPlant = new Map();
+
+  for (const { plantId, date, type, note, status } of observations) {
+    if (status !== "current") {
+      continue;
+    }
+
+    const plantObservations = observationsByPlant.get(plantId) ?? {};
+    plantObservations[type] = { date, note };
+    observationsByPlant.set(plantId, plantObservations);
+  }
+
+  return pits.map((pit) => ({
+    ...pit,
+    observation: observationsByPlant.get(pit.id) ?? {},
+  }));
+}

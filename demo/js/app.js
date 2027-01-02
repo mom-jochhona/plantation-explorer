@@ -1,5 +1,5 @@
 import { createNavigation, NAVIGATION_EVENT } from "./utils/navigation.js";
-import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
+import { getFilters, initializePitFiltering } from "./utils/pit-utils.js";
 import { SEARCH_PARAM_NAMES } from "./constants/search-params.js";
 import { getDate } from "../../lib/utils/utils.js";
 import { DEMO_STRINGS } from "./strings.js";

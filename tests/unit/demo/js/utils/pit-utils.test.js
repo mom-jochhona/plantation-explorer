@@ -1,10 +1,11 @@
-import { test } from "vitest";
 import assert from "node:assert/strict";
+import { test } from "vitest";
 
 import {
   getFilters,
   initializePitFiltering,
-} from "../../../../../demo/js/utils/pit-filters.js";
+  preparePitObservations,
+} from "../../../../../demo/js/utils/pit-utils.js";
 
 const STATUS = { HEALTHY: "healthy", WEAK: "weak", EMPTY: "empty" };
 const TYPE = {
@@ -261,4 +262,96 @@ test("shows all pits when filters are cleared", () => {
   applyFilters();
 
   assert.ok(pits.every((pit) => pit.isVisibleOnMap));
+});
+
+test("attaches current observations to their matching pits by type", () => {
+  const pits = [{ id: "PIT-1" }, { id: "PIT-2" }];
+  const observations = [
+    {
+      plantId: "PIT-1",
+      date: "20261220",
+      type: "water",
+      note: "Needs watering",
+      status: "current",
+    },
+    {
+      plantId: "PIT-1",
+      date: "20261222",
+      type: "health",
+      note: "Leaves look healthy",
+      status: "current",
+    },
+    {
+      plantId: "PIT-2",
+      date: "20261223",
+      type: "fruit",
+      note: "Fruit is developing",
+      status: "current",
+    },
+  ];
+
+  assert.deepEqual(preparePitObservations(pits, observations), [
+    {
+      id: "PIT-1",
+      observation: {
+        water: { date: "20261220", note: "Needs watering" },
+        health: { date: "20261222", note: "Leaves look healthy" },
+      },
+    },
+    {
+      id: "PIT-2",
+      observation: {
+        fruit: { date: "20261223", note: "Fruit is developing" },
+      },
+    },
+  ]);
+});
+
+test("excludes historical observations", () => {
+  const pits = [{ id: "PIT-1" }];
+  const observations = [
+    {
+      plantId: "PIT-1",
+      date: "20261218",
+      type: "water",
+      note: "Watered after planting",
+      status: "historical",
+    },
+  ];
+
+  assert.deepEqual(preparePitObservations(pits, observations), [
+    { id: "PIT-1", observation: {} },
+  ]);
+});
+
+test("uses an empty observation object when a pit has no current observations", () => {
+  const pits = [{ id: "PIT-1" }, { id: "PIT-2" }];
+  const observations = [
+    {
+      plantId: "PIT-1",
+      date: "20261220",
+      type: "water",
+      note: "Needs watering",
+      status: "current",
+    },
+  ];
+
+  assert.deepEqual(preparePitObservations(pits, observations), [
+    {
+      id: "PIT-1",
+      observation: {
+        water: { date: "20261220", note: "Needs watering" },
+      },
+    },
+    { id: "PIT-2", observation: {} },
+  ]);
+});
+
+test("does not mutate the original pit objects", () => {
+  const pits = [{ id: "PIT-1" }];
+
+  const preparedPits = preparePitObservations(pits, []);
+
+  assert.deepEqual(pits, [{ id: "PIT-1" }]);
+  assert.notEqual(preparedPits[0], pits[0]);
 });
