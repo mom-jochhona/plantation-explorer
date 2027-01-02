@@ -43,6 +43,10 @@
   border-radius: 12px;
 }
 
+.pe-pit-marker--has-observations {
+  stroke: var(--pe-focus-color);
+}
+
 .pe-pit-marker:hover {
   stroke-width: 8;
   filter: brightness(1.08);
@@ -66,11 +70,4 @@ map-component > svg {
   display: block;
   width: min(100%, 1772px);
   height: min(100%, 1000px);
-}
-
-.pe-pit-observation-indicator {
-  fill: orange;
-  stroke: black;
-  stroke-width: 4;
-  pointer-events: none;
 }
