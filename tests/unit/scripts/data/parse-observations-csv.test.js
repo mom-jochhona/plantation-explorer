@@ -5,7 +5,7 @@ import { parseObservationsCsv } from "../../../../scripts/data/parse-observation
 
 describe("parseObservationsCsv", () => {
   it("parses observation records without changing their values", () => {
-    const csv = `plantId,date,type,note\nP1,20261223,health,"Leaves look healthy"`;
+    const csv = `plantId,date,type,note,status\nP1,20261223,health,"Leaves look healthy",current`;
 
     assert.deepEqual(parseObservationsCsv(csv), [
       {
@@ -13,17 +13,21 @@ describe("parseObservationsCsv", () => {
         date: "20261223",
         type: "health",
         note: "Leaves look healthy",
+        status: "current",
       },
     ]);
   });
 
   it("returns an empty array for a header-only CSV", () => {
-    assert.deepEqual(parseObservationsCsv("plantId,date,type,note\n"), []);
+    assert.deepEqual(
+      parseObservationsCsv("plantId,date,type,note,status\n"),
+      [],
+    );
   });
 
   it("rejects unexpected headers", () => {
     assert.throws(
-      () => parseObservationsCsv("plantId,date,category,note\n"),
+      () => parseObservationsCsv("plantId,date,category,note,status\n"),
       /expected headers/,
     );
   });

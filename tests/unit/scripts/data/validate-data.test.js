@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "vitest";
 
-import { pits } from "../../../../demo/js/pits.js";
+import { pits } from "../../../../demo/js/data/pits.js";
 import { DATASET_ASSERTIONS } from "../../../../demo/data/dataset-assertions.js";
 import { validateData } from "../../../../scripts/data/validate-data.mjs";
 

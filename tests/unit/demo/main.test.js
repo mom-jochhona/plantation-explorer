@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 describe("demo entry point", () => {
   afterEach(() => {
-    vi.doUnmock("../../../demo/js/observations.js");
-    vi.doUnmock("../../../demo/js/pits.js");
+    vi.doUnmock("../../../demo/js/data/observations.js");
+    vi.doUnmock("../../../demo/js/data/pits.js");
     vi.doUnmock("../../../demo/js/config.js");
     vi.doUnmock("../../../demo/assets/plantation-map.svg?raw");
     vi.doUnmock("../../../demo/js/app.js");
@@ -20,8 +20,10 @@ describe("demo entry point", () => {
       return { initialize };
     });
 
-    vi.doMock("../../../demo/js/observations.js", () => ({ observations: [] }));
-    vi.doMock("../../../demo/js/pits.js", () => ({ pits: [] }));
+    vi.doMock("../../../demo/js/data/observations.js", () => ({
+      observations: [],
+    }));
+    vi.doMock("../../../demo/js/data/pits.js", () => ({ pits: [] }));
     vi.doMock("../../../demo/js/config.js", () => ({
       IMAGE_BASE_URL: "/images/",
       PIT_RENDERING_SPEC: {},

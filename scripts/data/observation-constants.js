@@ -10,3 +10,5 @@ export const OBSERVATION_TYPES = [
   "damage",
   "other",
 ];
+
+export const OBSERVATION_STATUSES = ["current", "historical"];
