@@ -1,5 +1,5 @@
-import { observations } from "./observations.js";
-import { pits } from "./pits.js";
+import { observations } from "./data/observations.js";
+import { pits } from "./data/pits.js";
 import { IMAGE_BASE_URL, PIT_RENDERING_SPEC } from "./config.js";
 import plantationMap from "../assets/plantation-map.svg?raw";
 import { App } from "./app.js";

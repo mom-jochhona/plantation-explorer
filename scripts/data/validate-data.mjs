@@ -1,7 +1,10 @@
 import { pathToFileURL } from "node:url";
 import { readPitsCsv } from "./read-pits-csv.mjs";
 import { readObservationsCsv } from "./read-observations-csv.mjs";
-import { OBSERVATION_TYPES } from "./observation-types.js";
+import {
+  OBSERVATION_STATUSES,
+  OBSERVATION_TYPES,
+} from "./observation-constants.js";
 import { DATASET_ASSERTIONS } from "../../demo/data/dataset-assertions.js";
 import { validatePits } from "../../lib/data/validate-pits.js";
 
@@ -76,8 +79,9 @@ function isValidDate(value) {
 
 export function validateObservations(observations, pits) {
   const errors = [];
-  const fields = ["plantId", "date", "type", "note"];
+  const fields = ["plantId", "date", "type", "note", "status"];
   const pitIds = new Set(pits.map((pit) => pit.id));
+  const currentObservations = new Set();
 
   observations.forEach((observation, index) => {
     const record =
@@ -122,6 +126,37 @@ export function validateObservations(observations, pits) {
 
     if (typeof record.note !== "string") {
       errors.push(label + ".note: expected a string");
+    }
+
+    if (Object.hasOwn(record, "status")) {
+      if (
+        typeof record.status !== "string" ||
+        !OBSERVATION_STATUSES.includes(record.status)
+      ) {
+        errors.push(
+          label +
+            '.status: invalid value "' +
+            record.status +
+            '"; expected one of: ' +
+            OBSERVATION_STATUSES.join(", "),
+        );
+      } else if (
+        record.status === "current" &&
+        typeof record.plantId === "string" &&
+        record.plantId &&
+        typeof record.type === "string" &&
+        OBSERVATION_TYPES.includes(record.type)
+      ) {
+        const key = JSON.stringify([record.plantId, record.type]);
+        if (currentObservations.has(key)) {
+          errors.push(
+            label +
+              ".status: duplicate current observation for plantId and type",
+          );
+        } else {
+          currentObservations.add(key);
+        }
+      }
     }
 
     for (const field of Object.keys(record)) {

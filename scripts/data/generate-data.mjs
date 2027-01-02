@@ -15,9 +15,9 @@ export function generateObservations(observations) {
 export async function generateDataFiles({
   readPits = readPitsCsv,
   readObservations = readObservationsCsv,
-  pitsOutput = new URL("../../demo/js/pits.js", import.meta.url),
+  pitsOutput = new URL("../../demo/js/data/pits.js", import.meta.url),
   observationsOutput = new URL(
-    "../../demo/js/observations.js",
+    "../../demo/js/data/observations.js",
     import.meta.url,
   ),
 } = {}) {
